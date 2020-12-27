@@ -85,8 +85,15 @@ ex)
 
 https://openweathermap.org/forecast16#geo16  
 
-Daily Forecast 16 Days api 사용 시 한달의 40USD
+Daily Forecast 16 Days api 사용 시 한달의 40USD  
 
+
+https://openweathermap.org/api/one-call-api#current
+
+One calls api 사용 시 무료 대신 7일 뒤까지만 예측 가능 (하루의 천번만 무료 한달의 100만번 호출가능)
+
+위 두가지가 유사하므로 아래는 Daily Forecast 16 Days api에 대한 예시만 존재,  
+one calls api랑 데이터 개수만 다르고 다른 부분 유사
 ## request
 ```
 api.openweathermap.org/data/2.5/forecast/daily?lat={lat}&lon={lon}&cnt={cnt}&appid={API key}
@@ -367,5 +374,5 @@ https://openweathermap.org/forecast16#JSON
 
 유의사항  
 - 한달의 100만건의 데이터 무료사용가능
-- 계정 등록 후 프리티어 버전으로 사용 one calls api로(7일 뒤까지 예측)
+- 계정 등록 후 프리티어 버전으로 사용 one calls api로(7일 뒤까지 예측, 하루 1000번 호출가능 총 100만번)
 - 한달의 USD 40달러 내면 천만건까지 사용 가능 16일 예측
