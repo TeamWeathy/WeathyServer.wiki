@@ -363,7 +363,8 @@ api.openweathermap.org/data/2.5/forecast/daily?lat={lat}&lon={lon}&cnt={cnt}&app
 
 ## response 설명
 https://openweathermap.org/forecast16#JSON  
-링크로 대체
+링크로 대체. 
+
 유의사항  
 - 한달의 100만건의 데이터 무료사용가능
 - 계정 등록 후 프리티어 버전으로 사용
