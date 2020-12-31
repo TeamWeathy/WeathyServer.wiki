@@ -1,6 +1,6 @@
 # Get Weather API
 | 메소드 | 경로 | 설명 |
-|:---:|:---:|:---:|
+|:---:|:---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/currentWeather?lat={latitude}&lon={longitude}&time={currentTime}` | 위도, 경도로 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/currentWeather?code={code}&time={currentTime}` | 행정코드로 날씨 조회 |
 
