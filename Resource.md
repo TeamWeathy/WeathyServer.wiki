@@ -247,7 +247,7 @@
   }
 ]
 ```
-##### clothing
+### clothing
 | Name              | Type   | Description      |
 | ----------------- | ------ | ------------ |
 | id  | integer | 옷의 id |
