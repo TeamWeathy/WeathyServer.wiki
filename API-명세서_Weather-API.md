@@ -5,6 +5,7 @@
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/current-weather?code={code}&time={current-time}` | 행정코드로 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/hourly-weather?code={code}&time={current-time}` | 시간대별 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weekly-weather?code={code}&time={current-time}` | 주간 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weekly-weather?code={code}&time={current-time}` |  날씨 검색 |
 ## Get Weather by Coord
 - 메인 뷰에서 위도, 경도, 현재 시간을 이용해 현재 날씨에 관한 정보를 조회한다.
 
