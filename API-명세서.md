@@ -167,7 +167,7 @@ user id (기기 번호 등 고유 식별자)로 유저의 정보를 조회
 #### request
 
 ```http
-GET ~/users/{"userId"}
+GET ~/users/:userId
 
 Content-Type: application/json
 ```
