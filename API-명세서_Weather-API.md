@@ -228,8 +228,8 @@ Content-Type: application/json
              "pm": 0.43
         }
     },
-    code: 200,
-    message: ""
+    "code": 200,
+    "message": ""
 }
 ```
 
@@ -254,7 +254,7 @@ Content-Type: application/json
 | code | integer | 상태 코드 |
 | message | string | 상태 메세지 |
 
-## Get weekly weather
+## Get Weekly Weather
 - 주별 날씨를 조회한다.
 
 | 메소드 | 경로 | 설명 |
@@ -293,8 +293,8 @@ Content-Type: application/json
             }
        }
     ],
-    code: 200,
-    message: ""
+    "code": 200,
+    "message": ""
 }
 ```
 
