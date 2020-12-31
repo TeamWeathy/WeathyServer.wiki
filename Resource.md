@@ -2,18 +2,18 @@
 
 ## list
 
-- [realTimeWeatherInfo](#realtimeweatherinfo)
-  - [dailyWeatherInfo](#dailyweatherinfo)
-    - [regionInfo](#regioninfo)
+- [realTimeWeather](#realtimeweather)
+  - [todayWeather](#todayweather)
+    - [region](#region)
     - [date](#date)
-    - [temperatureInfo](#temperatureinfo)
-  - [currentWeatherInfo](#currentweatherinfo)
-    - [climateInfo](#climateinfo)
-- [userInfo](#userinfo)
-- [weathyInfo](#weathyInfo)
-  - [dailyWeatherInfo](#dailyWeatherInfo)
-  - clothingInfoList
-    - clothingInfo
+    - [temperature](#temperature)
+  - [currentWeather](#currentweather)
+    - [climate](#climate)
+- [user](#user)
+- [weathy](#weathy)
+  - [todayWeather](#todayweather)
+  - clothingArray
+    - clothing
   - stampId
   - feedback
 
