@@ -2,15 +2,12 @@
 
 ## api list
 - [Get weather api](#get-weather-api)
-
+- [Get weather by code api](#get-weather-by-code-api)
+- [Get user api](#get-user-api)
 
 ## Get weather Api
 
-
-
-메인 뷰에서 현재 날씨에 관한 정보를 조회한다.
-
-
+메인 뷰에서 위도, 경도, 현재 시간을 이용해 현재 날씨에 관한 정보를 조회한다.
 
 #### request
 
@@ -20,15 +17,90 @@ GET ~/currentWeather?lat={latitude}&lon={longitude}&time={currentTime}
 Content-Type: application/json
 ```
 
-
-
 #### Query String
 
 | Name   | Type   | Description          | Mandatory |
 | ------ | ------ | -------------------- | --------- |
 | `lat`  | Double | 위도 정보            | Y         |
 | `lon`  | Double | 경도 정보            | Y         |
-| `time` | String | 'YYYY-MM-DD-HH' 형식 | Y         |
+| `time` | String | 'YYYY-MM-DD-HH' 형식의 현재 시간| Y         |
+
+#### Response 
+
+| status code               | description                              |
+| ------------------------- | ---------------------------------------- |
+| 200 OK                    | 실시간 현재 날씨에 관한 정보를 반환한다. |
+| 400 Bad Request           | Query string의 형식이 적합하지 않음      |
+| 500 Internal Server Error | 서버 에러                                |
+
+성공일 때 response body는 JSON 형식이며 아래와 같다.
+
+```json
+{
+    "realTimeWeatherInfo": {
+        "dailyWeatherInfo": {
+          "regionInfo": {
+            "code": 123456,
+            "name": "경기도 수원시"
+          },
+          "date": {
+            "month": 12,
+            "day": 31,
+            "dayOfWeek": "목"
+          },
+          "temperatureInfo": {
+            "maxTemp": 4,
+            "minTemp": -3
+          }
+        },
+
+        "currentWeatherInfo": {
+          "time": "오후 5시",
+          "temperature": -4,
+          "climateInfo": {
+            "id": 2312,
+            "description": "조금 흐리지만 따뜻함"
+          }
+        }
+      },
+   "code": 200,
+   "message": "실시간 날씨 정보 반환 성공"
+}
+```
+
+
+
+| Name               | Type                                                 | Description                |
+| ------------------ | ---------------------------------------------------- | -------------------------- |
+| realTimeWeatherInfo   | object of [realTimeWeatherInfo](#realtimeweatherinfo)      | 실시간 날씨 정보를 담은 객체 |
+| code | integer | 상태 코드 |
+| message | string | 상태 메세지 |
+
+
+## Get weather by code Api
+
+
+
+메인 뷰에서 행정코드, 시간을 이용해 현재 날씨에 관한 정보를 조회한다.
+
+
+
+#### request
+
+```http
+GET ~/currentWeather?code={code}&time={currentTime}
+
+Content-Type: application/json
+```
+
+
+
+#### Query String
+
+| Name   | Type    | Description          | Mandatory |
+| ------ | ------- | -------------------- | --------- |
+| `code` | Integer | 행정 코드            | Y         |
+| `time` | String  | 'YYYY-MM-DD-HH' 형식의 현재 시간 | Y         |
 
 
 
@@ -48,30 +120,34 @@ Content-Type: application/json
 
 ```json
 {
-  "dailyWeatherInfo": {
-    "regionInfo": {
-      "code": 123456,
-      "name": "경기도 수원시"
-    },
-    "date": {
-      "month": 12,
-      "day": 31,
-      "dayOfWeek": "목"
-    },
-    "temperatureInfo": {
-      "maxTemp": 4,
-      "minTemp": -3
-    }
-  },
+    "realTimeWeatherInfo": {
+        "dailyWeatherInfo": {
+          "regionInfo": {
+            "code": 123456,
+            "name": "경기도 수원시"
+          },
+          "date": {
+            "month": 12,
+            "day": 31,
+            "dayOfWeek": "목"
+          },
+          "temperatureInfo": {
+            "maxTemp": 4,
+            "minTemp": -3
+          }
+        },
 
-  "currentWeatherInfo": {
-    "time": "오후 5시",
-    "temperature": -4,
-    "climateInfo": {
-      "id": 2312,
-      "description": "조금 흐리지만 따뜻함"
-    }
-  }
+        "currentWeatherInfo": {
+          "time": "오후 5시",
+          "temperature": -4,
+          "climateInfo": {
+            "id": 2312,
+            "description": "조금 흐리지만 따뜻함"
+          }
+        }
+      },
+   "code": 200,
+   "message": "실시간 날씨 정보 반환 성공"
 }
 ```
 
@@ -79,15 +155,60 @@ Content-Type: application/json
 
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
-| dailyWeatherInfo   | object of [dailyWeatherInfo](#dailyweatherinfo)      | 하루 날씨 정보를 담은 객체 |
-| currentWeatherInfo | object of [currentWeatherInfo](#currentweatherinfo)] | 현재 날씨 정보를 담은 객체 |
+| realTimeWeatherInfo   | object of [realTimeWeatherInfo](#realtimeweatherinfo)      | 실시간 날씨 정보를 담은 객체 |
+| code | integer | 상태 코드 |
+| message | string | 상태 메세지 |
+
+
+## Get user api
+
+user id (기기 번호 등 고유 식별자)로 유저의 정보를 조회
+
+#### request
+
+```http
+GET ~/users/{"userId"}
+
+Content-Type: application/json
+```
+#### Path Parameter
+
+| Name     | Type    | Description      | Mandatory |
+| -------- | ------- | ---------------- | --------- |
+| `userId` | Integer | 유저 고유 식별자 | Y         |
+
+#### Response 
+
+| status code               | description                         |
+| ------------------------- | ----------------------------------- |
+| 200 OK                    | 유저의 정보를 반환한다.             |
+| 400 Bad Request           | Path Parameter 형식이 적합하지 않음 |
+| 500 Internal Server Error | 서버 에러                           |
+
+성공일 때 response body는 JSON 형식이며 아래와 같다.
+
+```json
+{
+  "userInfo": {
+    "id": 0,
+    "nickname": "홍길동"
+  },
+  "code": 200,
+  "message": "유저 정보 반환 성공!"
+}
+```
+
+| Name       | Type                            | Description                |
+| ---------- | ------------------------------- | -------------------------- |
+| `userInfo` | object of [userInfo](#userinfo) | 유저 정보를 담은 유저 객체 |
 
 
 
 
+
+# RESOURCE
 
 ---
-RESOURCE
 
 ### realTimeWeatherInfo 
 실시간 날씨 정보 개요  
