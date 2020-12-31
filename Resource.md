@@ -7,7 +7,7 @@
     - [regionInfo](#regioninfo)
     - [date](#date)
     - [temperatureInfo](#temperatureinfo)
-  - [hourlyWeatherInfo](#hourlyweatherinfo)
+  - [currentWeatherInfo](#currentweatherinfo)
     - [climateInfo](#climateinfo)
 
 
@@ -49,7 +49,7 @@
     }
   },
 
-  "hourlyWeatherInfo": {
+  "currentWeatherInfo": {
     "time": "오후 5시",
     "temperature": -4,
     "climateInfo": {
@@ -63,7 +63,7 @@
 | Name              | Type   | Description      |
 | --------------------- | ------ | -------------------------------- |
 | [dailyWeatherInfo](#dailyweatherinfo)  | object | 일자별 날씨 정보 |
-| [hourlyWeatherInfo](#hourlyweatherinfo) | object | 시간별 날씨 정보 |
+| [currentWeatherInfo](#currentweatherinfo) | object | 시간별 날씨 정보 |
   
   
 
@@ -99,8 +99,8 @@
 | [date](#date) | object | 오늘 일자 |
 |[temperatureInfo](#temperatureinfo)| object | 최저/최고 온도|
 
-### hourlyWeatherInfo 
-시간별 날씨 정보 개요  
+### currentWeatherInfo 
+현재 시간 날씨 정보 개요  
 
 
 #### example
