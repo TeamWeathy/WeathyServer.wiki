@@ -4,7 +4,7 @@
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/current-weather?lat={latitude}&lon={longitude}&time={current-time}` | 위도, 경도로 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/current-weather?code={code}&time={current-time}` | 행정코드로 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/hourly-weather?code={code}&time={current-time}` | 시간대별 날씨 조회 |
-
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weekly-weather?code={code}&time={current-time}` | 주별 날씨 조회 |
 ## Get Weather by Coord
 - 메인 뷰에서 위도, 경도, 현재 시간을 이용해 현재 날씨에 관한 정보를 조회한다.
 
@@ -227,7 +227,9 @@ Content-Type: application/json
              "humidity": 65,
              "pm": 0.43
         }
-    }
+    },
+    code: 200,
+    message: ""
 }
 ```
 
@@ -249,5 +251,60 @@ Content-Type: application/json
 | -- precipitation | integer | 강수량 |
 | -- humidity | integer | 습도 |
 | -- pm | double | 미세먼지 |
+| code | integer | 상태 코드 |
+| message | string | 상태 메세지 |
+
+## Get weekly weather
+- 주별 날씨를 조회한다.
+
+| 메소드 | 경로 | 설명 |
+|:---:|:---:|:---:|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weekly-weather?code={code}&time={current-time}` | 주별 날씨 조회 |
+
+### header
+```json
+Content-Type: application/json
+```
+
+### Query string
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `code` | integer | 행정 코드 | Y |
+| `time` | string | 'YYYY-MM-DD-HH' 형식의 현재 시간 | Y |
+
+### Response
+| status code               | description                              |
+| ------------------------- | --- |
+| 200 OK                    | 주별 날씨 정보 반환 |
+| 400 Bad Request           | Parameter 형식이 적합하지 않음     |
+| 500 Internal Server Error | 서버 에러                                |
+
+### 성공 시 Response Body
+```json
+{
+    
+    "weeklyWeatherArray": [
+       {
+            "time": "오후 5시",
+            "temperature": -4,
+            "climate": {
+      	        "id": 2312,
+                "description": "조금 흐리지만 따뜻함"
+            }
+       }
+    ],
+    code: 200,
+    message: ""
+}
+```
+
+| Name               | Type                                                 | Description                |
+| ------------------ | ---------------------------------------------------- | -------------------------- |
+| weeklyWeatherArray | array | 주간 날씨 정보 |
+| -- time | integer | 일 |
+| -- temperature | string | 요일 |
+| -- climate | object | 온도 정보 |
+| --- id | integer | 최대 온도 |
+| --- description | integer | 최저 온도 |
 | code | integer | 상태 코드 |
 | message | string | 상태 메세지 |
