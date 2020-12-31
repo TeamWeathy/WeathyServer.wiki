@@ -3,6 +3,7 @@
 |:---:|:---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/currentWeather?lat={latitude}&lon={longitude}&time={currentTime}` | 위도, 경도로 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/currentWeather?code={code}&time={currentTime}` | 행정코드로 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/hourly-weather?code={code}&time={currentTime}` | 시간대별 날씨 조회 |
 
 ## Get Weather by Coord
 - 메인 뷰에서 위도, 경도, 현재 시간을 이용해 현재 날씨에 관한 정보를 조회한다.
@@ -171,3 +172,45 @@ Content-Type: application/json
 | --- description | string | 기후 설명 text | 
 | code | integer | 상태 코드 |
 | message | string | 상태 메세지 |
+
+## Get Hourly Weather
+- 시간대별 날씨를 조회한다.
+
+| 메소드 | 경로 | 설명 |
+|:---:|:---:|:---:|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/hourly-weather?code={code}&time={currentTime}` | 시간대별 날씨 조회 |
+
+### Request
+```json
+Content-Type: application/json
+```
+
+### Query string
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `code` | integer | 행정 코드 | Y |
+| `time` | string | 'YYYY-MM-DD-HH' 형식의 현재 시간 | Y |
+
+### Response
+| status code               | description                              |
+| ------------------------- | --- |
+| 200 OK                    | 시간대별 날씨 정보 반환 |
+| 400 Bad Request           | Parameter 형식이 적합하지 않음     |
+| 500 Internal Server Error | 서버 에러                                |
+
+### 성공 시 Response Body
+```json
+{
+    "weather": {
+        "hourlyWeatherArray": [
+            {
+                "time": "오후 5시",
+                "temperature": -4,
+                "climate": {
+                    "id": 500,
+                    "description" : "조금 흐리지만 따뜻함"
+                }
+            },
+            ...
+        ],
+        "weaklyWeatherArray": [
