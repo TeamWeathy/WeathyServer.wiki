@@ -65,3 +65,97 @@ Content-Type: application/json
 | realTimeWeatherInfo   | object of [realTimeWeatherInfo](#realtimeweatherinfo)      | 실시간 날씨 정보를 담은 객체 |
 | code | integer | 상태 코드 |
 | message | string | 상태 메세지 |
+
+
+## 사용 Resource
+
+### realTimeWeatherInfo 
+실시간 날씨 정보 개요  
+
+#### example
+```json
+{
+  "dailyWeatherInfo": {
+    "regionInfo": {
+      "code": 123456,
+      "name": "경기도 수원시"
+    },
+    "date": {
+      "month": 12,
+      "day": 31,
+      "dayOfWeek": "목"
+    },
+    "temperatureInfo": {
+      "maxTemp": 4,
+      "minTemp": -3
+    }
+  },
+
+  "currentWeatherInfo": {
+    "time": "오후 5시",
+    "temperature": -4,
+    "climateInfo": {
+      "id": 2312,
+      "description": "조금 흐리지만 따뜻함"
+    }
+  }
+}
+```
+
+| Name              | Type   | Description      |
+| --------------------- | ------ | -------------------------------- |
+| [dailyWeatherInfo](#dailyweatherinfo)  | object | 일자별 날씨 정보 |
+| [currentWeatherInfo](#currentweatherinfo) | object | 시간별 날씨 정보 |
+  
+
+### dailyWeatherInfo 
+일자별 날씨 정보 개요
+  
+#### example
+```json
+{
+  "regionInfo": {
+    "code": 123456,
+    "name": "경기도 수원시"
+  },
+  "date": {
+    "month": 12,
+    "day": 31,
+    "dayOfWeek": "목"
+  },
+  "temperatureInfo": {
+    "maxTemp": 4,
+    "minTemp": -3
+  }
+}
+```
+
+| Name              | Type   | Description      |
+| ----------------- | ------ | ------------ |
+| [regionInfo](#regioninfo)  | object | 지역 정보 |
+| [date](#date) | object | 오늘 일자 |
+|[temperatureInfo](#temperatureinfo)| object | 최저/최고 온도|
+
+### currentWeatherInfo 
+현재 시간 날씨 정보 개요  
+
+
+#### example
+```json
+{
+  "time": "오후 5시",
+  "temperature": -4,
+  "climateInfo": {
+    "id": 2312,
+    "description": "조금 흐리지만 따뜻함"
+  }
+}
+```
+
+| Name              | Type   | Description      |
+| --------------------- | ------ | -------------------------------- |
+| time  | string | 현재 시간 |
+| temperature | integer | 현재 기온 |
+| [climateInfo](#climateinfo) | object | 기후 정보 |
+  
+  
