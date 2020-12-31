@@ -20,7 +20,7 @@ Content-Type: application/json
 
 ### Response
 | status code               | description                              |
-| :-------------------------: | :----------------------------------------: |
+| ------------------------- | ---------------------------------------- |
 | 200 OK                    | 실시간 현재 날씨에 관한 정보를 반환한다. |
 | 400 Bad Request           | Query string의 형식이 적합하지 않음      |
 | 500 Internal Server Error | 서버 에러                                |
