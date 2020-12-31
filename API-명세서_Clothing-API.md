@@ -96,13 +96,11 @@ Content-Type: application/json
 ### Response
 | status code               | description                              |
 | ------------------------- | ---------------------------------------- |
-| 200 OK                    | 실시간 현재 날씨에 관한 정보를 반환한다. |
+| 200 OK                    | 추가한 옷과 같은 카테고리의 옷 리스트를 반환 |
 | 400 Bad Request           | Parameter 형식이 적합하지 않음      |
 | 500 Internal Server Error | 서버 에러      |
 
 ### 성공 시 Response Body
-- 해당하는 카테고리 ID의 옷 정보만 Response
-```json
 ```json
 {
     "clothingArray": [
