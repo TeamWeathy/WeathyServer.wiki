@@ -13,3 +13,4 @@
     - [Get Weekly Weather](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-weekly-weather)
 - [Weathy API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API)
     - [Get Today's Weathy](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API#get-todays-weathy)
+    - [Record Today's Weather](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API#record-todays-weather)
