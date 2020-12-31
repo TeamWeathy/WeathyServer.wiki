@@ -2,7 +2,7 @@
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothing` | 옷 정보 조회 |
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothing?category={category_id}` | 옷 추가 |
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothing` | 옷 추가 |
 |![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/clothing` | 옷 삭제 |
 
 ## Get Clothing Array
@@ -64,7 +64,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|:---:|:---:|
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothing?category={category_id}` | 옷 추가 |
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothing` | 옷 추가 |
 
 ### Request
 ```json
@@ -76,21 +76,17 @@ Content-Type: application/json
 | :---: | :---: | :---: | :---: |
 | `user-id` | integer | 유저 고유 식별자 | Y |
 
-
-### Query String
-| Name   | Type   | Description          | Mandatory |
-| :------: | :------: | :----------: | :---------: |
-| `category`  | integer | 추가하고자 하는 옷의 카테고리 id | Y |
-
-
 ### Body
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
+| `category` | integer | 추가하고자 하는 옷의 카테고리 id | Y |
 | `name` | string | 옷의 이름 | Y |
+
 
 - 예시
 ```json
 {
+    "category": 2,
     "name": "기모 후드티"
 }
 ```
