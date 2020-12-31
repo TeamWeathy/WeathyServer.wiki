@@ -32,7 +32,7 @@
 ```json
 {
   "todayWeather": {
-    "regionInfo": {
+    "region": {
       "code": 123456,
       "name": "경기도 수원시"
     },
