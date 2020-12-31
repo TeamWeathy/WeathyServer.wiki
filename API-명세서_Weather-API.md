@@ -225,7 +225,7 @@ Content-Type: application/json
         "additionalWeather": {
              "precipitation": 0,
              "humidity": 65,
-             "pm": 0.43
+             "pm": 0
         }
     },
     "code": 200,
@@ -250,7 +250,7 @@ Content-Type: application/json
 | - additionalWeather | object | 추가 날씨 정보 |
 | -- precipitation | integer | 강수량 |
 | -- humidity | integer | 습도 |
-| -- pm | double | 미세먼지 |
+| -- pm | integer | 미세먼지 수치 |
 | code | integer | 상태 코드 |
 | message | string | 상태 메세지 |
 
