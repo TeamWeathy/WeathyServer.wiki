@@ -229,10 +229,11 @@ Content-Type: application/json
         }
     }
 }
+```
 
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
-| weather   | object | 시간별 날씨 정보 |
+|  weather   | object | 시간별 날씨 정보 |
 | - hourlyWeatherArray | array | 시간별 날씨 정보 |
 | -- temperature | integer | 시간별 온도 |
 | -- climate | object | 시간별 기후 |
