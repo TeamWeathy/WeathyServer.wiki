@@ -1,5 +1,31 @@
 # Resource
 
+## list
+
+- [realTimeWeatherInfo](#realtimeweatherinfo)
+  - [dailyWeatherInfo](#dailyweatherinfo)
+    - [regionInfo](#regioninfo)
+    - [date](#date)
+    - [temperatureInfo](#temperatureinfo)
+  - [hourlyWeatherInfo](#hourlyweatherinfo)
+    - [climateInfo](#climateinfo)
+
+
+- [userInfo](#userinfo)
+
+
+
+- [weathyInfo](#weathyInfo)
+  - [dailyWeatherInfo](#dailyWeatherInfo)
+  - clothingInfoList
+    - clothingInfo
+  - stampId
+  - feedback
+
+
+---
+
+
 ### realTimeWeatherInfo 
 실시간 날씨 정보 개요  
 
@@ -18,7 +44,7 @@
       "dayOfWeek": "목"
     },
     "temperatureInfo": {
-			"maxTemp": 4,
+      "maxTemp": 4,
       "minTemp": -3
     }
   },
@@ -36,8 +62,8 @@
 
 | Name              | Type   | Description      |
 | --------------------- | ------ | -------------------------------- |
-| dailyWeatherInfo  | object | 일자별 날씨 정보 |
-| hourlyWeatherInfo | object | 시간별 날씨 정보 |
+| [dailyWeatherInfo](#dailyweatherinfo)  | object | 일자별 날씨 정보 |
+| [hourlyWeatherInfo](#hourlyweatherinfo) | object | 시간별 날씨 정보 |
   
   
 
@@ -69,9 +95,9 @@
 
 | Name              | Type   | Description      |
 | ----------------- | ------ | ------------ |
-| regionInfo  | object | 지역 정보 |
-| date | object | 오늘 일자 |
-|temperatureInfo| object | 최저/최고 온도|
+| [regionInfo](#regioninfo)  | object | 지역 정보 |
+| [date](#date) | object | 오늘 일자 |
+|[temperatureInfo](#temperatureinfo)| object | 최저/최고 온도|
 
 ### hourlyWeatherInfo 
 시간별 날씨 정보 개요  
@@ -93,7 +119,7 @@
 | --------------------- | ------ | -------------------------------- |
 | time  | string | 현재 시간 |
 | temperature | integer | 현재 기온 |
-| climateInfo | object | 기후 정보 |
+| [climateInfo](#climateinfo) | object | 기후 정보 |
   
   
 
@@ -167,4 +193,66 @@
 | description | string | 기후 설명 text |
 
 
+
+
+---
+### userInfo 
+유저 정보 
+
+#### example
+```json
+{
+  "id": 2312,
+  "nickname": "홍길동"
+}
+```
+
+| Name              | Type   | Description      |
+| ----------------- | ------ | ------------ |
+| id  | integer | 유저 식별자 (기기 id) |
+| nickname | string | 유저 별명 |
+
+
+---
+
+### weathyInfo 
+오늘 일자와 과거 기록 중 가장 비슷한 날의 날씨 및 옷 정보
+
+#### example
+```json
+{
+  "dailyWeatherInfo": { },
+  "clothingInfoList": [],
+  "stampId": 1,
+  "feedback": "목도리가 좋아요~"
+}
+```
+
+| Name              | Type   | Description      |
+| ----------------- | ------ | ------------ |
+| [dailyWeatherInfo](#dailyweatherinfo)  | integer | 일자별 날씨 정보 |
+| [clothingInfoList](#clothinginfolist) | array | 옷 정보 리스트 |
+| [stampId](#stampid) | integer | 사용자가 기록한 이모지 id |
+| [feedback](#feedback) | string | 사용자 피드백 |
+
+
+### clothingInfoList 
+옷 정보 리스트 clothingInfo로 구성됨
+
+#### example
+```json
+[
+  {
+      "id": 1,
+      "categoryId": 2,
+      "name": "까만 후드티"
+  }
+]
+```
+##### clothingInfo
+| Name              | Type   | Description      |
+| ----------------- | ------ | ------------ |
+| id  | integer | 옷의 id |
+| categoryId | integer | 옷이 해당하는 카테고리 id |
+| name | string | 옷 이름 |
 
