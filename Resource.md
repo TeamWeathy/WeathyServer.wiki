@@ -20,15 +20,18 @@
 
 ---
 
+# RESOURCE
 
-### realTimeWeatherInfo 
+---
+
+### realTimeWeather 
 실시간 날씨 정보 개요  
 
 
 #### example
 ```json
 {
-  "dailyWeatherInfo": {
+  "todayWeather": {
     "regionInfo": {
       "code": 123456,
       "name": "경기도 수원시"
@@ -38,16 +41,16 @@
       "day": 31,
       "dayOfWeek": "목"
     },
-    "temperatureInfo": {
+    "temperature": {
       "maxTemp": 4,
       "minTemp": -3
     }
   },
 
-  "currentWeatherInfo": {
+  "currentWeather": {
     "time": "오후 5시",
     "temperature": -4,
-    "climateInfo": {
+    "climate": {
       "id": 2312,
       "description": "조금 흐리지만 따뜻함"
     }
@@ -57,22 +60,22 @@
 
 | Name              | Type   | Description      |
 | --------------------- | ------ | -------------------------------- |
-| [dailyWeatherInfo](#dailyweatherinfo)  | object | 일자별 날씨 정보 |
-| [currentWeatherInfo](#currentweatherinfo) | object | 시간별 날씨 정보 |
+| [todayWeather](#todayweather)  | object | 일자별 날씨 정보 |
+| [currentWeather](#currentweather) | object | 시간별 날씨 정보 |
   
   
 
 
   
   
-### dailyWeatherInfo 
+### todayWeather
 일자별 날씨 정보 개요  
 
 
 #### example
 ```json
 {
-  "regionInfo": {
+  "region": {
     "code": 123456,
     "name": "경기도 수원시"
   },
@@ -81,7 +84,7 @@
     "day": 31,
     "dayOfWeek": "목"
   },
-  "temperatureInfo": {
+  "temperature": {
     "maxTemp": 4,
     "minTemp": -3
   }
@@ -90,11 +93,11 @@
 
 | Name              | Type   | Description      |
 | ----------------- | ------ | ------------ |
-| [regionInfo](#regioninfo)  | object | 지역 정보 |
+| [region](#region)  | object | 지역 정보 |
 | [date](#date) | object | 오늘 일자 |
-|[temperatureInfo](#temperatureinfo)| object | 최저/최고 온도|
+|[temperature](#temperature)| object | 최저/최고 온도|
 
-### currentWeatherInfo 
+### currentWeather 
 현재 시간 날씨 정보 개요  
 
 
@@ -103,7 +106,7 @@
 {
   "time": "오후 5시",
   "temperature": -4,
-  "climateInfo": {
+  "climate": {
     "id": 2312,
     "description": "조금 흐리지만 따뜻함"
   }
@@ -114,12 +117,12 @@
 | --------------------- | ------ | -------------------------------- |
 | time  | string | 현재 시간 |
 | temperature | integer | 현재 기온 |
-| [climateInfo](#climateinfo) | object | 기후 정보 |
+| [climate](#climate) | object | 기후 정보 |
   
   
 
 
-### regionInfo 
+### region 
 지역 정보  
 
 #### example
@@ -153,7 +156,7 @@
 | day | integer | 일 |
 | dayOfWeek | string | 요일 |
 
-### temperatureInfo 
+### temperature 
 온도 정보 
 
 #### example
@@ -171,7 +174,7 @@
 | dayOfWeek | string | 요일 |
 
 
-### climateInfo 
+### climate 
 기후 정보 
 
 #### example
@@ -191,7 +194,7 @@
 
 
 ---
-### userInfo 
+### user 
 유저 정보 
 
 #### example
@@ -210,14 +213,14 @@
 
 ---
 
-### weathyInfo 
+### weathy 
 오늘 일자와 과거 기록 중 가장 비슷한 날의 날씨 및 옷 정보
 
 #### example
 ```json
 {
-  "dailyWeatherInfo": { },
-  "clothingInfoList": [],
+  "todayWeather": { },
+  "clothingArray": [],
   "stampId": 1,
   "feedback": "목도리가 좋아요~"
 }
@@ -225,14 +228,14 @@
 
 | Name              | Type   | Description      |
 | ----------------- | ------ | ------------ |
-| [dailyWeatherInfo](#dailyweatherinfo)  | integer | 일자별 날씨 정보 |
-| [clothingInfoList](#clothinginfolist) | array | 옷 정보 리스트 |
+| [todayWeather](#todayweather)  | integer | 일자별 날씨 정보 |
+| [clothingArray](#clothingarray) | array | 옷 정보 리스트 |
 | [stampId](#stampid) | integer | 사용자가 기록한 이모지 id |
 | [feedback](#feedback) | string | 사용자 피드백 |
 
 
-### clothingInfoList 
-옷 정보 리스트 clothingInfo로 구성됨
+### clothingArray 
+옷 정보 리스트 clothing로 구성됨
 
 #### example
 ```json
@@ -244,10 +247,9 @@
   }
 ]
 ```
-##### clothingInfo
+##### clothing
 | Name              | Type   | Description      |
 | ----------------- | ------ | ------------ |
 | id  | integer | 옷의 id |
 | categoryId | integer | 옷이 해당하는 카테고리 id |
 | name | string | 옷 이름 |
-
