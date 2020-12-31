@@ -1,6 +1,12 @@
 # API 명세서
 
-## api list
+## 전체 API 목록
+| 메소드 | 경로 | 설명 |
+|:---:|:---|:---:|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/currentWeather?lat={latitude}&lon={longitude}&time={currentTime}` | 위도, 경도로 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/currentWeather?code={code}&time={currentTime}` | 행정코드로 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:userId` | 유저 정보 조회 |
+
 - [Get weather api](#get-weather-api)
 - [Get weather by code api](#get-weather-by-code-api)
 - [Get user api](#get-user-api)
