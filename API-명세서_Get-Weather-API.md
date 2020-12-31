@@ -56,7 +56,7 @@ Content-Type: application/json
           "time": "오후 5시",
           "temperature": -4,
           "climateInfo": {
-            "id": 2312,
+            "id": 500,
             "description": "조금 흐리지만 따뜻함"
           }
         }
@@ -139,7 +139,7 @@ Content-Type: application/json
           "time": "오후 5시",
           "temperature": -4,
           "climateInfo": {
-            "id": 2312,
+            "id": 500,
             "description": "조금 흐리지만 따뜻함"
           }
         }
