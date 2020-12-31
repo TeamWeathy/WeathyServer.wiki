@@ -11,3 +11,5 @@
     - [Get Weather by Code](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-weather-by-code)
     - [Get Hourly Weather](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-hourly-weather)
     - [Get Weekly Weather](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-weekly-weather)
+- [Weathy API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API)
+    - [Get Today's Weathy](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API#get-todays-weathy)
