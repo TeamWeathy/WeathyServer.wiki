@@ -108,7 +108,7 @@ Content-Type: application/json
 | [currentWeatherInfo](#currentweatherinfo) | object | 시간별 날씨 정보 |
   
 
-###_dailyWeatherInfo_
+### dailyWeatherInfo
 일자별 날씨 정보 개요
   
 #### example
