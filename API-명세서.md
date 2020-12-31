@@ -1,15 +1,10 @@
 # API 명세서
 
-## 전체 API 목록
-| 메소드 | 경로 | 설명 |
-|:---:|:---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/currentWeather?lat={latitude}&lon={longitude}&time={currentTime}` | 위도, 경도로 날씨 조회 |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/currentWeather?code={code}&time={currentTime}` | 행정코드로 날씨 조회 |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:userId` | 유저 정보 조회 |
-
+## api list
 - [Get weather api](#get-weather-api)
 - [Get weather by code api](#get-weather-by-code-api)
 - [Get user api](#get-user-api)
+- [Get weathy api](#get-weathy-api)
 
 ## Get weather Api
 
@@ -209,6 +204,145 @@ Content-Type: application/json
 | `user` | object of [user](#user) | 유저 정보를 담은 유저 객체 |
 
 
+## Get weathy api
+
+오늘의 웨디 조회, 
+
+#### request
+
+```http
+GET ~/users/:user-id/weathy?code={code}
+
+Content-Type: application/json
+```
+
+####Path Parameter
+
+| Name      | Type    | Description      | Mandatory |
+| --------- | ------- | ---------------- | --------- |
+| `user-id` | Integer | 유저 고유 식별자 | Y         |
+
+#### Query string
+
+| Name   | Type    | Description | Mandatory |
+| ------ | ------- | ----------- | --------- |
+| `code` | Integer | 행정 코드   | Y         |
+
+#### Response 
+
+| status code               | description                    |
+| ------------------------- | ------------------------------ |
+| 200 OK                    | 웨디의 정보를 반환한다.        |
+| 400 Bad Request           | Parameter 형식이 적합하지 않음 |
+| 500 Internal Server Error | 서버 에러                      |
+
+
+
+성공일 때 response body는 JSON 형식이며 아래와 같다.
+
+```json
+{
+  "weathy": {
+    "todayWeather": {
+          "region": {
+            "code": 123456,
+            "name": "경기도 수원시"
+          },
+          "date": {
+            "month": 12,
+            "day": 31,
+            "dayOfWeek": "목"
+          },
+          "temperature": {
+            "maxTemp": 4,
+            "minTemp": -3
+          }
+        },
+    "clothingArray":[
+      {
+        "id": 1,
+        "categoryId": 2,
+        "name": "까만 후드티"
+      }
+    ],
+    "stampId": 1,
+    "feedback" "목도리를 하고 나갈껄 그랬어요"
+  }
+}
+```
+
+
+
+| Name            | Type                                      | Description             |
+| --------------- | ----------------------------------------- | ----------------------- |
+| `todayWeather`  | object of [todayWeather](#todayweather)   | 과거 기록된 당일의 날씨 |
+| `clothingArray` | Object of [clothingArray](#clothingarray) | 과거 기록된 당일의 의상 |
+| `stampId`       | Integer                                   | 기록한 이모지           |
+| `feedback`      | String                                    | 입력한 상세 정보        |
+
+
+## Get hourly weather api
+
+시간대별 날씨 조회 
+
+#### request
+
+```http
+GET ~/hourly-weather?code={code}&time={currentTime}
+
+Content-Type: application/json
+```
+
+#### Query string
+
+| Name   | Type    | Description                      | Mandatory |
+| ------ | ------- | -------------------------------- | --------- |
+| `code` | Integer | 행정 코드                        | Y         |
+| `time` | String  | 'YYYY-MM-DD-HH' 형식의 현재 시간 | Y         |
+
+
+
+#### Response 
+
+| status code               | description                    |
+| ------------------------- | ------------------------------ |
+| 200 OK                    | 시간대별 날씨 정보를 반환한다. |
+| 400 Bad Request           | Parameter 형식이 적합하지 않음 |
+| 500 Internal Server Error | 서버 에러                      |
+
+
+
+성공일 때 response body는 JSON 형식이며 아래와 같다.
+
+```json
+{
+  "weather": {
+    "hourlyWeatherArray":[
+      {
+        "time": "오후 5시",
+        "temperature": -4,
+        "climate": {
+         	"id": 2312,
+          "description": "조금 흐리지만 따뜻함"
+    	},
+     "weeklyWeatherArray": [
+       {
+        "time": "오후 5시",
+        "temperature": -4,
+        "climate": {
+         	"id": 2312,
+          "description": "조금 흐리지만 따뜻함"
+    	}
+     ],
+     "additionalWeather": {
+         "precipitation": ,
+         "humidity":,
+         "pm":
+       }
+    ]
+  }
+}
+```
 
 
 
@@ -411,8 +545,8 @@ Content-Type: application/json
 #### example
 ```json
 {
-  "dailyWeather": { },
-  "clothingList": [],
+  "todayWeather": { },
+  "clothingArray": [],
   "stampId": 1,
   "feedback": "목도리가 좋아요~"
 }
@@ -420,13 +554,13 @@ Content-Type: application/json
 
 | Name              | Type   | Description      |
 | ----------------- | ------ | ------------ |
-| [dailyWeather](#dailyweather)  | integer | 일자별 날씨 정보 |
-| [clothingList](#clothinglist) | array | 옷 정보 리스트 |
+| [todayWeather](#todayweather)  | integer | 일자별 날씨 정보 |
+| [clothingArray](#clothingarray) | array | 옷 정보 리스트 |
 | [stampId](#stampid) | integer | 사용자가 기록한 이모지 id |
 | [feedback](#feedback) | string | 사용자 피드백 |
 
 
-### clothingList 
+### clothingArray 
 옷 정보 리스트 clothing로 구성됨
 
 #### example
