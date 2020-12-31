@@ -4,7 +4,7 @@
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/current-weather?lat={latitude}&lon={longitude}&time={current-time}` | 위도, 경도로 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/current-weather?code={code}&time={current-time}` | 행정코드로 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/hourly-weather?code={code}&time={current-time}` | 시간대별 날씨 조회 |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weekly-weather?code={code}&time={current-time}` | 주별 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weekly-weather?code={code}&time={current-time}` | 주간 날씨 조회 |
 ## Get Weather by Coord
 - 메인 뷰에서 위도, 경도, 현재 시간을 이용해 현재 날씨에 관한 정보를 조회한다.
 
@@ -255,11 +255,11 @@ Content-Type: application/json
 | message | string | 상태 메세지 |
 
 ## Get Weekly Weather
-- 주별 날씨를 조회한다.
+- 주간 날씨를 조회한다.
 
 | 메소드 | 경로 | 설명 |
 |:---:|:---:|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weekly-weather?code={code}&time={current-time}` | 주별 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weekly-weather?code={code}&time={current-time}` | 주간 날씨 조회 |
 
 ### header
 ```json
