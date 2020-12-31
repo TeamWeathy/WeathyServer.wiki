@@ -180,7 +180,7 @@ Content-Type: application/json
 |:---:|:---:|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/hourly-weather?code={code}&time={current-time}` | 시간대별 날씨 조회 |
 
-### Request
+### header
 ```json
 Content-Type: application/json
 ```
@@ -210,7 +210,43 @@ Content-Type: application/json
                     "id": 500,
                     "description" : "조금 흐리지만 따뜻함"
                 }
-            },
-            ...
+            }
         ],
-        "weaklyWeatherArray": [
+        "weeklyWeatherArray": [
+            {
+                "time": "오후 5시",
+                "temperature": -4,
+                "climate": {
+         	    "id": 2312,
+                    "description": "조금 흐리지만 따뜻함"
+    	        }
+            }
+        ],
+        "additionalWeather": {
+             "precipitation": 0,
+             "humidity": 65,
+             "pm": 0.43
+        }
+    }
+}
+
+| Name               | Type                                                 | Description                |
+| ------------------ | ---------------------------------------------------- | -------------------------- |
+| weather   | object | 시간별 날씨 정보 |
+| - hourlyWeatherArray | array | 시간별 날씨 정보 |
+| -- temperature | integer | 시간별 온도 |
+| -- climate | object | 시간별 기후 |
+| --- id | integer | 기후 id |
+| --- description | string | 기후 묘사 |
+| - weeklyWeatherArray | array | 주간 날씨 정보 |
+| -- time | integer | 일 |
+| -- temperature | string | 요일 |
+| -- climate | object | 온도 정보 |
+| --- id | integer | 최대 온도 |
+| --- description | integer | 최저 온도 |
+| - additionalWeather | object | 추가 날씨 정보 |
+| -- precipitation | integer | 강수량 |
+| -- humidity | integer | 습도 |
+| -- pm | double | 미세먼지 |
+| code | integer | 상태 코드 |
+| message | string | 상태 메세지 |
