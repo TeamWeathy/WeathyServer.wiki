@@ -61,7 +61,7 @@ Content-Type: application/json
 ```
 
 | Name               | Type                                                 | Description                |
-| :------------------: | :----------------------------------------------------: | :--------------------------: |
+| ------------------ | ---------------------------------------------------- | -------------------------- |
 | realTimeWeatherInfo   | object of [realTimeWeatherInfo](#realtimeweatherinfo)      | 실시간 날씨 정보를 담은 객체 |
 | code | integer | 상태 코드 |
 | message | string | 상태 메세지 |
