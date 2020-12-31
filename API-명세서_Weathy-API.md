@@ -2,7 +2,9 @@
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/weathy?code={code}` | 오늘의 웨디 조회 |
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/record?date={date}` | 오늘 날씨 기록 |
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/weathy?date={date}` | 웨디 기록 |
+|![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id/weathy?date={date}` | 웨디 기록 수정 |
+|![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/weathy?date={date}` | 웨디 기록 삭제 |
 
 ## Get Today's Weathy
 - 오늘의 웨디를 조회한다
@@ -61,7 +63,7 @@ Content-Type: application/json
         ],
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요"
-    }
+    },
     "code": 200,
     "message": "오늘의 웨디 조회 성공"
 }
@@ -91,12 +93,12 @@ Content-Type: application/json
 | message | string | 상태 메시지 |
 
 
-## Record Today's Weather
-- 오늘의 날씨를 기록한다
+## Record Weathy
+- 오늘의 웨디를 기록한다
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/record?date={date}` | 오늘 날씨 기록 |
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/weathy?date={date}` | 웨디 기록 |
 
 ### Request
 ```json
@@ -107,7 +109,11 @@ Content-Type: application/json
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 |`user-id`| integer | 유저 고유 식별자 | Y |
-|`date`| integer | YYYYMMDD 형식 날짜 | Y |
+
+### Query string
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `date` | integer | YYYYMMDD 형식 날짜 | Y |
 
 ### Body
 | Name | Type | Description | Mandatory |
@@ -130,7 +136,7 @@ Content-Type: application/json
 ### Response
 | status code               | description |
 | ------------------------- | --- |
-| 200 OK                    | 오늘 날씨 기록 (성공 여부 반환) |
+| 200 OK                    | 웨디 기록 (성공 여부 반환) |
 | 400 Bad Request           | Parameter 형식이 적합하지 않음     |
 | 500 Internal Server Error | 서버 에러 |
 
@@ -138,7 +144,110 @@ Content-Type: application/json
 ```json
 {
     "code": 200,
-    "message": "오늘 날씨 기록 성공"
+    "message": "웨디 기록 성공"
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| code | integer | 상태 코드 |
+| message | string | 상태 메시지 |
+
+
+## Modify Weathy
+- 웨디 기록을 수정한다
+
+| 메소드 | 경로 | 설명 |
+|:---:|---|:---:|
+|![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id/weathy?date={date}` | 웨디 기록 수정 |
+
+### Request
+
+```json
+Content-Type: application/json
+```
+
+### Path Parameter
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `user-id` | integer | 유저 고유 식별자 | Y |
+
+### Query string
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `date` | integer | YYYYMMDD 형식 날짜 | Y |
+
+### Body
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+|`code`| integer | 행정 코드 | Y |
+|`clothes`| array | 옷 ID들의 리스트 | Y |
+|`stampId`| integer | 기록한 이모지 | Y |
+|`feedback`| string | 입력한 상세 정보 | |
+
+- 예시
+```json
+{
+    "code": 123456,
+    "clothes": [ 1, 3, 5, 6],
+    "stampId": 2,
+    "feedback": ""
+}
+```
+
+### Response
+| status code               | description                              |
+| ------------------------- | --- |
+| 200 OK                    | 웨디 기록 수정 (성공 여부 반환) |
+| 400 Bad Request           | Parameter 형식이 적합하지 않음     |
+| 500 Internal Server Error | 서버 에러                                |
+
+### 성공 시 Response Body
+```json
+{
+    "code": 200,
+    "message": "웨디 기록 수정 완료"
+}
+```
+| Name | Type | Description |
+| --- | --- | --- |
+| code | integer | 상태 코드 |
+| message | string | 상태 메시지 |
+
+## Delete Weathy
+- 웨디 기록을 삭제한다
+
+| 메소드 | 경로 | 설명 |
+|:---:|---|:---:|
+|![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/weathy?date={date}` | 웨디 기록 삭제 |
+
+### Request
+```json
+Content-Type: application/json
+```
+
+### Path Parameter
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+|`user-id`| integer | 유저 고유 식별자 | Y |
+
+### Query string
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `date` | integer | YYYYMMDD 형식 날짜 정보 | Y |
+
+### Response
+| status code               | description |
+| ------------------------- | --- |
+| 200 OK                    | 웨디 삭제 (성공 여부 반환) |
+| 400 Bad Request           | Parameter 형식이 적합하지 않음     |
+| 500 Internal Server Error | 서버 에러 |
+
+### 성공 시 Response Body
+```json
+{
+    "code": 200,
+    "message": "웨디 기록 삭제 성공"
 }
 ```
 
