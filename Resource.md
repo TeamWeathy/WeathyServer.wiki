@@ -12,11 +12,8 @@
 - [user](#user)
 - [weathy](#weathy)
   - [todayWeather](#todayweather)
-  - clothingArray
+  - [clothingArray](#clothingArray)
     - clothing
-  - stampId
-  - feedback
-
 
 ---
 
@@ -171,7 +168,6 @@
 | ----------------- | ------ | ------------ |
 | maxTemp  | integer | 최대 온도 |
 | minTemp | integer | 최저 온도 |
-| dayOfWeek | string | 요일 |
 
 
 ### climate 
@@ -228,10 +224,10 @@
 
 | Name              | Type   | Description      |
 | ----------------- | ------ | ------------ |
-| [todayWeather](#todayweather)  | integer | 일자별 날씨 정보 |
+| [todayWeather](#todayweather)  | object | 일자별 날씨 정보 |
 | [clothingArray](#clothingarray) | array | 옷 정보 리스트 |
-| [stampId](#stampid) | integer | 사용자가 기록한 이모지 id |
-| [feedback](#feedback) | string | 사용자 피드백 |
+| stampId | integer | 사용자가 기록한 이모지 id |
+| feedback | string | 사용자 피드백 |
 
 
 ### clothingArray 
