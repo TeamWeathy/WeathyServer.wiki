@@ -1,4 +1,4 @@
-# Clothing API
+# Clothes API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothes` | 옷 정보 조회 |<ul><li>[ ] </li></ul>|
