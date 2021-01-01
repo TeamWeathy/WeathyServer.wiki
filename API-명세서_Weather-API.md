@@ -1,13 +1,13 @@
 ## daily/extra 써야 함
 
 # Weather API
-| 메소드 | 경로 | 설명 |
-|:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&year={year}&month={month}&day={day}&hour={hour}` | 위치로 날씨 조회 |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&year={year}&month={month}&day={day}&hour={hour}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/daily?code={code}&year={year}&month={month}&day={day}` | 시작 일 기준 7일 이후까지의 일자 별 날씨 조회 |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&year={year}&month={month}&day={day}` | 일자의 상세(추가) 날씨 조회 |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&year={year}&month={month}&day={day}&hour={hour}` | 날씨 검색 |
+| 메소드 | 경로 | 설명 | 구현 여부 |
+|:---:|---|:---:| :---: |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&year={year}&month={month}&day={day}&hour={hour}` | 위치로 날씨 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&year={year}&month={month}&day={day}&hour={hour}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/daily?code={code}&year={year}&month={month}&day={day}` | 시작 일 기준 7일 이후까지의 일자 별 날씨 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&year={year}&month={month}&day={day}` | 일자의 상세(추가) 날씨 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&year={year}&month={month}&day={day}&hour={hour}` | 날씨 검색 |<ul><li>[ ] </li></ul>|
 
 ## Get Weather by Location
 - 위치 정보 (위도, 경도, 행정 코드) 를 이용하여 날씨 조회
