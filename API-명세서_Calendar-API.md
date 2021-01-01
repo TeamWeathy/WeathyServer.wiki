@@ -1,11 +1,12 @@
 # Calendar API
-| 메소드 | 경로 | 설명 |
-|:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?year={year}&month={month}` | 캘린더 월 조회 |
+| 메소드 | 경로 | 설명 | 개발 구현 여부 |
+|:---:|---|:---:|:---:|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?year={year}&month={month}` | 캘린더 월 조회 | <ul><li>[ ] </li></ul>|
 
 
 ## Get Monthly Calendar
-- 캘린더 '월' 조회
+- 캘린더 '월' 조회  
+- [ ] 구현 여부
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
