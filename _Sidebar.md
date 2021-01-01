@@ -19,3 +19,6 @@
     - [Record Weathy](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API#record-weathy)
     - [Modify Weathy](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API#modify-weathy)
     - [Delete Weathy](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API#delete-weathy)
+
+## API에 사용된 Resources (참고용)
+- [Resources](https://github.com/TeamWeathy/WeathyServer/wiki/Resource)
