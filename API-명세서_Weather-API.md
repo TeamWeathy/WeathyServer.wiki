@@ -36,40 +36,40 @@ Content-Type: application/json
 ### 성공 시 Response Body
 ```json
 {
-    "realTimeWeather": {
-        "todayWeather": {
-          "region": {
-            "code": 123456,
-            "name": "경기도 수원시"
-          },
-          "date": {
-            "month": 12,
-            "day": 31,
-            "dayOfWeek": "목요일"
-          },
-          "temperature": {
-            "maxTemp": 4,
-            "minTemp": -3
-          }
+    "overviewWeather": {
+        "dailyWeather": {
+            "region": {
+                "code": 123456,
+                "name": "경기도 수원시"
+            },
+            "date": {
+                "month": 12,
+                "day": 31,
+                "dayOfWeek": "목요일"
+            },
+            "temperature": {
+                "maxTemp": 4,
+                "minTemp": -3
+            }
         },
 
-        "currentWeather": {
-          "time": "오후 5시",
-          "temperature": -4,
-          "climate": {
-            "iconId": 500,
-            "description": "조금 흐리지만 따뜻함"
-          }
+        "hourlyWeather": {
+            "time": "오후 5시",
+            "temperature": -4,
+            "climate": {
+                "iconId": 500,
+                "description": "조금 흐리지만 따뜻함"
+            }
         }
-      },
-   "message": "실시간 날씨 정보 반환 성공"
+    },
+    "message": "실시간 날씨 정보 반환 성공"
 }
 ```
 
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
-| realTimeWeather   | object     | 실시간 날씨 정보를 담은 객체 |
-| - todayWeather | object | 일자별 날씨 정보 |
+| overviewWeather   | object     | 실시간 날씨 정보를 담은 객체 |
+| - dailyWeather | object | 일자별 날씨 정보 |
 | -- region | object | 지역 정보 |
 | --- code | integer | 해당 지역 행정 코드 |
 | --- name | string | 지역 이름 |
@@ -80,7 +80,7 @@ Content-Type: application/json
 | -- temperature | object | 최저/최고 온도 |
 | --- maxTemp | integer | 최고 온도 |
 | --- minTemp | integer  | 최저 온도 |
-| currentWeather | object | 시간별 날씨 정보 |
+| hourlyWeather | object | 시간별 날씨 정보 |
 | - time | string | 현재 시간 |
 | - temperature | integer | 현재 기온 |
 | - climate | object | 기후 정보 |
@@ -92,7 +92,7 @@ Content-Type: application/json
 - status code를 204로 보낼 것임
 ```json
 {
-    "realTimeWeather": NULL,
+    "overviewWeather": NULL,
     "message": "날씨 정보를 찾을 수 없음"
 }
 ```
@@ -122,38 +122,36 @@ Content-Type: application/json
 ### 성공 시 Response Body
 ```json
 {
-    "weather": {
-        "hourlyWeatherArray": [
-            {
-                "time": "오후 5시",
-                "temperature": -4,
-                "climate": {
-                    "iconId": 500,
-                    "description" : "조금 흐리지만 따뜻함"
-                }
+    "hourlyWeatherArray": [
+        {
+            "time": "오후 5시",
+            "temperature": -4,
+            "climate": {
+                "iconId": 500,
+                "description" : "조금 흐리지만 따뜻함"
             }
-        ]
-    },
+        },
+        ...
+    ],
     "message": "시간 별 날씨 조회 성공"
 }
 ```
 
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
-|  weather   | object | 날씨 |
-| - hourlyWeatherArray | array | 시간별 날씨 정보 |
-| -- time | string | 시간 정보 |
-| -- temperature | integer | 시간별 온도 |
-| -- climate | object | 시간별 기후 |
-| --- iconId | integer | 기후 id |
-| --- description | string | 기후 묘사 |
+| hourlyWeatherArray | array | 시간별 날씨 정보 |
+| - time | string | 시간 정보 |
+| - temperature | integer | 시간별 온도 |
+| - climate | object | 시간별 기후 |
+| -- iconId | integer | 기후 id |
+| -- description | string | 기후 묘사 |
 | message | string | 상태 메세지 |
 
 ### 날씨 조회에 실패한 경우
 - status code를 204로 보낼 것임
 ```json
 {
-    "weather": NULL,
+    "hourlyWeatherArray": NULL,
     "message": "날씨 정보를 찾을 수 없음"
 }
 ```
@@ -183,17 +181,18 @@ Content-Type: application/json
 ```json
 {
     "dailyWeatherArray": [
-       {
-            "time": "오후 5시",
-            "temperature": {
-                "maxTemp": 4,
-                "minTemp": -3
-            },
-            "climate": {
-      	        "iconId": 16,
-                "description": "조금 흐리지만 따뜻함"
-            }
-       }
+        {
+             "time": "오후 5시",
+             "temperature": {
+                 "maxTemp": 4,
+                 "minTemp": -3
+             },
+             "climate": {
+      	         "iconId": 16,
+                 "description": "조금 흐리지만 따뜻함"
+             }
+        },
+        ...
     ],
     "message": "일자 별 날씨 조회 성공"
 }
@@ -202,13 +201,13 @@ Content-Type: application/json
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
 | dailyWeatherArray | array | 주간 날씨 정보 |
-| -- time | integer | 일 |
-| -- temperature | string | 요일 |
-| --- maxTemp | integer | 최고 온도 |
-| --- minTemp | integer | 최저 온도 |
-| -- climate | object | 온도 정보 |
-| --- iconId | integer | 최대 온도 |
-| --- description | integer | 최저 온도 |
+| - time | integer | 일 |
+| - temperature | string | 요일 |
+| -- maxTemp | integer | 최고 온도 |
+| -- minTemp | integer | 최저 온도 |
+| - climate | object | 온도 정보 |
+| -- iconId | integer | 최대 온도 |
+| -- description | integer | 최저 온도 |
 | message | string | 상태 메세지 |
 
 ### 날씨 조회에 실패한 경우
@@ -216,9 +215,9 @@ Content-Type: application/json
 - 없는 날짜의 부분만 NULL로 감
 ```json
 {
-   "dailyWeatherArray": [
-       NULL,
-       {
+    "dailyWeatherArray": [
+        NULL,
+        {
             "time": "오후 5시",
             "temperature": {
                 "maxTemp": 4,
@@ -228,10 +227,10 @@ Content-Type: application/json
       	        "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
             }
-       },
-       ...       
-   ]
-   "message": "일부 날씨 정보 없음"
+        },
+        ...       
+    ],
+    "message": "일부 날씨 정보 없음"
 }
 ```
 
@@ -259,36 +258,34 @@ Content-Type: application/json
 ### 성공 시 Response Body
 ```json
 {
-    "realTimeWeatherArray": [
+    "overviewWeatherArray": [
         {
-            "todayWeather": {
-              "region": {
-                "code": 123456,
-                "name": "경기도 수원시"
-              },
-              "date": {
-                "month": 12,
-                "day": 31,
-                "dayOfWeek": "목요일"
-              },
-              "temperature": {
-                "maxTemp": 4,
-                "minTemp": -3
-              }
+            "dailyWeather": {
+                "region": {
+                    "code": 123456,
+                    "name": "경기도 수원시"
+                },
+                "date": {
+                    "month": 12,
+                    "day": 31,
+                    "dayOfWeek": "목요일"
+                },
+                "temperature": {
+                    "maxTemp": 4,
+                    "minTemp": -3
+                }
             },
 
-           "currentWeather": {
-              "time": "오후 5시",
-              "temperature": {
-                  "maxTemp": 4,
-                  "minTemp": -3
-              },
-              "climate": {
-                "iconId": 15,
-                "description": "조금 흐리지만 따뜻함"
-            }
-          }
+           "hourlyWeather": {
+               "time": "오후 5시",
+               "temperature": 4,
+               "climate": {
+                   "iconId": 15,
+                   "description": "조금 흐리지만 따뜻함"
+               }
+           }
         },
+        ...
      ],
     "message": "검색 성공"
 }
@@ -296,8 +293,8 @@ Content-Type: application/json
 
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
-| realTimeWeatherArray | array | 실시간 날씨 정보 리스트 |
-| - todayWeather | object | 일자별 날씨 정보 개요 |
+| overviewWeatherArray | array | 실시간 날씨 정보 리스트 |
+| - dailyWeather | object | 일자별 날씨 정보 개요 |
 | -- region | object | 지역 정보 |
 | --- code | integer | 해당 지역 행정 코드 |
 | --- name | string | 지역 이름 |
@@ -308,7 +305,7 @@ Content-Type: application/json
 | -- temperature | object | 온도 정보 |
 | --- maxTemp | integer | 최대 온도 |
 | --- minTemp | integer | 최저 온도 |
-| - currentWeather | object | 현재 시간 날씨 정보 개요 |
+| - hourlyWeather | object | 현재 시간 날씨 정보 개요 |
 | -- time | string | 현재 시간 |
 | -- temperature | integer | 현재 기온 |
 | -- climate | object | 기후 정보 |
