@@ -9,7 +9,7 @@
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&year={year}&month={month}&day={day}` | 일자의 상세(추가) 날씨 조회 |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&year={year}&month={month}&day={day}&hour={hour}` | 날씨 검색 |
 
-## Get Weather by Coord
+## Get Weather by Location
 - 위치 정보 (위도, 경도, 행정 코드) 를 이용하여 날씨 조회
 
 | 메소드 | 경로 | 설명 |
@@ -88,6 +88,16 @@ Content-Type: application/json
 | -- description | string | 기후 설명 text |
 | message | string | 상태 메세지 |
 
+### 날씨 조회에 실패한 경우
+- status code를 204로 보낼 것임
+```json
+{
+    "realTimeWeather": NULL,
+    "message": "날씨 정보를 찾을 수 없음"
+}
+```
+
+
 ## Get Hourly Weather Forecast
 - 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회
 
@@ -139,6 +149,15 @@ Content-Type: application/json
 | --- description | string | 기후 묘사 |
 | message | string | 상태 메세지 |
 
+### 날씨 조회에 실패한 경우
+- status code를 204로 보낼 것임
+```json
+{
+    "weather": NULL,
+    "message": "날씨 정보를 찾을 수 없음"
+}
+```
+
 
 ## Get Daily Weather Forecast
 - 시작 일 기준 7일 이후까지의 일자 별 날씨를 조회한다.
@@ -163,7 +182,7 @@ Content-Type: application/json
 ### 성공 시 Response Body
 ```json
 {
-    "weeklyWeatherArray": [
+    "dailyWeatherArray": [
        {
             "time": "오후 5시",
             "temperature": {
@@ -182,7 +201,7 @@ Content-Type: application/json
 
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
-| weeklyWeatherArray | array | 주간 날씨 정보 |
+| dailyWeatherArray | array | 주간 날씨 정보 |
 | -- time | integer | 일 |
 | -- temperature | string | 요일 |
 | --- maxTemp | integer | 최고 온도 |
@@ -192,8 +211,32 @@ Content-Type: application/json
 | --- description | integer | 최저 온도 |
 | message | string | 상태 메세지 |
 
+### 날씨 조회에 실패한 경우
+- status code는 207으로 보낼 것임
+- 없는 날짜의 부분만 NULL로 감
+```json
+{
+   "dailyWeatherArray": [
+       NULL,
+       {
+            "time": "오후 5시",
+            "temperature": {
+                "maxTemp": 4,
+                "minTemp": -3
+            },
+            "climate": {
+      	        "iconId": 16,
+                "description": "조금 흐리지만 따뜻함"
+            }
+       },
+       ...       
+   ]
+   "message": "일부 날씨 정보 없음"
+}
+```
+
 ## Search Weather 
-- 주소를 통해 검색한다.
+- 주소 이름을 통해 검색한다.
 
 | 메소드 | 경로 | 설명 |
 |:---:|:---:|:---:|
