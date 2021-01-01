@@ -38,3 +38,5 @@ Content-Type: application/json
 | - id | integer | 유저 id |
 | - nickname | string | 유저 닉네임 |
 | message | string | 상태 메시지 |
+
+// POST, PUT 작성하기
