@@ -1,15 +1,15 @@
 # Calendar API
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar/daily?date={date}` | 캘린더 일 조회 |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar/monthly?month={month}` | 캘린더 월 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar/detail?year={year}&month={month}&day={day}` | 웨디 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?year={year}&month={month}` | 캘린더 월 조회 |
 
-## Get Daily Calendar
-- 캘린더 '일' 조회
+## Get Weathy
+- 그 날 기록된 웨디를 조회 (캘린더에서)
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar/daily?date={date}` | 캘린더 일 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar/detail?year={year}&month={month}&day={day}` | 웨디 조회 |
 
 ### Request
 ```json
@@ -24,16 +24,16 @@ Content-Type: application/json
 ### Query string
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `date` | integer | YYYYMMDD 형식 날짜 | Y |
+| `year` | integer | 연도 (e.g., 2021) | Y |
+| `month` | integer | 월 (e.g., 12) | Y |
+| `day` | integer | 일 (e.g., 10) | Y |
 
-### Response
-| status code               | description                              |
-| ------------------------- | --- |
-| 200 OK                    | 그 날짜의 웨디 정보 반환 |
-| 400 Bad Request           | Parameter 형식이 적합하지 않음     |
-| 500 Internal Server Error | 서버 에러                                |
+### 웨디 정보가 있음
 
-### 성공 시 Response Body
+| status code               | 
+| ------------------------- | 
+| 200 OK                    | 
+
 ```json
 {
     "weathy": {
@@ -62,7 +62,6 @@ Content-Type: application/json
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요"
     },
-    "code": 200,
     "message": "웨디 기록 조회 성공"
 }
 ```
@@ -87,15 +86,28 @@ Content-Type: application/json
 | -- name | string | 옷 이름 |
 | - stampId | integer | 기록한 이모지 |
 | - feedback | string | 입력한 상세 정보 |
-| code | integer | 상태 코드 |
 | message | string | 상태 메시지 |
+
+### 웨디 정보가 없음
+
+| status code               |
+| ------------------------- |
+| 200 OK                    | 
+
+```json
+{
+    "weathy": NULL,
+    "message": "웨디 정보가 없음"
+}
+```
+
 
 ## Get Monthly Calendar
 - 캘린더 '월' 조회
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar/monthly?month={month}` | 캘린더 월 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?year={year}&month={month}` | 캘린더 월 조회 |
 
 ### Request
 ```json
@@ -110,16 +122,14 @@ Content-Type: application/json
 ### Query string
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `month` | integer | YYYYMM 형식 날짜 | Y |
+| `year` | integer | 년도 (e.g., 2021) | Y |
+| `month` | integer | 월 (e.g., 12) | Y |
 
-### Response
+### 성공 시 Response Body
 | status code               | description |
 | ------------------------- | --- |
 | 200 OK                    | 캘린더 정보 리스트 반환 |
-| 400 Bad Request           | Parameter 형식이 적합하지 않음     |
-| 500 Internal Server Error | 서버 에러 |
 
-### 성공 시 Response Body
 ```json
 {
     "calendarList": [
@@ -127,11 +137,9 @@ Content-Type: application/json
             "temperature": {
                 "maxTemp": 4,
                 "minTemp": -3
-            },
-            "stampId": 2
+            }
         }
     ],
-    "code": 200,
     "message": "캘린더 월 정보 조회 성공"
 }
 ```
@@ -142,6 +150,4 @@ Content-Type: application/json
 | - temperature | object | 온도 정보 |
 | -- maxTemp | integer | 최고 온도 |
 | -- minTemp | integer | 최저 온도 |
-| - stampId | integer | 기록한 이모지 |
-| code | integer | 상태 코드 |
 | message | string | 상태 메시지 |
