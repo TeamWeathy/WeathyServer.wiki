@@ -56,7 +56,7 @@ Content-Type: application/json
                 "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
             }
-        }
+        },
         "clothesArray": [
             {
                 "id": 1,
