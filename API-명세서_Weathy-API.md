@@ -48,6 +48,10 @@ Content-Type: application/json
             "temperature": {
                 "maxTemp": 4,
                 "minTemp": -3
+            },
+            "climate": {
+                "iconId": 16,
+                "description": "조금 흐리지만 따뜻함"
             }
         },
         "clothesArray": [
@@ -78,6 +82,9 @@ Content-Type: application/json
 | -- temperature | object | 온도 정보 |
 | --- maxTemp | integer | 최고 온도 |
 | --- minTemp | integer | 최저 온도 |
+| -- climate | object | 기후 정보 |
+| --- iconId | integer | 아이콘 id |
+| --- description | string | 기후 설명 |
 | - clothesArray | array | 옷 정보 리스트 |
 | -- id | integer | 옷 id |
 | -- categoryId | integer | 카테고리 id |
