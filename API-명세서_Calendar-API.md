@@ -36,7 +36,8 @@ Content-Type: application/json
                 "maxTemp": 4,
                 "minTemp": -3
             }
-        }
+        },
+        ...
     ],
     "message": "캘린더 월 정보 조회 성공"
 }
