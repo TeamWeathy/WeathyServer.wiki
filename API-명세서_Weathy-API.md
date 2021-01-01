@@ -36,7 +36,7 @@ Content-Type: application/json
 ```json
 {
     "weathy": {
-        "todayWeather": {
+        "dailyWeather": {
             "region": {
                 "code": 123456,
                 "name": "경기도 수원시"
@@ -49,18 +49,21 @@ Content-Type: application/json
             "temperature": {
                 "maxTemp": 4,
                 "minTemp": -3
-            },
+            }
+        },
+        "hourlyWeather": {
             "climate": {
                 "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
             }
-        },
+        }
         "clothesArray": [
             {
                 "id": 1,
                 "categoryId": 2,
                 "name": "까만 후드티"
-            }
+            },
+            ...
         ],
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요"
@@ -72,7 +75,7 @@ Content-Type: application/json
 | Name | Type | Description |
 | --- | --- | --- |
 | weathy | object | 웨디 정보 |
-| - todayWeather | object | 과거에 기록된 그날의 날씨 |
+| - dailyWeather | object | 과거에 기록된 그날의 날씨 |
 | -- region | object | 지역 정보 |
 | --- code | integer | 행정 코드 |
 | --- name | string | 지역 이름 |
@@ -83,6 +86,7 @@ Content-Type: application/json
 | -- temperature | object | 온도 정보 |
 | --- maxTemp | integer | 최고 온도 |
 | --- minTemp | integer | 최저 온도 |
+| - hourlyWeather | object | 그 시간의 날씨 |
 | -- climate | object | 기후 정보 |
 | --- iconId | integer | 아이콘 id |
 | --- description | string | 기후 설명 |
@@ -122,7 +126,7 @@ Content-Type: application/json
 ```json
 {
     "weathy": {
-        "todayWeather": {
+        "dailyWeather": {
             "region": {
                 "code": 123456,
                 "name": "경기도 수원시"
@@ -135,18 +139,21 @@ Content-Type: application/json
             "temperature": {
                 "maxTemp": 4,
                 "minTemp": -3
-            },
+            }
+        },
+        "hourlyWeather": {
             "climate": {
                 "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
             }
         },
-        "clothingArray": [
+        "clothesArray": [
             {
                 "id": 1,
                 "categoryId": 2,
                 "name": "까만 후드티"
-            }
+            },
+            ...
         ],
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요"
@@ -158,7 +165,7 @@ Content-Type: application/json
 | Name | Type | Description |
 | --- | --- | --- |
 | weathy | object | 웨디 정보 |
-| - todayWeather | object | 과거에 기록된 그날의 날씨 |
+| - dailyWeather | object | 과거에 기록된 그날의 날씨 |
 | -- region | object | 지역 정보 |
 | --- code | integer | 행정 코드 |
 | --- name | string | 지역 이름 |
@@ -169,10 +176,11 @@ Content-Type: application/json
 | -- temperature | object | 온도 정보 |
 | --- maxTemp | integer | 최고 온도 |
 | --- minTemp | integer | 최저 온도 |
+| - hourlyWeather | object | 그 시간의 날씨 |
 | -- climate | object | 기후 정보 |
 | --- iconId | integer | 아이콘 id |
 | --- description | string | 기후 설명 |
-| - clothingArray | array | 옷 정보 리스트 |
+| - clothesArray | array | 옷 정보 리스트 |
 | -- id | integer | 옷 id |
 | -- categoryId | integer | 카테고리 id |
 | -- name | string | 옷 이름 |
@@ -232,14 +240,12 @@ Content-Type: application/json
 ### 성공 시 Response Body
 ```json
 {
-    "code": 0,
     "message": "웨디 기록 성공"
 }
 ```
 
 | Name | Type | Description |
 | --- | --- | --- |
-| code | integer | 상태 코드 |
 | message | string | 상태 메시지 |
 
 
