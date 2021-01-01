@@ -1,4 +1,4 @@
-## URI 수정해야 함
+## daily/extra 써야 함
 
 # Weather API
 | 메소드 | 경로 | 설명 |
