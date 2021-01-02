@@ -90,7 +90,7 @@ Content-Type: application/json
 
 ### Request
 ```json
-x-access-token: {token}
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
