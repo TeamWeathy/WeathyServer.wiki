@@ -14,6 +14,7 @@
     - [Get Weather by Location](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-weather-by-location)
     - [Get Hourly Weather Forecast](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-hourly-weather-forecast)
     - [Get Daily Weather Forecast](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-daily-weather-forecast)
+    - [Get Extra Weather](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-extra-weather)
     - [Search Weather](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#search-weather)
 - [Weathy API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API)
     - [Get Recommended Weathy](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weathy-API#get-recommended-weathy)
