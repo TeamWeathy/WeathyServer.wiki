@@ -1,5 +1,3 @@
-## daily/extra 써야 함
-
 # Weather API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
@@ -16,7 +14,7 @@
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&year={year}&month={month}&day={day}&hour={hour}` | 위치로 날씨 조회 |
 
-### Request
+### header
 
 ```json
 Content-Type: application/json
@@ -233,6 +231,60 @@ Content-Type: application/json
     "message": "일부 날씨 정보 없음"
 }
 ```
+
+## Get Extra Weather 
+- 상세 날씨 (강수량, 습도, 풍속) 정보를 조회한다.
+
+| 메소드 | 경로 | 설명 |
+| :---: | :---: | :---: |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&year={year}&month={month}&day={day}` | 일자의 상세(추가) 날씨 조회 |<ul><li>[ ] </li></ul>| 
+
+### header
+```json
+Content-Type: application/json
+```
+
+### Query string
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `code` | integer | 행정 코드 | Y |
+| `year` | integer | 연도 (e.g., 2021) | Y |
+| `month` | integer | 월 (e.g., 12) | Y |
+| `day` | integer | 일 (e.g., 30) | Y |
+
+### 성공 시 Response Body
+```json
+{ 
+    "extraWeather": {
+        "rain": {
+            "value": 30,
+            "rating": 3
+        },
+        "humidity": {
+            "value": 60,
+            "rating": 2,
+        },
+        "wind": {
+            "value": 3.5,
+            "rating": 1
+        }
+    },
+    "message": "상세 날씨 조회 성공"
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| extraWeather | object | 상세 날씨 정보 |
+| - rain | object | 강수 정보 |
+| -- value | integer | 강수량 |
+| -- rating | integer | 강수 정도 (1:적게옴 ~ 5:많이옴) |
+| - humidity | integer | 습도 정보 |
+| -- value | integer | 습도 값 |
+| -- rating | integer | 습도 정도 (1:안습함 ~ 5:많이습함) |
+| - wind | object | 바람 정보 |
+| -- value | double | 풍속 (소수점 한자리)|
+| -- rating | integer | 바람 정도 (1:안붐 ~ 5:많이붐) |
 
 ## Search Weather 
 - 주소 이름을 통해 검색한다.
