@@ -122,7 +122,7 @@ Content-Type: application/json
 {
     "hourlyWeatherArray": [
         {
-            "time": "오후 5시",
+            "time": "17시",
             "temperature": -4,
             "climate": {
                 "iconId": 500,
