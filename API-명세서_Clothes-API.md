@@ -28,28 +28,45 @@ Content-Type: application/json
 
 ```json
 {
-    "clothesArray": [
-        {
-            "id": 1,
+    "closet": {
+        "상의": {
+            "categoryId": 1,
+            "clothes": [
+                 {
+                     "id": 1,
+                     "name": "까만 후드티"
+                 },
+                 {
+                     "id": 2,
+                     "name": "기모 바지"
+                 }
+            ],
+        "하의": {
             "categoryId": 2,
-            "name": "까만 후드티"
+            "clothes": [
+                 {
+                     "id": 3,
+                     "name": "기모 바지"
+                 },
+                 {
+                     "id": 4,
+                     "name": "트레이닝 바지"
+                 }
+            ]
         },
-        {
-            "id": 2,
-            "categoryId": 3,
-            "name": "기모 바지"
-        }
-    ],
+        ...
+    },
     "message": "옷 정보 조회 성공"
 }
 ```
 
 | Name | Type | Description |
 | --- | --- | --- |
-| clothesArray | array | 옷 정보들의 array |
-| - id | integer | 옷 id |
-| - categoryId | integer | 옷의 카테고리 id |
-| - name | string | 옷 이름 |
+| closet | object | 옷장 정보 |
+| - categoryId | integer | 카테고리 id |
+| - clothes | array | 옷 이름 |
+| -- id | string | 옷 id |
+| -- name | string | 옷 이름 |
 | message | string | 상태 메시지 |
 
 ## Add Clothes
@@ -90,28 +107,33 @@ Content-Type: application/json
 
 ```json
 {
-    "clothesArray": [
-        {
-            "id": 1,
-            "categoryId": 2,
-            "name": "까만 후드티"
+    "closet": {
+        "상의": {
+            "categoryId": 1,
+            "clothes": [
+                 {
+                     "id": 1,
+                     "name": "까만 후드티"
+                 },
+                 {
+                     "id": 2,
+                     "name": "기모 바지"
+                 }
+            ],
         },
-        {
-            "id": 3,
-            "categoryId": 2,
-            "name": "기모 후드티"
-        }
-    ],
+        ...
+    },
     "message": "옷 추가 성공"
 }
 ```
 
 | Name | Type | Description |
 | --- | --- | --- |
-| clothesArray | array | 옷 정보들의 array |
-| - id | integer | 옷 id |
-| - categoryId | integer | 옷의 카테고리 id |
-| - name | string | 옷 이름 |
+| closet | object | 옷장 정보 |
+| - categoryId | integer | 카테고리 id |
+| - clothes | array | 옷 이름 |
+| -- id | string | 옷 id |
+| -- name | string | 옷 이름 |
 | message | string | 상태 메시지 |
 
 ## Delete Multiple Clothes
@@ -146,26 +168,43 @@ Content-Type: application/json
 ### 성공 시 Response Body
 ```json
 {
-    "clothesArray": [
-        {
-            "id": 1,
+    "closet": {
+        "상의": {
+            "categoryId": 1,
+            "clothes": [
+                 {
+                     "id": 1,
+                     "name": "까만 후드티"
+                 },
+                 {
+                     "id": 2,
+                     "name": "기모 바지"
+                 }
+            ],
+        "하의": {
             "categoryId": 2,
-            "name": "까만 후드티"
+            "clothes": [
+                 {
+                     "id": 3,
+                     "name": "기모 바지"
+                 },
+                 {
+                     "id": 4,
+                     "name": "트레이닝 바지"
+                 }
+            ]
         },
-        {
-            "id": 2,
-            "categoryId": 3,
-            "name": "기모 바지"
-        }
-    ],
+        ...
+    },
     "message": "옷 삭제 성공"
 }
 ```
 
 | Name | Type | Description |
 | --- | --- | --- |
-| clothesArray | array | 옷 정보들의 array |
-| - id | integer | 옷 id |
-| - categoryId | integer | 옷의 카테고리 id |
-| - name | string | 옷 이름 |
+| closet | object | 옷장 정보 |
+| - categoryId | integer | 카테고리 id |
+| - clothes | array | 옷 이름 |
+| -- id | string | 옷 id |
+| -- name | string | 옷 이름 |
 | message | string | 상태 메시지 |
