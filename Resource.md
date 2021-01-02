@@ -18,6 +18,17 @@
       - iconId
       - description
 
+- [extraWeather](#extraweather)
+  - [rain](#rain)
+    - value
+    - rating
+  - [humidity](#humidity)
+    - value
+    - rating
+  - [wind](#wind)
+    - value
+    - rating
+
 - [user](#user)
 
 - [weathy](#weathy)
@@ -189,6 +200,89 @@
 | ----------------- | ------ | ------------ |
 | id  | integer | 기후 정보 ID |
 | description | string | 기후 설명 text |
+
+--- 
+
+### extraWeather
+상세 날씨 정보
+
+#### example
+```json
+{
+    "rain": {
+        "value": 30,
+        "rating": 3
+    },
+    "humidity": {
+        "value": 60,
+        "rating": 2,
+    },
+    "wind": {
+        "value": 3.5,
+        "rating": 1
+    }
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| [rain](#rain) | object | 강수 정보 |
+| [humidity](#humidity) | object | 습도 정보 |
+| [wind](#wind) | object | 바람 정보 |
+
+---
+
+### rain
+강수 정보
+
+#### example
+```json
+{
+    "value": 30,
+    "rating": 3
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| value | integer | 강수량 |
+| rating | integer | 강수 정도 (1:적게옴 ~ 5:많이옴) |
+
+--- 
+
+### humidity
+습도 정보
+
+#### example
+```json
+{
+    "value": 60,
+    "rating": 2
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| value | integer | 습도 값 |
+| rating | integer | 습도 정도 (1:안습함 ~ 5:많이습함) |
+
+--- 
+
+### wind
+바람 정보
+
+#### example
+```json
+{
+    "value": 3.5,
+    "rating": 1
+}
+```
+
+| Name | Type | Description |
+| --- | --- | --- |
+| value | double | 풍속 (소수점 한자리) |
+| rating | integer | 바람 정도 (1:안붐 ~ 5:많이붐) |
 
 ---
 ### user 
