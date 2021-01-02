@@ -90,8 +90,10 @@ Content-Type: application/json
 
 ### Request
 ```json
+x-access-token: {token}
 Content-Type: application/json
 ```
+
 ### Path Parameter
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
