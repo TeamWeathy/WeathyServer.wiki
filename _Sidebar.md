@@ -8,6 +8,8 @@
     - [Delete Multiple Clothes](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Clothes-API#delete-multiple-clothes)
 - [User API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_User-API)
     - [Get User](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_User-API#get-user)
+    - [Create User](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_User-API#create-user)
+    - [Modify User](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_User-API#modify-user)
 - [Weather API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API)
     - [Get Weather by Location](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-weather-by-location)
     - [Get Hourly Weather Forecast](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Weather-API#get-hourly-weather-forecast)
