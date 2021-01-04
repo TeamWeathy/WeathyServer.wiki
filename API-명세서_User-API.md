@@ -11,7 +11,7 @@
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id` | 유저 정보 조회 |
 
-### Request
+### Header
 ```json
 Content-Type: application/json
 ```
@@ -50,7 +50,7 @@ Content-Type: application/json
 |:---:|---|:---:|
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/user` | 유저 생성|
 
-### Request
+### Header
 ```json
 Content-Type: application/json
 ```
@@ -88,7 +88,7 @@ Content-Type: application/json
 |:---:|---|:---:|
 |![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id` | 유저 정보 수정 |
 
-### Request
+### Header
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
