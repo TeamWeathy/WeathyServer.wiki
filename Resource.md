@@ -34,11 +34,15 @@
 - [weathy](#weathy)
   - [dailyWeather](#dailyweather)
   - [hourlyWeather](#hourlyweather)   // climate 만 사용
-  - [clothesArray](#clothesArray)
-    - clothing
-      - id
+  - [closet](#closet)
+    - top
       - categoryId
-      - name
+      - clothes
+       - id
+       - name
+   - bottom { // top과 동일 }
+   - outer { // top과 동일 }
+   - etc { // top과 동일 }
 
 ---
 ### overviewWeather 
