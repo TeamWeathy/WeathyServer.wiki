@@ -12,9 +12,10 @@
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothes` | 옷 정보 조회 |
 
-### Request
+### Header
 
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -76,8 +77,9 @@ Content-Type: application/json
 |:---:|:---:|:---:|
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothes` | 옷 추가 |
 
-### Request
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -143,8 +145,9 @@ Content-Type: application/json
 |:---:|:---:|:---:|
 |![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/clothes` | 옷 삭제 |
 
-### Request
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
