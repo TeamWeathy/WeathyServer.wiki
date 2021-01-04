@@ -103,7 +103,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|:---:|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&year={year}&month={month}&day={day}&start-hour={hour}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&year={year}&month={month}&day={day}&hour={hour}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |
 
 ### Header
 ```json
