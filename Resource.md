@@ -40,9 +40,9 @@
       - clothes
        - id
        - name
-   - bottom { // top과 동일 }
-   - outer { // top과 동일 }
-   - etc { // top과 동일 }
+    - bottom { // top과 동일 }
+    - outer { // top과 동일 }
+    - etc { // top과 동일 }
 
 ---
 ### overviewWeather 
