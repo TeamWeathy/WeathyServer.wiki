@@ -14,8 +14,9 @@
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/weathy/recommend?code={code}&year={year}&month={month}&day={day}` | 추천 웨디 조회 |
 
-### Request
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -106,8 +107,9 @@ Content-Type: application/json
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar/detail?year={year}&month={month}&day={day}` | 웨디 조회 |
 
-### Request
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -205,8 +207,9 @@ Content-Type: application/json
 |:---:|---|:---:|
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/weathy?year={year}&month={month}&day={day}` | 웨디 기록 |
 
-### Request
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -266,9 +269,10 @@ Content-Type: application/json
 |:---:|---|:---:|
 |![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id/weathy/:weathy-id` | 웨디 기록 수정 |
 
-### Request
+### Header
 
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -315,8 +319,9 @@ Content-Type: application/json
 |:---:|---|:---:|
 |![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/weathy/:weathy-id` | 웨디 기록 삭제 |
 
-### Request
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
