@@ -11,8 +11,9 @@
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?year={year}&month={month}` | 캘린더 월 조회 |
 
-### Request
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
