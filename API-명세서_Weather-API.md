@@ -14,9 +14,10 @@
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&year={year}&month={month}&day={day}&hour={hour}` | 위치로 날씨 조회 |
 
-### header
+### Header
 
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -104,8 +105,9 @@ Content-Type: application/json
 |:---:|:---:|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&year={year}&month={month}&day={day}&start-hour={hour}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |
 
-### header
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -164,8 +166,9 @@ Content-Type: application/json
 |:---:|---|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/daily?code={code}&year={year}&month={month}&day={day}` | 시작 일 기준 7일 이후까지의 일자 별 날씨 조회 |
 
-### header
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -243,8 +246,9 @@ Content-Type: application/json
 | :---: | :---: | :---: |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&year={year}&month={month}&day={day}` | 일자의 상세(추가) 날씨 조회 |<ul><li>[ ] </li></ul>| 
 
-### header
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
@@ -297,8 +301,9 @@ Content-Type: application/json
 |:---:|:---:|:---:|
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&year={year}&month={month}&day={day}&hour={hour}` | 날씨 검색 |
 
-### header
+### Header
 ```json
+x-access-token: {"token"}
 Content-Type: application/json
 ```
 
