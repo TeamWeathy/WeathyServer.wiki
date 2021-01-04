@@ -327,23 +327,49 @@
 
 ---
 
-### clothesArray 
+### closet
 옷 정보 clothes 들의 array
+category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있음.
 
 #### example
 ```json
-[
-    {
-        "id": 1,
-        "categoryId": 2,
-        "name": "까만 후드티"
+{
+    "top": {
+        "categoryId": 1,
+        "clothes": [
+            {
+                "id": 1,
+                "name": "까만 후드티"
+            },
+            ...
+        ]
     },
-    ...
-]
+    "bottom": { ... },
+    "outer": { ... },
+    "etc": { ... }
+}
 ```
-### clothing
-| Name              | Type   | Description      |
-| ----------------- | ------ | ------------ |
-| id  | integer | 옷의 id |
-| categoryId | integer | 옷이 해당하는 카테고리 id |
-| name | string | 옷 이름 |
+
+| Name | Type | Description |
+| --- | --- | --- |
+| top | object | 상의 정보 |
+| - categoryId | integer | 카테고리 id |
+| - clothes | object | 옷 정보 |
+| -- id | integer | 옷 id |
+| -- name | string | 옷 이름 |
+| bottom | object | 하의 정보 |
+| - categoryId | integer | 카테고리 id |
+| - clothes | object | 옷 정보 |
+| -- id | integer | 옷 id |
+| -- name | string | 옷 이름 |
+| outer | object | 외투 정보 |
+| - categoryId | integer | 카테고리 id |
+| - clothes | object | 옷 정보 |
+| -- id | integer | 옷 id |
+| -- name | string | 옷 이름 |
+| etc | object | 옷 정보 |
+| - categoryId | integer | 카테고리 id |
+| - clothes | object | 옷 정보 |
+| -- id | integer | 옷 id |
+| -- name | string | 옷 이름 |
+
