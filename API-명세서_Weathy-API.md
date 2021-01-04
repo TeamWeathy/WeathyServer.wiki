@@ -55,7 +55,8 @@ Content-Type: application/json
             "climate": {
                 "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
-            }
+            },
+            "pop": 30.0
         },
         "clothesArray": [
             {
@@ -145,7 +146,8 @@ Content-Type: application/json
             "climate": {
                 "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
-            }
+            },
+            "pop": 30.0
         },
         "clothesArray": [
             {
