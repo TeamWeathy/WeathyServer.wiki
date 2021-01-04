@@ -57,7 +57,8 @@ Content-Type: application/json
             "climate": {
                 "iconId": 500,
                 "description": "조금 흐리지만 따뜻함"
-            }
+            },
+            "pop": 30.0
         }
     },
     "message": "실시간 날씨 정보 반환 성공"
@@ -127,7 +128,8 @@ Content-Type: application/json
             "climate": {
                 "iconId": 500,
                 "description" : "조금 흐리지만 따뜻함"
-            }
+            },
+            "pop": 30.0
         },
         ...
     ],
@@ -188,7 +190,8 @@ Content-Type: application/json
              "climate": {
       	         "iconId": 16,
                  "description": "조금 흐리지만 따뜻함"
-             }
+             },
+             "pop": 30.0
         },
         ...
     ],
@@ -224,7 +227,8 @@ Content-Type: application/json
             "climate": {
       	        "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
-            }
+            },
+            "pop": 30.0
         },
         ...       
     ],
@@ -334,7 +338,8 @@ Content-Type: application/json
                "climate": {
                    "iconId": 15,
                    "description": "조금 흐리지만 따뜻함"
-               }
+               },
+               "pop": 30.0
            }
         },
         ...
