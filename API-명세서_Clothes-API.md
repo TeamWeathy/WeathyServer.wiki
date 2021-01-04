@@ -30,19 +30,17 @@ Content-Type: application/json
 ```json
 {
     "closet": {
-        "상의": {
+        "top": {
             "categoryId": 1,
             "clothes": [
                  {
                      "id": 1,
                      "name": "까만 후드티"
                  },
-                 {
-                     "id": 2,
-                     "name": "기모 바지"
-                 }
-            ],
-        "하의": {
+                 ...
+            ]
+        },
+        "bottom": {
             "categoryId": 2,
             "clothes": [
                  {
@@ -52,7 +50,8 @@ Content-Type: application/json
                  {
                      "id": 4,
                      "name": "트레이닝 바지"
-                 }
+                 },
+                 ...
             ]
         },
         ...
@@ -110,7 +109,7 @@ Content-Type: application/json
 ```json
 {
     "closet": {
-        "상의": {
+        "top": {
             "categoryId": 1,
             "clothes": [
                  {
@@ -121,9 +120,8 @@ Content-Type: application/json
                      "id": 2,
                      "name": "기모 바지"
                  }
-            ],
-        },
-        ...
+            ]
+        }
     },
     "message": "옷 추가 성공"
 }
@@ -132,10 +130,11 @@ Content-Type: application/json
 | Name | Type | Description |
 | --- | --- | --- |
 | closet | object | 옷장 정보 |
-| - categoryId | integer | 카테고리 id |
-| - clothes | array | 옷 이름 |
-| -- id | string | 옷 id |
-| -- name | string | 옷 이름 |
+| - top | object | 상의 정보 |
+| -- categoryId | integer | 카테고리 id |
+| -- clothes | array | 옷 이름 |
+| --- id | string | 옷 id |
+| --- name | string | 옷 이름 |
 | message | string | 상태 메시지 |
 
 ## Delete Multiple Clothes
@@ -172,7 +171,7 @@ Content-Type: application/json
 ```json
 {
     "closet": {
-        "상의": {
+        "top": {
             "categoryId": 1,
             "clothes": [
                  {
@@ -181,23 +180,13 @@ Content-Type: application/json
                  },
                  {
                      "id": 2,
-                     "name": "기모 바지"
-                 }
-            ],
-        "하의": {
-            "categoryId": 2,
-            "clothes": [
-                 {
-                     "id": 3,
-                     "name": "기모 바지"
-                 },
-                 {
-                     "id": 4,
-                     "name": "트레이닝 바지"
+                     "name": "기모 티"
                  }
             ]
         },
-        ...
+        "bottom": { ... },
+        "outer": { ... },
+        "etc": { ... }
     },
     "message": "옷 삭제 성공"
 }
@@ -206,8 +195,24 @@ Content-Type: application/json
 | Name | Type | Description |
 | --- | --- | --- |
 | closet | object | 옷장 정보 |
-| - categoryId | integer | 카테고리 id |
-| - clothes | array | 옷 이름 |
-| -- id | string | 옷 id |
-| -- name | string | 옷 이름 |
+| - top | object | 상의 정보 |
+| -- categoryId | integer | 카테고리 id |
+| -- clothes | object | 옷 정보 |
+| --- id | integer | 옷 id |
+| --- name | string | 옷 이름 |
+| - bottom | object | 하의 정보 |
+| -- categoryId | integer | 카테고리 id |
+| -- clothes | object | 옷 정보 |
+| --- id | integer | 옷 id |
+| --- name | string | 옷 이름 |
+| - outer | object | 외투 정보 |
+| -- categoryId | integer | 카테고리 id |
+| -- clothes | object | 옷 정보 |
+| --- id | integer | 옷 id |
+| --- name | string | 옷 이름 |
+| - etc | object | 옷 정보 |
+| -- categoryId | integer | 카테고리 id |
+| -- clothes | object | 옷 정보 |
+| --- id | integer | 옷 id |
+| --- name | string | 옷 이름 |
 | message | string | 상태 메시지 |
