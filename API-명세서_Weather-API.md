@@ -15,6 +15,10 @@
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&date={date}` | 위치로 날씨 조회 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
 
 ```json
 x-access-token: {"token"}
@@ -108,6 +112,11 @@ Content-Type: application/json
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&date={date}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
@@ -169,6 +178,11 @@ Content-Type: application/json
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/daily?code={code}&date={date}` | 시작 일 기준 7일 이후까지의 일자 별 날씨 조회 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
@@ -247,6 +261,11 @@ Content-Type: application/json
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&date={date}` | 일자의 상세(추가) 날씨 조회 |<ul><li>[ ] </li></ul>| 
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
@@ -309,6 +328,11 @@ Content-Type: application/json
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&date={date}` | 날씨 검색 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
