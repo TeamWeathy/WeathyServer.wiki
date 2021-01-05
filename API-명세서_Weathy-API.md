@@ -282,6 +282,14 @@ Content-Type: application/json
 }
 ```
 
+### 다른 사람의 Weathy에 접근함
+- status code를 403으로 보낼 것임.
+```json
+{
+    "message": "잘못된 Weathy에 접근함"
+}
+```
+
 
 ## Modify Weathy
 - 웨디 기록을 수정한다
@@ -332,6 +340,14 @@ Content-Type: application/json
 | --- | --- | --- |
 | string | message | 상태 메시지 |
 
+### 다른 사람의 Weathy에 접근함
+- status code를 403으로 보낼 것임.
+```json
+{
+    "message": "잘못된 Weathy에 접근함"
+}
+```
+
 
 ## Delete Weathy
 - 웨디 기록을 삭제한다
@@ -361,3 +377,11 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | string | message | 상태 메시지 |
+
+### 다른 사람의 Weathy에 접근함
+- status code를 403으로 보낼 것임.
+```json
+{
+    "message": "잘못된 Weathy에 접근함"
+}
+```
