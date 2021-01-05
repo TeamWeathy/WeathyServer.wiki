@@ -79,37 +79,53 @@ Content-Type: application/json
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| weathy? | object | 웨디 정보 |
-| - dailyWeather | object | 과거에 기록된 그날의 날씨 |
-| -- region | object | 지역 정보 |
-| --- code | integer | 행정 코드 |
-| --- name | string | 지역 이름 |
-| -- date | object | 날짜 정보 |
-| --- month | integer | 월 |
-| --- day | integer | 일 |
-| --- dayOfWeek | string | 요일 |
-| -- temperature | object | 온도 정보 |
-| --- maxTemp | integer | 최고 온도 |
-| --- minTemp | integer | 최저 온도 |
-| - hourlyWeather | object | 그 시간의 날씨 |
-| -- climate | object | 기후 정보 |
-| --- iconId | integer | 아이콘 id |
-| --- description | string | 기후 설명 |
-| -- pop | integer | 강수 확률 |
-| - closet | object | 옷 정보 리스트 |
-| -- top | object | 상의 정보 |
-| --- categoryId | integer | 카테고리 id |
-| --- clothes | object | 옷 정보 |
-| ---- id | integer | 옷 id |
-| ---- name | string | 옷 이름 |
-| -- bottom | object | 하의 정보 |
-| -- outer | object | 외투 정보 |
-| -- etc | object | 기타 정보 |
-| - stampId | integer | 기록한 이모지 |
-| - feedback | string | 입력한 상세 정보 |
-| message | string | 상태 메시지 |
+| Weathy? | weathy | 웨디 정보 |
+| - DailyWeather | dailyWeather | 일자 날씨 정보 |
+| -- Region | region | 위치 정보 |
+| --- int | code | 행정 코드 |
+| --- string | name | 지역 이름 |
+| -- Date | date | 날짜 정보 |
+| --- int | month | 월 |
+| --- int | day | 일 |
+| --- string | dayOfWeek | 요일 |
+| -- HighLowTemp | temperature | |
+| --- int | maxTemp | 최고 온도 |
+| --- int | minTemp | 최저 온도 |
+| - HourlyWeather | hourlyWeather | 시간별 날씨 |
+| -- Climate | climate | 기후 정보 |
+| --- int | iconId | 아이콘 id |
+| --- string | description | 기후 설명 |
+| -- int | pop | 강수 확률 |
+| - Closet | closet | |
+| -- ClothesType | top | 상의 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- List<Clothes?> | clothes | |
+| ---- clothes | | 옷 정보 |
+| ----- int | id | 옷 id |
+| ----- string | name | 옷 이름 |
+| -- ClothesType | bottom | 하의 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- List<Clothes?> | clothes | |
+| ---- clothes | | 옷 정보 |
+| ----- int | id | 옷 id |
+| ----- string | name | 옷 이름 |
+| -- ClothesType | outer | 외투 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- List<Clothes?> | clothes | |
+| ---- clothes | | 옷 정보 |
+| ----- int | id | 옷 id |
+| ----- string | name | 옷 이름 |
+| -- ClothesType | etc | 기타 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- List<Clothes?> | clothes | |
+| ---- clothes | | 옷 정보 |
+| ----- int | id | 옷 id |
+| ----- string | name | 옷 이름 |
+| - int | stampId | 기록한 이모지 |
+| - string | feedback | 입력한 상세 정보 |
+| string | message | 상태 메시지 |
 
 ## Get Weathy
 - 특정 날짜의 웨디를 조회한다
@@ -179,37 +195,53 @@ Content-Type: application/json
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| weathy? | object | 웨디 정보 |
-| - dailyWeather | object | 과거에 기록된 그날의 날씨 |
-| -- region | object | 지역 정보 |
-| --- code | integer | 행정 코드 |
-| --- name | string | 지역 이름 |
-| -- date | object | 날짜 정보 |
-| --- month | integer | 월 |
-| --- day | integer | 일 |
-| --- dayOfWeek | string | 요일 |
-| -- temperature | object | 온도 정보 |
-| --- maxTemp | integer | 최고 온도 |
-| --- minTemp | integer | 최저 온도 |
-| - hourlyWeather | object | 그 시간의 날씨 |
-| -- climate | object | 기후 정보 |
-| --- iconId | integer | 아이콘 id |
-| --- description | string | 기후 설명 |
-| -- pop | integer | 강수 확률 |
-| - closet | object | 옷 정보 리스트 |
-| -- top | object | 상의 정보 |
-| --- categoryId | integer | 카테고리 id |
-| --- clothes | object | 옷 정보 |
-| ---- id | integer | 옷 id |
-| ---- name | string | 옷 이름 |
-| -- bottom | object | 하의 정보 |
-| -- outer | object | 외투 정보 |
-| -- etc | object | 기타 정보 |
-| - stampId | integer | 기록한 이모지 |
-| - feedback | string | 입력한 상세 정보 |
-| message | string | 상태 메시지 |
+| Weathy? | weathy | 웨디 정보 |
+| - DailyWeather | dailyWeather | 일자 날씨 정보 |
+| -- Region | region | 위치 정보 |
+| --- int | code | 행정 코드 |
+| --- string | name | 지역 이름 |
+| -- Date | date | 날짜 정보 |
+| --- int | month | 월 |
+| --- int | day | 일 |
+| --- string | dayOfWeek | 요일 |
+| -- HighLowTemp | temperature | |
+| --- int | maxTemp | 최고 온도 |
+| --- int | minTemp | 최저 온도 |
+| - HourlyWeather | hourlyWeather | 시간별 날씨 |
+| -- Climate | climate | 기후 정보 |
+| --- int | iconId | 아이콘 id |
+| --- string | description | 기후 설명 |
+| -- int | pop | 강수 확률 |
+| - Closet | closet | |
+| -- ClothesType | top | 상의 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- List<Clothes?> | clothes | |
+| ---- clothes | | 옷 정보 |
+| ----- int | id | 옷 id |
+| ----- string | name | 옷 이름 |
+| -- ClothesType | bottom | 하의 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- List<Clothes?> | clothes | |
+| ---- clothes | | 옷 정보 |
+| ----- int | id | 옷 id |
+| ----- string | name | 옷 이름 |
+| -- ClothesType | outer | 외투 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- List<Clothes?> | clothes | |
+| ---- clothes | | 옷 정보 |
+| ----- int | id | 옷 id |
+| ----- string | name | 옷 이름 |
+| -- ClothesType | etc | 기타 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- List<Clothes?> | clothes | |
+| ---- clothes | | 옷 정보 |
+| ----- int | id | 옷 id |
+| ----- string | name | 옷 이름 |
+| - int | stampId | 기록한 이모지 |
+| - string | feedback | 입력한 상세 정보 |
+| string | message | 상태 메시지 |
 
 ### 웨디 정보가 없음
 ```json
@@ -243,12 +275,12 @@ Content-Type: application/json
 | `date` | date | YYYY-MM-DD (e.g., 2021-01-25) | Y |
 
 ### Body
-| Name | Type | Description | Mandatory |
+| Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-|`code`| integer | 행정 코드 | Y |
-|`clothes`| array | 옷 ID들의 리스트 | Y |
-|`stampId`| integer | 기록한 이모지 | Y |
-|`feedback`| string | 입력한 상세 정보 | N |
+| int | `code` | 행정 코드 | Y |
+| List<int> | `clothes` | 옷 id들의 리스트 | Y |
+| int | `stampId` | 기록한 이모지 | Y |
+| string | `feedback` | 입력한 상세 정보 | N |
 
 - 예시
 ```json
@@ -266,9 +298,9 @@ Content-Type: application/json
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| message | string | 상태 메시지 |
+| string | message | 상태 메시지 |
 
 
 ### 중복된 날짜 혹은 날씨를 가져올 수 없는 날짜에 Weathy를 작성한 경우
@@ -301,12 +333,12 @@ Content-Type: application/json
 
 
 ### Body
-| Name | Type | Description | Mandatory |
+| Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-|`code`| integer | 행정 코드 | Y |
-|`clothes`| array | 옷 ID들의 리스트 | Y |
-|`stampId`| integer | 기록한 이모지 | Y |
-|`feedback`| string | 입력한 상세 정보 | N |
+| int | `code` | 행정 코드 | Y |
+| List<int> | `clothes` | 옷 id들의 리스트 | Y |
+| int | `stampId` | 기록한 이모지 | Y |
+| string | `feedback` | 입력한 상세 정보 | N |
 
 - 예시
 ```json
@@ -324,9 +356,10 @@ Content-Type: application/json
     "message": "웨디 기록 수정 완료"
 }
 ```
-| Name | Type | Description |
+
+| Type | Name | Description |
 | --- | --- | --- |
-| message | string | 상태 메시지 |
+| string | message | 상태 메시지 |
 
 
 ## Delete Weathy
@@ -355,6 +388,6 @@ Content-Type: application/json
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| message | string | 상태 메시지 |
+| string | message | 상태 메시지 |
