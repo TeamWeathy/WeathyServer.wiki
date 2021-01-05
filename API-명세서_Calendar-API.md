@@ -29,20 +29,21 @@ Content-Type: application/json
 | `end` | date | YYYY-MM-DD 날짜 (e.g., 2021-01-02) | Y |
 
 ### 성공 시 Response Body
-- 웨디 기록이 있는 날에는 최고/최저 온도와 이모지 종류가, 없는 날에는 null 이 calendarList에 담긴다.
+- 웨디 기록이 있는 날에는 weathyOverview가, 없는 날에는 null 이 calendarList에 담긴다.
 ```json
 {
     "calendarList": [
         {
+            "id": 1,
+            "stampId": 3,
             "temperature": {
                 "maxTemp": 4,
                 "minTemp": -3
-            },
-            "stampId": 1
-        },
-        null,
-        null,
-        ...
+            }        
+       },
+       null,
+       null,
+       ...
     ],
     "message": "캘린더 월 정보 조회 성공"
 }
@@ -50,9 +51,10 @@ Content-Type: application/json
 
 | Name | Type | Description |
 | --- | --- | --- |
-| calendarList | array | 캘린더 정보들의 array |
-| - temperature | object | 날씨 정보 |
-| -- maxTemp | integer | 최고 온도 |
-| -- minTemp | integer | 최저 온도 |
+| calendarList | array | weathyOverview들의 array |
+| - id | integer | 웨디 id |
 | - stampId | integer | 이모지 종류 |
+| -- temperature | object | 날씨 정보 |
+| --- maxTemp | integer | 최고 온도 |
+| --- minTemp | integer | 최저 온도 |
 | message | string | 상태 메시지 |
