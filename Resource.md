@@ -17,6 +17,7 @@
     - [climate](#climate)
       - iconId
       - description
+    - pop
 
 - [extraWeather](#extraweather)
   - [rain](#rain)
@@ -125,7 +126,8 @@
     "climate": {
         "id": 16,
         "description": "조금 흐리지만 따뜻함"
-    }
+    },
+    "pop": 30
 }
 ```
 
@@ -134,6 +136,7 @@
 | time  | string | 현재 시간 |
 | temperature | integer | 현재 기온 |
 | [climate](#climate) | object | 기후 정보 |
+| pop | integer | 강수 확률 |
   
 ---
 ### region 
@@ -332,8 +335,7 @@
         "climate": {
             "iconId": 16,
             "description": "조금 흐리지만 따뜻함"
-        },
-        "pop": 30.0
+        }
     },
     "clothesArray":
         {
