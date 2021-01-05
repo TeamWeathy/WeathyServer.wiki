@@ -6,9 +6,9 @@
 ## Login
 - 앱을 실행할 때 로그인을 진행한다 (uuid 이용하여)
 
-| 메소드 | 경로 | 설명 | 구현 여부 |
-| :---: | --- | :---: | :---: |
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/auth/login` | 로그인 |<ul><li>[ ] </li></ul>|
+| 메소드 | 경로 | 설명 |
+| :---: | --- | :---: |
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/auth/login` | 로그인 |
 
 ### Header
 
@@ -18,7 +18,7 @@ Content-Type: application/json
 
 ### Body
 | Name | Type | Description | Mandatory |
-| --- | --- | --- | --- |
+| :---: | :---: | :---: | :---: |
 | `uuid` | string | 기기 고유 식별자 | Y |
 
 - 예시
@@ -27,6 +27,7 @@ Content-Type: application/json
 {
     "uuid": "xxxxxx"
 }
+```
 
 ### uuid에 해당하는 유저가 있을 시 Response Body
 ```json
