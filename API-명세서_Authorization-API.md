@@ -35,7 +35,6 @@ Content-Type: application/json
     "user": {
         "id": 0,
         "nickname": "홍길동",
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
     },
     "message": "로그인 성공"
 }
@@ -46,7 +45,6 @@ Content-Type: application/json
 | User | user | 유저 정보 |
 | - int | id | 유저 id |
 | - string | nickname | 유저 닉네임 |
-| - string | token | 토큰 |
 | string | message | 상태 메시지 |
 
 ### uuid에 해당하는 유저 정보가 없을 시
