@@ -2,10 +2,10 @@
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/weathy/recommend?code={code}&date={date}` | 추천된 웨디 조회 |<ul><li>[ ] </li></ul>|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/weathy/:weathy-id` | 웨디 조회 |<ul><li>[ ] </li></ul>|
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/weathy?date={date}` | 웨디 기록 |<ul><li>[ ] </li></ul>|
-|![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id/weathy/:weathy-id` | 웨디 기록 수정 |<ul><li>[ ] </li></ul>|
-|![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/weathy/:weathy-id` | 웨디 기록 삭제 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weathy/:weathy-id` | 웨디 조회 |<ul><li>[ ] </li></ul>|
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/weathy` | 웨디 기록 |<ul><li>[ ] </li></ul>|
+|![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/weathy/:weathy-id` | 웨디 기록 수정 |<ul><li>[ ] </li></ul>|
+|![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/weathy/:weathy-id` | 웨디 기록 삭제 |<ul><li>[ ] </li></ul>|
 
 ## Get Recommended Weathy
 - 일자의 추천 웨디를 조회한다
@@ -81,7 +81,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| Weathy? | weathy | 웨디 정보 |
+| Weathy | weathy | 웨디 정보 |
 | - DailyWeather | dailyWeather | 일자 날씨 정보 |
 | -- Region | region | 위치 정보 |
 | --- int | code | 행정 코드 |
@@ -111,12 +111,21 @@ Content-Type: application/json
 | - string | feedback | 입력한 상세 정보 |
 | string | message | 상태 메시지 |
 
+### 추천된 웨디 조회에 실패한 경우
+- status code를 204로 보낼 것임
+```json
+{
+    "weathy": NULL,
+    "message": "추천 웨디를 찾을 수 없음"
+}
+```
+
 ## Get Weathy
 - 특정 날짜의 웨디를 조회한다
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/weathy/:weathy-id` | 웨디 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weathy/:weathy-id` | 웨디 조회 |<ul><li>[ ] </li></ul>|
 
 ### Header
 ```json
@@ -127,7 +136,6 @@ Content-Type: application/json
 ### Path Parameter
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `user-id` | integer | 유저 고유 식별자 | Y |
 | `weathy-id` | integer | 웨디 id | Y |
 
 
@@ -181,7 +189,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| Weathy? | weathy | 웨디 정보 |
+| Weathy | weathy | 웨디 정보 |
 | - DailyWeather | dailyWeather | 일자 날씨 정보 |
 | -- Region | region | 위치 정보 |
 | --- int | code | 행정 코드 |
@@ -212,6 +220,7 @@ Content-Type: application/json
 | string | message | 상태 메시지 |
 
 ### 웨디 정보가 없음
+- status code를 204로 보낼 것임
 ```json
 {
     "weathy": NULL,
@@ -224,7 +233,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/weathy?date={date}` | 웨디 기록 |
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `/weathy` | 웨디 기록 |
 
 ### Header
 ```json
@@ -232,19 +241,11 @@ x-access-token: {"token"}
 Content-Type: application/json
 ```
 
-### Path Parameter
-| Name | Type | Description | Mandatory |
-| :---: | :---: | :---: | :---: |
-|`user-id`| integer | 유저 고유 식별자 | Y |
-
-### Query string
-| Name | Type | Description | Mandatory |
-| :---: | :---: | :---: | :---: |
-| `date` | date | YYYY-MM-DD (e.g., 2021-01-25) | Y |
-
 ### Body
 | Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
+| integer | `user-id` | 유저 고유 식별자 | Y |
+| Date | `date` | YYYY-MM-DD (e.g., 2021-01-25) | Y |
 | int | `code` | 행정 코드 | Y |
 | List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
 | int | `stampId` | 기록한 이모지 | Y |
@@ -253,6 +254,8 @@ Content-Type: application/json
 - 예시
 ```json
 {
+    "user-id": 5,
+    "date": "2021-01-25",
     "code": 123456,
     "clothes": [ 1, 3, 5, 6],
     "stampId": 2,
@@ -272,6 +275,7 @@ Content-Type: application/json
 
 
 ### 중복된 날짜 혹은 날씨를 가져올 수 없는 날짜에 Weathy를 작성한 경우
+- status code를 400으로 보낼 것임.
 ```json
 {
     "message": "잘못된 날짜에 Weathy 작성"
@@ -284,7 +288,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id/weathy/:weathy-id` | 웨디 기록 수정 |
+|![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/weathy/:weathy-id` | 웨디 기록 수정 |
 
 ### Header
 
@@ -296,7 +300,6 @@ Content-Type: application/json
 ### Path Parameter
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `user-id` | integer | 유저 고유 식별자 | Y |
 | `weathy-id` | integer | 웨디 id | Y |
 
 
@@ -335,7 +338,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/weathy/:weathy-id` | 웨디 기록 삭제 |
+|![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/weathy/:weathy-id` | 웨디 기록 삭제 |
 
 ### Header
 ```json
@@ -346,7 +349,6 @@ Content-Type: application/json
 ### Path Parameter
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-|`user-id`| integer | 유저 고유 식별자 | Y |
 |`weathy-id` | integer | 웨디 id | Y |
 
 ### 성공 시 Response Body
