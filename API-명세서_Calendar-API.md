@@ -29,10 +29,10 @@ Content-Type: application/json
 | `end` | date | YYYY-MM-DD 날짜 (e.g., 2021-01-02) | Y |
 
 ### 성공 시 Response Body
-- 웨디 기록이 있는 날에는 weathyOverview가, 없는 날에는 null 이 calendarList에 담긴다.
+- 웨디 기록이 있는 날에는 weathyOverview가, 없는 날에는 null 이 weathyOverviewList에 담긴다.
 ```json
 {
-    "calendarList": [
+    "weathyOverviewList": [
         {
             "id": 1,
             "stampId": 3,
@@ -51,7 +51,7 @@ Content-Type: application/json
 
 | Name | Type | Description |
 | --- | --- | --- |
-| calendarList | array | weathyOverview들의 array |
+| weathyOverviewList | array | weathyOverview들의 array |
 | - id | integer | 웨디 id |
 | - stampId | integer | 이모지 종류 |
 | -- temperature | object | 날씨 정보 |
