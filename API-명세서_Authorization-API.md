@@ -49,6 +49,7 @@ Content-Type: application/json
 | User | user | 유저 정보 |
 | - int | id | 유저 id |
 | - string | nickname | 유저 닉네임 |
+| string | token | 서비스 토큰 |
 | string | message | 상태 메시지 |
 
 ### uuid에 해당하는 유저 정보가 없을 시
