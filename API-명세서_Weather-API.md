@@ -315,7 +315,7 @@ Content-Type: application/json
 | `year` | integer | 연도 (e.g., 2021) | Y |
 | `month` | integer | 월 (e.g., 12) | Y |
 | `day` | integer | 일 (e.g., 30) | Y |
-| `hour` | integer | 시간 (e.g., 22) | Y |
+| `hour` | integer | 시간 (e.g., 22) | N |
 
 ### 성공 시 Response Body
 ```json
