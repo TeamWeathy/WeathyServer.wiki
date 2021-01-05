@@ -12,6 +12,11 @@
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?start={start_date}&end={end_date}` | 캘린더 월 조회 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
