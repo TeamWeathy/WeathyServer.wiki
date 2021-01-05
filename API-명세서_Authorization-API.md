@@ -39,6 +39,7 @@ Content-Type: application/json
         "id": 0,
         "nickname": "홍길동",
     },
+    "token": "12345667890",
     "message": "로그인 성공"
 }
 ```
