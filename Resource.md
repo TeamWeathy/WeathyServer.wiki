@@ -47,6 +47,11 @@
     - outer { // top과 동일 }
     - etc { // top과 동일 }
 
+- [weathyOverview](#weathyoverview)
+  - id
+  - stampId
+  - [temperature](#temperature)
+
 ---
 ### overviewWeather 
 실시간 날씨 정보 개요  
@@ -436,3 +441,25 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 | -- id | integer | 옷 id |
 | -- name | string | 옷 이름 |
 
+---
+
+### weathyOverview
+간략 웨디 정보 (Get Monthly Calendar에 사용됨)
+
+### example
+{
+    "id": 3,
+    "stampId": 1,
+    "temperature": {
+        "maxTemp": 4,
+        "minTemp": -3
+    }
+}
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | integer | 웨디 id |
+| stampId | integer | 이모지 id |
+| temperature | object | 온도 정보 |
+| - maxTemp | integer | 최고 온도 |
+| - minTemp | integer | 최저 온도 |
