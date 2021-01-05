@@ -28,20 +28,20 @@ Content-Type: application/json
 {
     "user": {
         "id": 0,
-        "nickname": "홍길동",
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
-     },
+        "nickname": "홍길동"
+    },
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
     "message": "유저 생성 성공"
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| user | object | 유저 |
-| - id | integer | 유저 id  |
-| - nickname | string | 유저 닉네임  |
-| - token | string | 토큰 |
-| message | string | 상태 메시지 |
+| User | user | 유저 |
+| - int | id | 유저 id  |
+| - string | nickname | 유저 닉네임  |
+| string | token | 토큰 |
+| string | message | 상태 메시지 |
 
 ## Modify User
 - user 수정 api
@@ -71,19 +71,18 @@ Content-Type: application/json
 ```json
 {
     "user": {
-         "id": 0,
-         "nickname": "홍길동",
-         "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
-     },
-
+        "id": 0,
+        "nickname": "홍길동"
+    },
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
     "message": "유저 생성 성공"
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| user | object | 유저 |
-| - id | integer | 유저 id  |
-| - nickname | string | 유저 닉네임  |
-| - token | string | 토큰 |
-| message | string | 상태 메시지 |
+| User | user | 유저 |
+| - int | id | 유저 id  |
+| - string | nickname | 유저 닉네임  |
+| string | token | 토큰 |
+| string | message | 상태 메시지 |
