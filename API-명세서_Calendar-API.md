@@ -49,12 +49,13 @@ Content-Type: application/json
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| weathyOverviewList | array | weathyOverview들의 array |
-| - id | integer | 웨디 id |
-| - stampId | integer | 이모지 종류 |
-| -- temperature | object | 날씨 정보 |
-| --- maxTemp | integer | 최고 온도 |
-| --- minTemp | integer | 최저 온도 |
-| message | string | 상태 메시지 |
+| List<WeatherOverview?> | weathyOverviewList | weathyOverview들의 array |
+| - WeatherOverview | | |
+| -- int | id | 웨디 id |
+| -- int | stampId | 이모지 종류 |
+| -- HighLowTemp | temperature |  |
+| --- int | maxTemp | 최고 온도 |
+| --- int | minTemp | 최저 온도 |
+| string | message | 상태 메시지 |
