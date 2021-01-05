@@ -52,7 +52,7 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | List<WeatherOverview?> | weathyOverviewList |  |
-| - WeatherOverview | | |
+| - WeatherOverview | | 캘린더에 표시되는 일자별 정보 |
 | -- int | id | 웨디 id |
 | -- int | stampId | 이모지 종류 |
 | -- HighLowTemp | temperature |  |
