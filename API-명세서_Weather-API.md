@@ -282,13 +282,13 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | ExtraWeather | extraWeather | 상세 날씨 정보 |
-| - Rain | rain | 강수 정보 |
+| - Factor<int> | rain | 강수 정보 |
 | -- int | value | 강수량 |
 | -- int | rating | 강수 정도 (1:적게옴 ~ 5:많이옴) |
-| - Humidity | humidity | 습도 정보 |
+| - Factor<int> | humidity | 습도 정보 |
 | -- int | value | 습도 값 |
 | -- int | rating | 습한 정도 (1:안습함 ~ 5:많이습함) |
-| - Wind | wind | 바람 정보 |
+| - Factor<float> | wind | 바람 정보 |
 | -- float | value | 풍속 (소수점 한 자리) |
 | -- int | rating | 바람 정도 (1:안붐 ~ 5:많이붐) |
 
