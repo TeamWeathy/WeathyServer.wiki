@@ -11,6 +11,9 @@
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/auth/login` | 로그인 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `Content-Type` | string | 반환받을 타입 | Y |
 
 ```json
 Content-Type: application/json
