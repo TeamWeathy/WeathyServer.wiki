@@ -51,7 +51,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List<WeatherOverview?> | weathyOverviewList | weathyOverview들의 array |
+| List<WeatherOverview?> | weathyOverviewList |  |
 | - WeatherOverview | | |
 | -- int | id | 웨디 id |
 | -- int | stampId | 이모지 종류 |
