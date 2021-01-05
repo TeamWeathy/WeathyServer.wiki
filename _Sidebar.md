@@ -1,5 +1,7 @@
 ## API 목록
 
+- [Authorization API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Authorization-API)
+    - [Login](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Authorization-API#login)
 - [Calendar API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Calendar-API)
     - [Get Monthly Calendar](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Calendar-API#get-monthly-calendar)
 - [Clothes API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Clothes-API)
