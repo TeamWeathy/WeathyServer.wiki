@@ -31,6 +31,8 @@
     - rating
 
 - [user](#user)
+  - id
+  - nickname
 
 - [weathy](#weathy)
   - [dailyWeather](#dailyweather)
@@ -74,7 +76,8 @@
         "climate": {
             "iconId": 16,
             "description": "조금 흐리지만 따뜻함"
-        }
+        },
+        "pop": 30
     }
 }
 ```
@@ -337,22 +340,21 @@
             "description": "조금 흐리지만 따뜻함"
         }
     },
-    "clothesArray":
-        {
-            "top": {
-                "categoryId": 1,
-                "clothes": [
-                    {
-                        "id": 1,
-                        "name": "까만 후드티"
-                    },
-                    ...
-                ]
-            },
-            "bottom": { ... },
-            "outer": { ... },
-            "etc": { ... }
-        },
+    "closet": {
+       "top": {
+           "categoryId": 1,
+               "clothes": [
+                   {
+                       "id": 1,
+                       "name": "까만 후드티"
+                   },
+                   ...
+               ]
+       },
+       "bottom": { ... },
+       "outer": { ... },
+       "etc": { ... }
+    },
     "stampId": 1,
     "feedback": "목도리를 하고 나갈 걸 그랬어요"
 }
