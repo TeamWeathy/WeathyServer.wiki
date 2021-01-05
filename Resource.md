@@ -313,22 +313,77 @@
 #### example
 ```json
 {
-  "dailyWeather": { },
-  "hourlyWeather": { },    // climate만 사용됨
-  "clothingArray": [],
-  "stampId": 1,
-  "feedback": "목도리가 좋아요~"
+    "dailyWeather": {
+        "region": {
+              "code": 123456,
+              "name": "경기도 수원시"
+          },
+          "date": {
+              "month": 12, 
+              "day": 31,
+              "dayOfWeek": "목요일"
+          },
+          "temperature": {
+              "maxTemp": 4,
+              "minTemp": -3
+          }
+    },
+    "hourlyWeather": {
+        "climate": {
+            "iconId": 16,
+            "description": "조금 흐리지만 따뜻함"
+        },
+        "pop": 30.0
+    },
+    "clothesArray":
+        {
+            "top": {
+                "categoryId": 1,
+                "clothes": [
+                    {
+                        "id": 1,
+                        "name": "까만 후드티"
+                    },
+                    ...
+                ]
+            },
+            "bottom": { ... },
+            "outer": { ... },
+            "etc": { ... }
+        },
+    "stampId": 1,
+    "feedback": "목도리를 하고 나갈 걸 그랬어요"
 }
 ```
 
 | Name              | Type   | Description      |
 | ----------------- | ------ | ------------ |
-| [dailyWeather](#dailyweather)  | object | 일자별 날씨 정보 |
+| [dailyWeather](#dailyweather) | object | 일자별 날씨 정보 |
+| - [region](#region) | object | 지역 정보 |
+| -- code | integer | 행정 코드 |
+| -- name | string | 지역 이름 |
+| - [date](#date) | object | 날짜 정보 |
+| -- month | integer | 월 |
+| -- day | integer | 일 |
+| -- dayOfWeek | string | 요일 |
+| - [temperature](#temperature) | object | 온도 정보 |
+| -- maxTemp | integer | 최고 온도 |
+| -- minTemp | integer | 최저 온도 |
 | [hourlyWeather](#hourlyweather) | object | 시간별 날씨 정보 |
-| [clothesArray](#clothesarray) | array | 옷 정보 리스트 |
+| - [climate](#climate) | object | 기후 정보 |
+| -- iconId | integer | 아이콘 id |
+| -- description | string | 기후 설명 |
+| [closet](#closet) | object | 옷 정보 리스트 |
+| - top | object | 상의 정보 |
+| -- categoryId | integer | 카테고리 id |
+| -- clothes | object | 옷 정보 |
+| --- id | integer | 옷 id |
+| --- name | string | 옷 이름 |
+| - bottom | object | 하의 정보 |
+| - outer | object | 외투 정보 |
+| - etc | object | 기타 정보 |
 | stampId | integer | 사용자가 기록한 이모지 id |
 | feedback | string | 사용자 피드백 |
-
 ---
 
 ### closet
