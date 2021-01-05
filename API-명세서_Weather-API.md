@@ -66,28 +66,29 @@ Content-Type: application/json
 }
 ```
 
-| Name               | Type                                                 | Description                |
-| ------------------ | ---------------------------------------------------- | -------------------------- |
-| overviewWeather?   | object     | 실시간 날씨 정보를 담은 객체 |
-| - dailyWeather | object | 일자별 날씨 정보 |
-| -- region | object | 지역 정보 |
-| --- code | integer | 해당 지역 행정 코드 |
-| --- name | string | 지역 이름 |
-| -- date | object | 오늘 일자 |
-| --- month | integer | 월 |
-| --- day | integer | 일 |
-| --- dayOfWeek | string | 요일 |
-| -- temperature | object | 최저/최고 온도 |
-| --- maxTemp | integer | 최고 온도 |
-| --- minTemp | integer  | 최저 온도 |
-| hourlyWeather | object | 시간별 날씨 정보 |
-| - time | string | 현재 시간 |
-| - temperature | integer | 현재 기온 |
-| - climate | object | 기후 정보 |
-| -- iconId | integer | 기후 정보 ID|
-| -- description | string | 기후 설명 text |
-| - pop | integer | 강수 확률 |
-| message | string | 상태 메세지 |
+| Type | Name | Description |
+| --- | --- | --- |
+| OverviewWeather? | overviewWeather | 날씨 정보 개요 |
+| - DailyWeather | dailyWeather | 일자 날씨 정보 |
+| -- Region | region | 지역 정보 |
+| --- int | code | 행정 코드 |
+| --- string | name | 지역 이름 |
+| -- Date | date | 일자 정보 |
+| --- int | month | 월 |
+| --- int | day | 일 |
+| --- string | dayOfWeek | 요일 |
+| -- HighLowTemp | temperature | |
+| --- int | maxTemp | 최고 온도 |
+| --- int | minTemp | 최저 온도 |
+| HourlyWeather | hourlyWeather | 시간 날씨 정보 |
+| - string | time | 현재 시간 |
+| - int | temperature | 현재 기온 |
+| - Climate | climate | 기후 정보 |
+| -- int | iconId | 기후 정보 id |
+| -- string | description | 기후 설명 text |
+| - int | pop | 강수 확률 |
+| string | message | 상태 메시지 |
+
 
 ### 날씨 조회에 실패한 경우
 - status code를 204로 보낼 것임
@@ -138,16 +139,18 @@ Content-Type: application/json
 }
 ```
 
-| Name               | Type                                                 | Description                |
-| ------------------ | ---------------------------------------------------- | -------------------------- |
-| hourlyWeatherArray? | array | 시간별 날씨 정보 |
-| - time | string | 시간 정보 |
-| - temperature | integer | 시간별 온도 |
-| - climate | object | 시간별 기후 |
-| -- iconId | integer | 기후 id |
-| -- description | string | 기후 묘사 |
-| - pop | integer | 강수 확률 |
-| message | string | 상태 메세지 |
+| Type | Name | Description |
+| --- | --- | --- |
+| List<HourlyWeather?> | HourlyWeatherArray | |
+| - HourlyWeather | | 시간 날씨 정보 |
+| -- string | time | 시간 정보 |
+| -- int | temperature | 온도 |
+| -- Climate | climate | 기후 정보 |
+| --- int | iconId | 기후 id |
+| --- string | description | 기후 묘사 |
+| -- int | pop | 강수 확률 |
+| string | message | 상태 메시지 |
+
 
 ### 날씨 조회에 실패한 경우
 - status code를 204로 보낼 것임
@@ -157,7 +160,6 @@ Content-Type: application/json
     "message": "날씨 정보를 찾을 수 없음"
 }
 ```
-
 
 ## Get Daily Weather Forecast
 - 시작 일 기준 7일 이후까지의 일자 별 날씨를 조회한다.
@@ -199,17 +201,19 @@ Content-Type: application/json
 }
 ```
 
-| Name               | Type                                                 | Description                |
-| ------------------ | ---------------------------------------------------- | -------------------------- |
-| dailyWeatherArray | array | 주간 날씨 정보 |
-| - time | integer | 일 |
-| - temperature | string | 요일 |
-| -- maxTemp | integer | 최고 온도 |
-| -- minTemp | integer | 최저 온도 |
-| - climate | object | 온도 정보 |
-| -- iconId | integer | 최대 온도 |
-| -- description | integer | 최저 온도 |
-| message | string | 상태 메세지 |
+| Type | Name | Description |
+| --- | --- | --- |
+| List<DailyWeather> | dailyWeatherArray | |
+| - DailyWeather | | 일 날씨 정보 |
+| -- string | time | 시간 |
+| -- HighLowTemp | temperature | |
+| --- int | maxTemp | 최고 온도 |
+| --- int | minTemp | 최저 온도 |
+| -- Climate | climate | 기후 정보 |
+| --- int | iconId | 기후 아이콘 id |
+| --- string | description | 기후 묘사 text |
+| string | message | 상태 메시지 |
+
 
 ### 날씨 조회에 실패한 경우
 - status code는 207으로 보낼 것임
@@ -275,18 +279,19 @@ Content-Type: application/json
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| extraWeather | object | 상세 날씨 정보 |
-| - rain | object | 강수 정보 |
-| -- value | integer | 강수량 |
-| -- rating | integer | 강수 정도 (1:적게옴 ~ 5:많이옴) |
-| - humidity | integer | 습도 정보 |
-| -- value | integer | 습도 값 |
-| -- rating | integer | 습도 정도 (1:안습함 ~ 5:많이습함) |
-| - wind | object | 바람 정보 |
-| -- value | double | 풍속 (소수점 한자리)|
-| -- rating | integer | 바람 정도 (1:안붐 ~ 5:많이붐) |
+| ExtraWeather | extraWeather | 상세 날씨 정보 |
+| - Rain | rain | 강수 정보 |
+| -- int | value | 강수량 |
+| -- int | rating | 강수 정도 (1:적게옴 ~ 5:많이옴) |
+| - Humidity | humidity | 습도 정보 |
+| -- int | value | 습도 값 |
+| -- int | rating | 습한 정도 (1:안습함 ~ 5:많이습함) |
+| - Wind | wind | 바람 정보 |
+| -- double | value | 풍속 (소수점 한 자리) |
+| -- int | rating | 바람 정도 (1:안붐 ~ 5:많이붐) |
+
 
 ## Search Weather 
 - 주소 이름을 통해 검색한다.
@@ -347,25 +352,26 @@ Content-Type: application/json
 }
 ```
 
-| Name               | Type                                                 | Description                |
-| ------------------ | ---------------------------------------------------- | -------------------------- |
-| overviewWeatherArray | array | 실시간 날씨 정보 리스트 |
-| - dailyWeather | object | 일자별 날씨 정보 개요 |
-| -- region | object | 지역 정보 |
-| --- code | integer | 해당 지역 행정 코드 |
-| --- name | string | 지역 이름 |
-| -- date | object | 날짜 정보 |
-| --- month | integer | 월 |
-| --- day | integer | 일 |
-| --- dayOfWeek | string | 요일 |
-| -- temperature | object | 온도 정보 |
-| --- maxTemp | integer | 최대 온도 |
-| --- minTemp | integer | 최저 온도 |
-| - hourlyWeather | object | 현재 시간 날씨 정보 개요 |
-| -- time | string | 현재 시간 |
-| -- temperature | integer | 현재 기온 |
-| -- climate | object | 기후 정보 |
-| --- iconId | integer | 기후 정보 ID |
-| --- description | string | 기후 설명 text | 
-| -- pop | integer | 강수 확률 |
-| message | string | 상태 메세지 |
+| Type | Name | Description |
+| --- | --- | --- |
+| List<OverviewWeather?> | overviewWeatherArray | |
+| - OverviewWeather | | 날씨 개요 |
+| -- DailyWeather | dailyWeather | 일자별 날씨 정보 |
+| --- Region | region | 지역 정보 |
+| ---- int | code | 행정 코드 |
+| ---- string | name | 지역 이름 |
+| --- Date | date | 날짜 정보 |
+| ---- int | month | 월 |
+| ---- int | day | 일 |
+| ---- string | dayOfWeek | 요일 |
+| --- HighLowTemp | temperature | |
+| ---- int | maxTemp | 최대 온도 |
+| ---- int | minTemp | 최저 온도 |
+| -- HourlyWeather | hourlyWeather | 시간 날씨 |
+| --- string | time | 시간 |
+| --- int | temperature | 기온 |
+| --- Climate | climate | 기후 정보 |
+| ---- int | iconId | 기후 정보 id |
+| ---- string | description | 기후 묘사 text |
+| --- int | pop | 강수 확률 |
+| string | message | 상태 메시지 |
