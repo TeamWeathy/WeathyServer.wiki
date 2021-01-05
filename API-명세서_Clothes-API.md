@@ -13,6 +13,10 @@
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothes` | 옷 정보 조회 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
 
 ```json
 x-access-token: {"token"}
@@ -79,6 +83,11 @@ Content-Type: application/json
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothes` | 옷 추가 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
@@ -143,6 +152,11 @@ Content-Type: application/json
 |![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/clothes` | 옷 삭제 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
