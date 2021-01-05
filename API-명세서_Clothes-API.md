@@ -54,7 +54,8 @@ Content-Type: application/json
                  ...
             ]
         },
-        ...
+        "outer": { ... },
+        "etc": { ... }
     },
     "message": "옷 정보 조회 성공"
 }
@@ -63,10 +64,14 @@ Content-Type: application/json
 | Name | Type | Description |
 | --- | --- | --- |
 | closet | object | 옷장 정보 |
-| - categoryId | integer | 카테고리 id |
-| - clothes | array | 옷 이름 |
-| -- id | string | 옷 id |
-| -- name | string | 옷 이름 |
+| - top | object | 상의 정보 |
+| -- categoryId | integer | 카테고리 id |
+| -- clothes? | array | 옷 이름 |
+| --- id | string | 옷 id |
+| --- name | string | 옷 이름 |
+| - bottom | object | 하의 정보 |
+| - outer | object | 외투 정보 |
+| - etc | object | 기타 정보 |
 | message | string | 상태 메시지 |
 
 ## Add Clothes
@@ -197,22 +202,22 @@ Content-Type: application/json
 | closet | object | 옷장 정보 |
 | - top | object | 상의 정보 |
 | -- categoryId | integer | 카테고리 id |
-| -- clothes | object | 옷 정보 |
+| -- clothes? | object | 옷 정보 |
 | --- id | integer | 옷 id |
 | --- name | string | 옷 이름 |
 | - bottom | object | 하의 정보 |
 | -- categoryId | integer | 카테고리 id |
-| -- clothes | object | 옷 정보 |
+| -- clothes? | object | 옷 정보 |
 | --- id | integer | 옷 id |
 | --- name | string | 옷 이름 |
 | - outer | object | 외투 정보 |
 | -- categoryId | integer | 카테고리 id |
-| -- clothes | object | 옷 정보 |
+| -- clothes? | object | 옷 정보 |
 | --- id | integer | 옷 id |
 | --- name | string | 옷 이름 |
 | - etc | object | 옷 정보 |
 | -- categoryId | integer | 카테고리 id |
-| -- clothes | object | 옷 정보 |
+| -- clothes? | object | 옷 정보 |
 | --- id | integer | 옷 id |
 | --- name | string | 옷 이름 |
 | message | string | 상태 메시지 |
