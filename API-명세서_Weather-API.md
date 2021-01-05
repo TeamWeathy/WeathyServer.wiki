@@ -281,7 +281,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| ExtraWeather | extraWeather | 상세 날씨 정보 |
+| ExtraWeather? | extraWeather | 상세 날씨 정보 |
 | - Factor\<int\> | rain | 강수 정보 |
 | -- int | value | 강수량 |
 | -- int | rating | 강수 정도 (1:적게옴 ~ 5:많이옴) |
@@ -292,6 +292,14 @@ Content-Type: application/json
 | -- float | value | 풍속 (소수점 한 자리) |
 | -- int | rating | 바람 정도 (1:안붐 ~ 5:많이붐) |
 
+### 날씨 조회에 실패한 경우
+- status code를 204로 보낼 것임
+```json
+{
+    "extraWeather": NULL,
+    "message": "날씨 정보를 찾을 수 없음"
+}
+```
 
 ## Search Weather 
 - 주소 이름을 통해 검색한다.
