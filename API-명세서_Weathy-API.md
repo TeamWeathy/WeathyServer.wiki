@@ -57,16 +57,23 @@ Content-Type: application/json
                 "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
             },
-            "pop": 30.0
+            "pop": 30
         },
-        "clothesArray": [
-            {
-                "id": 1,
-                "categoryId": 2,
-                "name": "까만 후드티"
+        "closet": {
+            "top": {
+                "categoryId": 1,
+                "clothes": [
+                    {
+                        "id": 1,
+                        "name": "까만 후드티"
+                    },
+                    ...
+                ]
             },
-            ...
-        ],
+            "bottom": { ... },
+            "outer": { ... },
+            "etc": { ... }
+        },
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요"
     },
@@ -76,7 +83,7 @@ Content-Type: application/json
 
 | Name | Type | Description |
 | --- | --- | --- |
-| weathy | object | 웨디 정보 |
+| weathy? | object | 웨디 정보 |
 | - dailyWeather | object | 과거에 기록된 그날의 날씨 |
 | -- region | object | 지역 정보 |
 | --- code | integer | 행정 코드 |
@@ -92,10 +99,16 @@ Content-Type: application/json
 | -- climate | object | 기후 정보 |
 | --- iconId | integer | 아이콘 id |
 | --- description | string | 기후 설명 |
-| - clothesArray | array | 옷 정보 리스트 |
-| -- id | integer | 옷 id |
-| -- categoryId | integer | 카테고리 id |
-| -- name | string | 옷 이름 |
+| -- pop | integer | 강수 확률 |
+| - closet | object | 옷 정보 리스트 |
+| -- top | object | 상의 정보 |
+| --- categoryId | integer | 카테고리 id |
+| --- clothes | object | 옷 정보 |
+| ---- id | integer | 옷 id |
+| ---- name | string | 옷 이름 |
+| -- bottom | object | 하의 정보 |
+| -- outer | object | 외투 정보 |
+| -- etc | object | 기타 정보 |
 | - stampId | integer | 기록한 이모지 |
 | - feedback | string | 입력한 상세 정보 |
 | message | string | 상태 메시지 |
@@ -149,16 +162,23 @@ Content-Type: application/json
                 "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
             },
-            "pop": 30.0
+            "pop": 30
         },
-        "clothesArray": [
-            {
-                "id": 1,
-                "categoryId": 2,
-                "name": "까만 후드티"
+        "closet": {
+            "top": {
+                "categoryId": 1,
+                "clothes": [
+                    {
+                        "id": 1,
+                        "name": "까만 후드티"
+                    },
+                    ...
+                ]
             },
-            ...
-        ],
+            "bottom": { ... },
+            "outer": { ... },
+            "etc": { ... }
+        },
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요"
     },
@@ -168,7 +188,7 @@ Content-Type: application/json
 
 | Name | Type | Description |
 | --- | --- | --- |
-| weathy | object | 웨디 정보 |
+| weathy? | object | 웨디 정보 |
 | - dailyWeather | object | 과거에 기록된 그날의 날씨 |
 | -- region | object | 지역 정보 |
 | --- code | integer | 행정 코드 |
@@ -184,10 +204,16 @@ Content-Type: application/json
 | -- climate | object | 기후 정보 |
 | --- iconId | integer | 아이콘 id |
 | --- description | string | 기후 설명 |
-| - clothesArray | array | 옷 정보 리스트 |
-| -- id | integer | 옷 id |
-| -- categoryId | integer | 카테고리 id |
-| -- name | string | 옷 이름 |
+| -- pop | integer | 강수 확률 |
+| - closet | object | 옷 정보 리스트 |
+| -- top | object | 상의 정보 |
+| --- categoryId | integer | 카테고리 id |
+| --- clothes | object | 옷 정보 |
+| ---- id | integer | 옷 id |
+| ---- name | string | 옷 이름 |
+| -- bottom | object | 하의 정보 |
+| -- outer | object | 외투 정보 |
+| -- etc | object | 기타 정보 |
 | - stampId | integer | 기록한 이모지 |
 | - feedback | string | 입력한 상세 정보 |
 | message | string | 상태 메시지 |
