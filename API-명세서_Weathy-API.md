@@ -15,6 +15,11 @@
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/weathy/recommend?code={code}&date={date}` | 추천 웨디 조회 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
@@ -128,6 +133,11 @@ Content-Type: application/json
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weathy/:weathy-id` | 웨디 조회 |<ul><li>[ ] </li></ul>|
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
@@ -236,6 +246,11 @@ Content-Type: application/json
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `/weathy` | 웨디 기록 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
@@ -299,6 +314,10 @@ Content-Type: application/json
 |![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/weathy/:weathy-id` | 웨디 기록 수정 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
 
 ```json
 x-access-token: {"token"}
@@ -357,6 +376,11 @@ Content-Type: application/json
 |![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/weathy/:weathy-id` | 웨디 기록 삭제 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
