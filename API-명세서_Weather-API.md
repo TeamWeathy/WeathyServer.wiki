@@ -26,11 +26,11 @@ Content-Type: application/json
 | :------: | :------: | :--------------------: | :---------: |
 | `lat`  | double | 위도 정보            | N        |
 | `lon`  | double | 경도 정보            | N       |
-| `code` | integer | 행정 코드 | Y |
+| `code` | integer | 행정 코드 | N |
 | `year` | integer | 연도 (e.g., 2021) | Y |
 | `month` | integer | 월 (e.g., 12) | Y |
 | `day` | integer | 일 (e.g., 30) | Y |
-| `hour` | integer | 시간 (e.g., 22) | Y |
+| `hour` | integer | 시간 (e.g., 22) | N |
 
 ### 성공 시 Response Body
 ```json
@@ -59,7 +59,7 @@ Content-Type: application/json
                 "iconId": 500,
                 "description": "조금 흐리지만 따뜻함"
             },
-            "pop": 30.0
+            "pop": 30
         }
     },
     "message": "실시간 날씨 정보 반환 성공"
@@ -68,7 +68,7 @@ Content-Type: application/json
 
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
-| overviewWeather   | object     | 실시간 날씨 정보를 담은 객체 |
+| overviewWeather?   | object     | 실시간 날씨 정보를 담은 객체 |
 | - dailyWeather | object | 일자별 날씨 정보 |
 | -- region | object | 지역 정보 |
 | --- code | integer | 해당 지역 행정 코드 |
@@ -86,6 +86,7 @@ Content-Type: application/json
 | - climate | object | 기후 정보 |
 | -- iconId | integer | 기후 정보 ID|
 | -- description | string | 기후 설명 text |
+| - pop | integer | 강수 확률 |
 | message | string | 상태 메세지 |
 
 ### 날씨 조회에 실패한 경우
@@ -129,10 +130,10 @@ Content-Type: application/json
             "time": "17시",
             "temperature": -4,
             "climate": {
-                "iconId": 500,
+                "iconId": 16,
                 "description" : "조금 흐리지만 따뜻함"
             },
-            "pop": 30.0
+            "pop": 30
         },
         ...
     ],
@@ -142,12 +143,13 @@ Content-Type: application/json
 
 | Name               | Type                                                 | Description                |
 | ------------------ | ---------------------------------------------------- | -------------------------- |
-| hourlyWeatherArray | array | 시간별 날씨 정보 |
+| hourlyWeatherArray? | array | 시간별 날씨 정보 |
 | - time | string | 시간 정보 |
 | - temperature | integer | 시간별 온도 |
 | - climate | object | 시간별 기후 |
 | -- iconId | integer | 기후 id |
 | -- description | string | 기후 묘사 |
+| - pop | integer | 강수 확률 |
 | message | string | 상태 메세지 |
 
 ### 날씨 조회에 실패한 경우
@@ -194,8 +196,7 @@ Content-Type: application/json
              "climate": {
       	         "iconId": 16,
                  "description": "조금 흐리지만 따뜻함"
-             },
-             "pop": 30.0
+             }
         },
         ...
     ],
@@ -231,8 +232,7 @@ Content-Type: application/json
             "climate": {
       	        "iconId": 16,
                 "description": "조금 흐리지만 따뜻함"
-            },
-            "pop": 30.0
+            }
         },
         ...       
     ],
@@ -271,7 +271,7 @@ Content-Type: application/json
         },
         "humidity": {
             "value": 60,
-            "rating": 2,
+            "rating": 2
         },
         "wind": {
             "value": 3.5,
@@ -345,7 +345,7 @@ Content-Type: application/json
                    "iconId": 15,
                    "description": "조금 흐리지만 따뜻함"
                },
-               "pop": 30.0
+               "pop": 30
            }
         },
         ...
@@ -374,4 +374,5 @@ Content-Type: application/json
 | -- climate | object | 기후 정보 |
 | --- iconId | integer | 기후 정보 ID |
 | --- description | string | 기후 설명 text | 
+| -- pop | integer | 강수 확률 |
 | message | string | 상태 메세지 |
