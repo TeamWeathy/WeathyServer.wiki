@@ -362,7 +362,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List<OverviewWeather?> | overviewWeatherList | |
+| List\<OverviewWeather\>? | overviewWeatherList | |
 | - OverviewWeather | | 날씨 개요 |
 | -- DailyWeather | dailyWeather | 일자별 날씨 정보 |
 | --- Region | region | 지역 정보 |
