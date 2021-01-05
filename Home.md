@@ -1,5 +1,7 @@
 ## API 목록
 
+#### 참고: Type 뒤에 ? 가 붙어 있으면 NULLable
+
 - [Authorization API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Authorization-API)
     - [Login](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Authorization-API#login)
 - [Calendar API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Calendar-API)
