@@ -41,13 +41,13 @@ Content-Type: application/json
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| user | object | 유저 정보 |
-| - id | integer | 유저 id |
-| - nickname | string | 유저 닉네임 |
-| - token | string | 토큰 |
-| message | string | 상태 메시지 |
+| User | user | 유저 정보 |
+| - integer | id | 유저 id |
+| - string | nickname | 유저 닉네임 |
+| - string | token | 토큰 |
+| - string | message | 상태 메시지 |
 
 ### uuid에 해당하는 유저 정보가 없을 시
 - status code 401으로 줄 것임(유저 정보 없음).
