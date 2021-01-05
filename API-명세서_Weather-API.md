@@ -1,18 +1,18 @@
 # Weather API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&year={year}&month={month}&day={day}&hour={hour}` | 위치로 날씨 조회 |<ul><li>[ ] </li></ul>|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&year={year}&month={month}&day={day}&hour={hour}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |<ul><li>[ ] </li></ul>|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/daily?code={code}&year={year}&month={month}&day={day}` | 시작 일 기준 7일 이후까지의 일자 별 날씨 조회 |<ul><li>[ ] </li></ul>|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&year={year}&month={month}&day={day}` | 일자의 상세(추가) 날씨 조회 |<ul><li>[ ] </li></ul>|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&year={year}&month={month}&day={day}&hour={hour}` | 날씨 검색 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&date={date}` | 위치로 날씨 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&date={date}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/daily?code={code}&date={date}` | 시작 일 기준 7일 이후까지의 일자 별 날씨 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&date={date}` | 일자의 상세(추가) 날씨 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&date={date}` | 날씨 검색 |<ul><li>[ ] </li></ul>|
 
 ## Get Weather by Location
 - 위치 정보 (위도, 경도, 행정 코드) 를 이용하여 날씨 조회
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&year={year}&month={month}&day={day}&hour={hour}` | 위치로 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overview?lat={latitude}&lon={longitude}&code={code}&date={date}` | 위치로 날씨 조회 |
 
 ### Header
 
@@ -27,10 +27,10 @@ Content-Type: application/json
 | `lat`  | double | 위도 정보            | N        |
 | `lon`  | double | 경도 정보            | N       |
 | `code` | integer | 행정 코드 | N |
-| `year` | integer | 연도 (e.g., 2021) | Y |
-| `month` | integer | 월 (e.g., 12) | Y |
-| `day` | integer | 일 (e.g., 30) | Y |
-| `hour` | integer | 시간 (e.g., 22) | N |
+| `date` | date | 날짜 정보 | Y |
+- `date`는 다음의 두 형식 중 하나를 따름
+  - YYYY-MM-DD : 시간 정보가 필요 없음 (e.g., 2021-01-05)
+  - YYYY-MM-DDTHH : 시간 정보가 필요함 (e.g., 2021-01-05T23)
 
 ### 성공 시 Response Body
 ```json
@@ -104,7 +104,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|:---:|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&year={year}&month={month}&day={day}&hour={hour}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/hourly?code={code}&date={date}` | 시작 시간 기준 24시간 이후까지의 시간 별 날씨 조회 |
 
 ### Header
 ```json
@@ -116,10 +116,7 @@ Content-Type: application/json
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `code` | integer | 행정 코드 | Y |
-| `year` | integer | 연도 (e.g., 2021) | Y |
-| `month` | integer | 월 (e.g., 12) | Y |
-| `day` | integer | 일 (e.g., 30) | Y |
-| `hour` | integer | 시간 (e.g., 22) | Y |
+| `date` | date | YYYY-MM-DDTHH (e.g., 2021-01-25T23) | Y |
 
 ### 성공 시 Response Body
 - hourlyWeatherArray 안의 time 형식에 주의!
@@ -167,7 +164,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/daily?code={code}&year={year}&month={month}&day={day}` | 시작 일 기준 7일 이후까지의 일자 별 날씨 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/forecast/daily?code={code}&date={date}` | 시작 일 기준 7일 이후까지의 일자 별 날씨 조회 |
 
 ### Header
 ```json
@@ -179,9 +176,7 @@ Content-Type: application/json
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `code` | integer | 행정 코드 | Y |
-| `year` | integer | 연도 (e.g., 2021) | Y |
-| `month` | integer | 월 (e.g., 12) | Y |
-| `day` | integer | 일 (e.g., 30) | Y |
+| `date` | date | YYYY-MM-DD (e.g., 2021-01-25) | Y |
 
 ### 성공 시 Response Body
 ```json
@@ -245,7 +240,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 | :---: | :---: | :---: |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&year={year}&month={month}&day={day}` | 일자의 상세(추가) 날씨 조회 |<ul><li>[ ] </li></ul>| 
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/daily/extra?code={code}&date={date}` | 일자의 상세(추가) 날씨 조회 |<ul><li>[ ] </li></ul>| 
 
 ### Header
 ```json
@@ -257,9 +252,7 @@ Content-Type: application/json
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `code` | integer | 행정 코드 | Y |
-| `year` | integer | 연도 (e.g., 2021) | Y |
-| `month` | integer | 월 (e.g., 12) | Y |
-| `day` | integer | 일 (e.g., 30) | Y |
+| `date` | date | YYYY-MM-DD (e.g., 2021-01-25) | Y |
 
 ### 성공 시 Response Body
 ```json
@@ -300,7 +293,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|:---:|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&year={year}&month={month}&day={day}&hour={hour}` | 날씨 검색 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weather/overviews?keyword={keyword}&date={date}` | 날씨 검색 |
 
 ### Header
 ```json
@@ -312,10 +305,10 @@ Content-Type: application/json
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `keyword` | string | 지역 이름 | Y |
-| `year` | integer | 연도 (e.g., 2021) | Y |
-| `month` | integer | 월 (e.g., 12) | Y |
-| `day` | integer | 일 (e.g., 30) | Y |
-| `hour` | integer | 시간 (e.g., 22) | N |
+| `date` | date | 날짜 정보 | Y |
+- `date`는 다음의 두 형식 중 하나를 따름
+  - YYYY-MM-DD : 시간 정보가 필요 없음 (e.g., 2021-01-05)
+  - YYYY-MM-DDTHH : 시간 정보가 필요함 (e.g., 2021-01-05T23)
 
 ### 성공 시 Response Body
 ```json
