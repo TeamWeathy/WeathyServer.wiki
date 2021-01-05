@@ -28,3 +28,6 @@
 
 ## API에 사용된 Type Resources
 - [Type Resources](https://github.com/TeamWeathy/WeathyServer/wiki/Type-Resources)
+
+## 뷰 별 API
+- [뷰 별 API](https://github.com/TeamWeathy/WeathyServer/wiki/뷰-별-API-(0106-ver.))
