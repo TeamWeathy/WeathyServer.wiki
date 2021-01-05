@@ -30,48 +30,45 @@ Content-Type: application/json
 ```json
 {
     "closet": {
-        "top": {
-            "categoryId": 1,
-            "clothes": [
-                 {
-                     "id": 1,
-                     "name": "까만 후드티"
-                 },
-                 ...
-            ]
-        },
-        "bottom": {
-            "categoryId": 2,
-            "clothes": [
-                 {
-                     "id": 3,
-                     "name": "기모 바지"
-                 },
-                 {
-                     "id": 4,
-                     "name": "트레이닝 바지"
-                 },
-                 ...
-            ]
-        },
-        "outer": { ... },
-        "etc": { ... }
+        "top": [
+             {
+                 "id": 1,
+                 "categoryId": 1,
+                 "name": "까만 후드티"
+             },
+             ...
+        ],
+        "bottom": [
+             {
+                 "id": 3,
+                 "categoryId": 2,
+                 "name": "기모 바지"
+             },
+             {
+                 "id": 4,
+                 "categoryId": 2,
+                 "name": "트레이닝 바지"
+             },
+             ...
+        ],
+        "outer": [ ... ],
+        "etc": [ ... ]
     },
     "message": "옷 정보 조회 성공"
 }
 ```
 
-| Name | Type | Description |
+| Type | Name | Description |
 | --- | --- | --- |
-| closet | object | 옷장 정보 |
-| - top | object | 상의 정보 |
-| -- categoryId | integer | 카테고리 id |
-| -- clothes? | array | 옷 이름 |
-| --- id | string | 옷 id |
-| --- name | string | 옷 이름 |
-| - bottom | object | 하의 정보 |
-| - outer | object | 외투 정보 |
-| - etc | object | 기타 정보 |
+| ClothesListByCategory | closet | 옷장 정보 |
+| - List\<Clothes\> | top | 상의 정보 |
+| - List\<Clothes\> | bottom | 하의 정보 |
+| - List\<Clothes\> | outer | 외투 정보 |
+| - List\<Clothes\> | etc | 기타 정보 |
+| -- Clothes | | |
+| --- int | id | 옷 id |
+| --- int | categoryId | 카테고리 id |
+| --- string | name | 옷 이름 |
 | message | string | 상태 메시지 |
 
 ## Add Clothes
