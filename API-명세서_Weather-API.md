@@ -121,6 +121,7 @@ Content-Type: application/json
 | `hour` | integer | 시간 (e.g., 22) | Y |
 
 ### 성공 시 Response Body
+- hourlyWeatherArray 안의 time 형식에 주의!
 ```json
 {
     "hourlyWeatherArray": [
