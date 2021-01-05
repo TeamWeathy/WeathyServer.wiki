@@ -120,10 +120,10 @@ Content-Type: application/json
 | `date` | date | YYYY-MM-DDTHH (e.g., 2021-01-25T23) | Y |
 
 ### 성공 시 Response Body
-- hourlyWeatherArray 안의 time 형식에 주의!
+- hourlyWeatherList 안의 time 형식에 주의!
 ```json
 {
-    "hourlyWeatherArray": [
+    "hourlyWeatherList": [
         {
             "time": "17시",
             "temperature": -4,
@@ -141,7 +141,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List<HourlyWeather?> | HourlyWeatherArray | |
+| List<HourlyWeather?> | HourlyWeatherList | |
 | - HourlyWeather | | 시간 날씨 정보 |
 | -- string | time | 시간 정보 |
 | -- int | temperature | 온도 |
@@ -156,7 +156,7 @@ Content-Type: application/json
 - status code를 204로 보낼 것임
 ```json
 {
-    "hourlyWeatherArray": NULL,
+    "hourlyWeatherList": NULL,
     "message": "날씨 정보를 찾을 수 없음"
 }
 ```
@@ -183,7 +183,7 @@ Content-Type: application/json
 ### 성공 시 Response Body
 ```json
 {
-    "dailyWeatherArray": [
+    "dailyWeatherList": [
         {
              "time": "오후 5시",
              "temperature": {
@@ -203,7 +203,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List<DailyWeather> | dailyWeatherArray | |
+| List\<DailyWeather\> | dailyWeatherList | |
 | - DailyWeather | | 일 날씨 정보 |
 | -- string | time | 시간 |
 | -- HighLowTemp | temperature | |
@@ -220,7 +220,7 @@ Content-Type: application/json
 - 없는 날짜의 부분만 NULL로 감
 ```json
 {
-    "dailyWeatherArray": [
+    "dailyWeatherList": [
         NULL,
         {
             "time": "오후 5시",
@@ -318,7 +318,7 @@ Content-Type: application/json
 ### 성공 시 Response Body
 ```json
 {
-    "overviewWeatherArray": [
+    "overviewWeatherList": [
         {
             "dailyWeather": {
                 "region": {
@@ -354,7 +354,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List<OverviewWeather?> | overviewWeatherArray | |
+| List<OverviewWeather?> | overviewWeatherList | |
 | - OverviewWeather | | 날씨 개요 |
 | -- DailyWeather | dailyWeather | 일자별 날씨 정보 |
 | --- Region | region | 지역 정보 |
