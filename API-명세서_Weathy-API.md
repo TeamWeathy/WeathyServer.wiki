@@ -99,10 +99,10 @@ Content-Type: application/json
 | --- string | description | 기후 설명 |
 | -- int | pop | 강수 확률 |
 | ClothesListByCategory | closet | 옷장 정보 |
-| - List<Clothes> | top | 상의 정보 |
-| - List<Clothes> | bottom | 하의 정보 |
-| - List<Clothes> | outer | 외투 정보 |
-| - List<Clothes> | etc | 기타 정보 |
+| - List\<Clothes\> | top | 상의 정보 |
+| - List\<Clothes\> | bottom | 하의 정보 |
+| - List\<Clothes\> | outer | 외투 정보 |
+| - List\<Clothes\> | etc | 기타 정보 |
 | -- Clothes | | |
 | --- int | id | 옷 id |
 | --- int | categoryId | 카테고리 id |
@@ -199,10 +199,10 @@ Content-Type: application/json
 | --- string | description | 기후 설명 |
 | -- int | pop | 강수 확률 |
 | ClothesListByCategory | closet | 옷장 정보 |
-| - List<Clothes> | top | 상의 정보 |
-| - List<Clothes> | bottom | 하의 정보 |
-| - List<Clothes> | outer | 외투 정보 |
-| - List<Clothes> | etc | 기타 정보 |
+| - List\<Clothes\> | top | 상의 정보 |
+| - List\<Clothes\> | bottom | 하의 정보 |
+| - List\<Clothes\> | outer | 외투 정보 |
+| - List\<Clothes\> | etc | 기타 정보 |
 | -- Clothes | | |
 | --- int | id | 옷 id |
 | --- int | categoryId | 카테고리 id |
@@ -246,7 +246,7 @@ Content-Type: application/json
 | Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | int | `code` | 행정 코드 | Y |
-| List<int> | `clothes` | 옷 id들의 리스트 | Y |
+| List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
 | int | `stampId` | 기록한 이모지 | Y |
 | string | `feedback` | 입력한 상세 정보 | N |
 
@@ -304,7 +304,7 @@ Content-Type: application/json
 | Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | int | `code` | 행정 코드 | Y |
-| List<int> | `clothes` | 옷 id들의 리스트 | Y |
+| List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
 | int | `stampId` | 기록한 이모지 | Y |
 | string | `feedback` | 입력한 상세 정보 | N |
 
