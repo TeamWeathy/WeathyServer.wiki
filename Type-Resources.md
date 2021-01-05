@@ -20,7 +20,7 @@
     - int (pop)
 
 - [ExtraWeather](#extraweather)
-  - [Factor\<type\>](#factor<type>) (rain, humidity, wind)
+  - [Factor\<type\>](#factortype) (rain, humidity, wind)
     - type (value)
     - int (rating)
 
@@ -186,6 +186,7 @@
 ```
 
 | Type | Name | Description |
+| --- | --- | --- |
 | int | maxTemp | 최고 온도 |
 | int | minTemp | 최저 온도 |
 
@@ -202,6 +203,7 @@
 ```
 
 | Type | Name | Description |
+| --- | --- | --- |
 | int | id | 기후 정보 id |
 | string | description | 기후 묘사 text |
 
@@ -230,9 +232,9 @@
 
 | Type | Name | Description |
 | --- | --- | --- |
-| [Factor\<int\>](#factor<type>) | rain | 강수 정보 |
-| [Factor\<int\>](#factor<type>) | humidity | 습도 정보 |
-| [Factor\<float\>](#factor<type>) | wind | 바람 정보 |
+| [Factor\<int\>](#factortype) | rain | 강수 정보 |
+| [Factor\<int\>](#factortype) | humidity | 습도 정보 |
+| [Factor\<float\>](#factortype) | wind | 바람 정보 |
 
 ---
 
@@ -248,6 +250,7 @@
 ```
 
 | Type | Name | Description |
+| --- | --- | --- |
 | type | value | 양 |
 | int | rating | 정도 |
 
@@ -353,10 +356,10 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List\<Clothes\>| top | 상의 정보 |
-| List\<Clothes\>| bottom | 하의 정보 |
-| List\<Clothes\>| outer | 외투 정보 |
-| List\<Clothes\>| etc | 기타 정보 | 
+| List\<[Clothes](#clothes)\>| top | 상의 정보 |
+| List\<[Clothes](#clothes)\>| bottom | 하의 정보 |
+| List\<[Clothes](#clothes)\>| outer | 외투 정보 |
+| List\<[Clothes](#clothes)\>| etc | 기타 정보 | 
 
 ---
 
@@ -373,6 +376,7 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 ```
 
 | Type | Name | Description |
+| --- | --- | --- |
 | int | id | 옷 id |
 | int | categoryId | 카테고리 id |
 | string | name | 옷 이름 |
@@ -399,4 +403,4 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 | --- | --- | --- |
 | int | id | 웨디 id |
 | int | stampId | 이모지 종류 |
-| HighLowTemp | temperature | 온도 정보 |
+| [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
