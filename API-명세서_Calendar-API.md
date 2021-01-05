@@ -1,7 +1,7 @@
 # Calendar API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?year={year}&month={month}` | 캘린더 월 조회 | <ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?start={start_date}&end={end_date}` | 캘린더 월 조회 | <ul><li>[ ] </li></ul>|
 
 
 ## Get Monthly Calendar
@@ -9,7 +9,7 @@
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?year={year}&month={month}` | 캘린더 월 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/calendar?start={start_date}&end={end_date}` | 캘린더 월 조회 |
 
 ### Header
 ```json
@@ -25,20 +25,19 @@ Content-Type: application/json
 ### Query string
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `year` | integer | 년도 (e.g., 2021) | Y |
-| `month` | integer | 월 (e.g., 12) | Y |
+| `start` | date | YYYY-MM-DD 날짜 (e.g., 2020-11-30) | Y |
+| `end` | date | YYYY-MM-DD 날짜 (e.g., 2021-01-02) | Y |
 
 ### 성공 시 Response Body
+- 웨디 기록이 있는 날에는 웨디 정보가, 없는 날에는 null 이 calendarList에 담긴다.
 ```json
 {
     "calendarList": [
         {
-            "maxTemp": 4,
-            "minTemp": -3
+            "weathy": { ... }
         },
         {
-            "maxTemp": 4,
-            "minTemp": -3
+            "weathy": { ... }
         },
         null,
         null,
@@ -51,7 +50,5 @@ Content-Type: application/json
 | Name | Type | Description |
 | --- | --- | --- |
 | calendarList | array | 캘린더 정보들의 array |
-| - temperature | object | 온도 정보 |
-| -- maxTemp | integer | 최고 온도 |
-| -- minTemp | integer | 최저 온도 |
+| - [weathy](https://github.com/TeamWeathy/WeathyServer/wiki/Resource#weathy) | object | 그 날의 웨디 정보 |
 | message | string | 상태 메시지 |
