@@ -49,11 +49,5 @@ Content-Type: application/json
 | - token | string | 토큰 |
 | message | string | 상태 메시지 |
 
-### uuid에 해당하는 유저 정보가 없을 시 Response Body
-- status code 401으로 줄 것임.
-
-```json
-{
-    "user": null,
-    "message": "유저 정보 없음"
-}
+### uuid에 해당하는 유저 정보가 없을 시
+- status code 401으로 줄 것임(유저 정보 없음).
