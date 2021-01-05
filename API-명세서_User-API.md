@@ -13,6 +13,10 @@
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users` | 유저 생성|
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 Content-Type: application/json
 ```
@@ -51,6 +55,11 @@ Content-Type: application/json
 |![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id` | 유저 정보 수정 |
 
 ### Header
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `x-access-token` | string | 토큰 | Y |
+| `Content-Type` | string | 반환받을 타입 | Y |
+
 ```json
 x-access-token: {"token"}
 Content-Type: application/json
