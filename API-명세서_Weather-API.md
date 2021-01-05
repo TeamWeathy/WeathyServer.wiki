@@ -289,7 +289,7 @@ Content-Type: application/json
 | -- int | value | 습도 값 |
 | -- int | rating | 습한 정도 (1:안습함 ~ 5:많이습함) |
 | - Wind | wind | 바람 정보 |
-| -- double | value | 풍속 (소수점 한 자리) |
+| -- float | value | 풍속 (소수점 한 자리) |
 | -- int | rating | 바람 정도 (1:안붐 ~ 5:많이붐) |
 
 
