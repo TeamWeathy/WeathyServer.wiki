@@ -447,6 +447,7 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 간략 웨디 정보 (Get Monthly Calendar에 사용됨)
 
 ### example
+```json
 {
     "id": 3,
     "stampId": 1,
@@ -455,6 +456,7 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
         "minTemp": -3
     }
 }
+```
 
 | Name | Type | Description |
 | --- | --- | --- |
