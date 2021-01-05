@@ -1,11 +1,11 @@
 # User API
 | 메소드 | 경로 | 설명 | 구현 여부 |
-|:---:|---|:---:| --- |
+|:---:|---|:---:| :---: |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id` | 유저 정보 조회 | <ul><li>[ ] </li></ul>|
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/user` | 유저 생성 | <ul><li>[ ] </li></ul>|
 |![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id` | 유저 정보 수정 | <ul><li>[ ] </li></ul>|
 ## Get User
-- user id (기기번호 등 고유 식별자)로 유저의 정보를 조회
+- user-id (기기번호 등 고유 식별자)로 유저의 정보를 조회
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
