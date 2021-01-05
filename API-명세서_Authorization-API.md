@@ -44,7 +44,7 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | User | user | 유저 정보 |
-| - integer | id | 유저 id |
+| - int | id | 유저 id |
 | - string | nickname | 유저 닉네임 |
 | - string | token | 토큰 |
 | string | message | 상태 메시지 |
