@@ -43,7 +43,7 @@ Content-Type: application/json
 
 | Name | Type | Description |
 | --- | --- | --- |
-| user? | object | 유저 정보 |
+| user | object | 유저 정보 |
 | - id | integer | 유저 id |
 | - nickname | string | 유저 닉네임 |
 | - token | string | 토큰 |
