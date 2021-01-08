@@ -35,7 +35,7 @@ Content-Type: application/json
 - `date`는 다음의 두 형식 중 하나를 따름
   - YYYY-MM-DD : 시간 정보가 필요 없음 (e.g., 2021-01-05)
   - YYYY-MM-DDTHH : 시간 정보가 필요함 (e.g., 2021-01-05T23)
-
+- (`lat`,`lon`) 또는 `code` 전송
 ### 성공 시 Response Body
 ```json
 {
