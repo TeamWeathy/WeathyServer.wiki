@@ -1,7 +1,7 @@
 # Authorization API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 | :---: | --- | :---: | :---: |
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/auth/login` | 로그인 |<ul><li>[ ] </li></ul>|
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/auth/login` | 로그인 |<ul><li>[x] </li></ul>|
 
 ## Login
 - 앱을 실행할 때 로그인을 진행한다 (uuid 이용하여)
