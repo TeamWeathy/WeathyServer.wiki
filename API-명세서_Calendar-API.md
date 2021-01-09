@@ -37,7 +37,7 @@ Content-Type: application/json
 - 웨디 기록이 있는 날에는 weathyOverview가, 없는 날에는 null 이 weathyOverviewList에 담긴다.
 ```json
 {
-    "weathyOverviewList": [
+    "calendarOverviewList": [
         {
             "id": 1,
             "stampId": 3,
@@ -56,8 +56,8 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List<WeatherOverview?> | weathyOverviewList |  |
-| - WeatherOverview | | 캘린더에 표시되는 일자별 정보 |
+| List<CalendarOverview?> | calendarOverviewList |  |
+| - CalendarOverview | | 캘린더에 표시되는 일자별 정보 |
 | -- int | id | 웨디 id |
 | -- int | stampId | 이모지 종류 |
 | -- HighLowTemp | temperature |  |
