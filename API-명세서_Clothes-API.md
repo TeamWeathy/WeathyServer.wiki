@@ -208,7 +208,7 @@ Content-Type: application/json
         "outer": [ ... ],
         "etc": [ ... ]
     },
-    "message": "옷 정보 조회 성공"
+    "message": "옷 삭제 성공"
 }
 ```
 
