@@ -75,7 +75,6 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | OverviewWeather? | overviewWeather | 날씨 정보 개요 |
-
 | - Region | region | 지역 정보 |
 | -- int | code | 행정 코드 |
 | -- string | name | 지역 이름 |
