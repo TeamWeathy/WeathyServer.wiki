@@ -1,3 +1,5 @@
+> 2021.01.10 WeathyOverviewList -> CalendarOverviewList로 이름 변경
+
 # Calendar API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:|:---:|
