@@ -84,7 +84,7 @@ Content-Type: application/json
         "nickname": "홍길동"
     },
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
-    "message": "유저 생성 성공"
+    "message": "유저 닉네임 변경 성공"
 }
 ```
 
