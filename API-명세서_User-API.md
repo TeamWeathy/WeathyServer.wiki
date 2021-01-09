@@ -1,8 +1,8 @@
 # User API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users` | 유저 생성 | <ul><li>[ ] </li></ul>|
-|![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id` | 유저 정보 수정 | <ul><li>[ ] </li></ul>|
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users` | 유저 생성 | <ul><li>[x] </li></ul>|
+|![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/users/:user-id` | 유저 정보 수정 | <ul><li>[x] </li></ul>|
 
 
 ## Create User
