@@ -1,3 +1,5 @@
+> 2021.01.09 OverviewWeather 객체에서, Region 객체를 DailyWeather 객체 밖으로 분리
+
 # Weather API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
@@ -40,11 +42,11 @@ Content-Type: application/json
 ```json
 {
     "overviewWeather": {
+        "region": {
+            "code": 123456,
+            "name": "경기도 수원시"
+        },
         "dailyWeather": {
-            "region": {
-                "code": 123456,
-                "name": "경기도 수원시"
-            },
             "date": {
                 "month": 12,
                 "day": 31,
@@ -73,10 +75,11 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | OverviewWeather? | overviewWeather | 날씨 정보 개요 |
+
+| - Region | region | 지역 정보 |
+| -- int | code | 행정 코드 |
+| -- string | name | 지역 이름 |
 | - DailyWeather | dailyWeather | 일자 날씨 정보 |
-| -- Region | region | 지역 정보 |
-| --- int | code | 행정 코드 |
-| --- string | name | 지역 이름 |
 | -- Date | date | 일자 정보 |
 | --- int | month | 월 |
 | --- int | day | 일 |
