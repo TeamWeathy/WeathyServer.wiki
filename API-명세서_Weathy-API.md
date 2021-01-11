@@ -1,8 +1,8 @@
 # Weathy API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/weathy/recommend?code={code}&date={date}` | 추천된 웨디 조회 |<ul><li>[ ] </li></ul>|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weathy?date={date}` | 웨디 조회 |<ul><li>[ ] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/weathy/recommend?code={code}&date={date}` | 추천된 웨디 조회 |<ul><li>[x] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/weathy?date={date}` | 웨디 조회 |<ul><li>[x] </li></ul>|
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/weathy` | 웨디 기록 |<ul><li>[ ] </li></ul>|
 |![#0000ff](https://via.placeholder.com/15/0000ff/000000?text=+) PUT | `~/weathy/:weathy-id` | 웨디 기록 수정 |<ul><li>[ ] </li></ul>|
 |![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/weathy/:weathy-id` | 웨디 기록 삭제 |<ul><li>[ ] </li></ul>|
