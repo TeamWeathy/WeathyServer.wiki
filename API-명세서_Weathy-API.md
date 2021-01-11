@@ -119,10 +119,7 @@ Content-Type: application/json
 ### 추천된 웨디 조회에 실패한 경우
 - status code를 204로 보낼 것임
 ```json
-{
-    "weathy": NULL,
-    "message": "추천 웨디를 찾을 수 없음"
-}
+
 ```
 
 ## Get Weathy
