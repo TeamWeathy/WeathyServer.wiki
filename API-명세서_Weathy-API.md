@@ -229,10 +229,7 @@ Content-Type: application/json
 ### 웨디 정보가 없음
 - status code를 204로 보낼 것임
 ```json
-{
-    "weathy": NULL,
-    "message": "웨디 정보가 없음"
-}
+
 ```
 
 ## Record Weathy
