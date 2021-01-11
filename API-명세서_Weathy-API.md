@@ -260,7 +260,7 @@ Content-Type: application/json
 | int | `code` | 행정 코드 | Y |
 | List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
 | int | `stampId` | 기록한 이모지 | Y |
-| string | `feedback` | 입력한 상세 정보 | N |
+| string | `feedback` | 입력한 상세 정보 | Y |
 
 - 예시
 ```json
