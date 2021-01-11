@@ -396,10 +396,8 @@ Content-Type: application/json
 | --- | --- | --- |
 | string | message | 상태 메시지 |
 
-### 다른 사람의 Weathy에 접근함
-- status code를 403으로 보낼 것임.
+### 이미 존재하지않는 Weathy
+- status code를 204으로 보낼 것임.
 ```json
-{
-    "message": "잘못된 Weathy에 접근함"
-}
+
 ```
