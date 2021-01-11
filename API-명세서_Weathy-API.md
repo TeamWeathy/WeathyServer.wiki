@@ -188,7 +188,7 @@ Content-Type: application/json
             "outer": { ... },
             "etc": { ... }
         },
-        "weathyId" 1,
+        "weathyId": 1,
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요"
     },
