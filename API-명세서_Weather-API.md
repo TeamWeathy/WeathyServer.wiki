@@ -164,16 +164,6 @@ Content-Type: application/json
 | -- int | pop | 강수 확률 |
 | string | message | 상태 메시지 |
 
-
-### 날씨 조회에 실패한 경우
-- status code를 204로 보낼 것임
-```json
-{
-    "hourlyWeatherList": NULL,
-    "message": "날씨 정보를 찾을 수 없음"
-}
-```
-
 ## Get Daily Weather Forecast
 - 시작 일 기준 7일 이후까지의 일자 별 날씨를 조회한다.
 
@@ -203,7 +193,12 @@ Content-Type: application/json
 {
     "dailyWeatherList": [
         {
-             "time": "오후 5시",
+             "date": {
+                 "year": 2021,
+                 "month": 1,
+                 "day": 7,
+                 "dayOfWeek": "목요일"
+             },
              "temperature": {
                  "maxTemp": 4,
                  "minTemp": -3
@@ -223,7 +218,11 @@ Content-Type: application/json
 | --- | --- | --- |
 | List\<DailyWeather\> | dailyWeatherList | |
 | - DailyWeather | | 일 날씨 정보 |
-| -- string | time | 시간 |
+| -- string | date | 일자 |
+| --- int | year | 년도 |
+| --- int | month | 월 |
+| --- int | dayOfWeek | 요일 |
+| --- string | day | 일 |
 | -- HighLowTemp | temperature | |
 | --- int | maxTemp | 최고 온도 |
 | --- int | minTemp | 최저 온도 |
@@ -233,29 +232,6 @@ Content-Type: application/json
 | string | message | 상태 메시지 |
 
 
-### 날씨 조회에 실패한 경우
-- status code는 207으로 보낼 것임
-- 없는 날짜의 부분만 NULL로 감
-```json
-{
-    "dailyWeatherList": [
-        NULL,
-        {
-            "time": "오후 5시",
-            "temperature": {
-                "maxTemp": 4,
-                "minTemp": -3
-            },
-            "climate": {
-      	        "iconId": 16,
-                "description": "조금 흐리지만 따뜻함"
-            }
-        },
-        ...       
-    ],
-    "message": "일부 날씨 정보 없음"
-}
-```
 
 ## Get Extra Weather 
 - 상세 날씨 (강수량, 습도, 풍속) 정보를 조회한다.
