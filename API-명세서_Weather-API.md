@@ -48,6 +48,7 @@ Content-Type: application/json
         },
         "dailyWeather": {
             "date": {
+                "year": 2020,
                 "month": 12,
                 "day": 31,
                 "dayOfWeek": "목요일"
@@ -80,6 +81,7 @@ Content-Type: application/json
 | -- string | name | 지역 이름 |
 | - DailyWeather | dailyWeather | 일자 날씨 정보 |
 | -- Date | date | 일자 정보 |
+| --- int | year | 연도 |
 | --- int | month | 월 |
 | --- int | day | 일 |
 | --- string | dayOfWeek | 요일 |
@@ -360,6 +362,7 @@ Content-Type: application/json
                     "name": "경기도 수원시"
                 },
                 "date": {
+                    "year": 2020,
                     "month": 12,
                     "day": 31,
                     "dayOfWeek": "목요일"
@@ -395,6 +398,7 @@ Content-Type: application/json
 | ---- int | code | 행정 코드 |
 | ---- string | name | 지역 이름 |
 | --- Date | date | 날짜 정보 |
+| ---- int | year | 연도 |
 | ---- int | month | 월 |
 | ---- int | day | 일 |
 | ---- string | dayOfWeek | 요일 |
