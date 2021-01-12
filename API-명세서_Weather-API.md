@@ -1,3 +1,4 @@
+> 2021.01.12 DailyWeatherForcast api가 DailyWeatherWithClimate 객체 리스트를 반환
 > 2021.01.09 OverviewWeather 객체에서, Region 객체를 DailyWeather 객체 밖으로 분리
 
 # Weather API
@@ -215,8 +216,8 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List\<DailyWeather\> | dailyWeatherList | |
-| - DailyWeather | | 일 날씨 정보 |
+| List\<DailyWeatherWithClimate\> | dailyWeatherList | |
+| - DailyWeatherWithClimate | | 일 날씨 정보 |
 | -- string | date | 일자 |
 | --- int | year | 년도 |
 | --- int | month | 월 |
@@ -227,7 +228,6 @@ Content-Type: application/json
 | --- int | minTemp | 최저 온도 |
 | -- Climate | climate | 기후 정보 |
 | --- int | iconId | 기후 아이콘 id |
-| --- string | description | 기후 묘사 text |
 | string | message | 상태 메시지 |
 
 
