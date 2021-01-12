@@ -34,30 +34,20 @@ Content-Type: application/json
 ```json
 {
     "closet": {
-        "top": [
-             {
-                 "id": 1,
-                 "categoryId": 1,
-                 "name": "까만 후드티"
-             },
-             ...
-        ],
-        "bottom": [
-             {
-                 "id": 3,
-                 "categoryId": 2,
-                 "name": "기모 바지"
-             },
-             {
-                 "id": 4,
-                 "categoryId": 2,
-                 "name": "트레이닝 바지"
-             },
-             ...
-        ],
-        "outer": [ ... ],
-        "etc": [ ... ]
-    },
+            "top": {
+                "categoryId": 1,
+                "clothes": [
+                    {
+                        "id": 1,
+                        "name": "까만 후드티"
+                    },
+                    ...
+                ]
+            },
+            "bottom": { ... },
+            "outer": { ... },
+            "etc": { ... }
+        },,
     "message": "옷 정보 조회 성공"
 }
 ```
@@ -184,30 +174,20 @@ Content-Type: application/json
 ```json
 {
     "closet": {
-        "top": [
-             {
-                 "id": 1,
-                 "categoryId": 1,
-                 "name": "까만 후드티"
-             },
-             ...
-        ],
-        "bottom": [
-             {
-                 "id": 3,
-                 "categoryId": 2,
-                 "name": "기모 바지"
-             },
-             {
-                 "id": 4,
-                 "categoryId": 2,
-                 "name": "트레이닝 바지"
-             },
-             ...
-        ],
-        "outer": [ ... ],
-        "etc": [ ... ]
-    },
+            "top": {
+                "categoryId": 1,
+                "clothes": [
+                    {
+                        "id": 1,
+                        "name": "까만 후드티"
+                    },
+                    ...
+                ]
+            },
+            "bottom": { ... },
+            "outer": { ... },
+            "etc": { ... }
+        },
     "message": "옷 삭제 성공"
 }
 ```
