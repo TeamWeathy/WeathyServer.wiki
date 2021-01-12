@@ -1,3 +1,4 @@
+> 2021.01.13 Region 객체의 code 키 이름을 id로 변경
 > 2021.01.12 DailyWeatherForcast api가 DailyWeatherWithClimate 객체 리스트를 반환
 > 2021.01.09 OverviewWeather 객체에서, Region 객체를 DailyWeather 객체 밖으로 분리
 
