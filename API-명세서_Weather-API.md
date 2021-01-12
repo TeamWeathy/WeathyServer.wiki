@@ -331,11 +331,12 @@ Content-Type: application/json
 {
     "overviewWeatherList": [
         {
+           "region": {
+                  "code": 123456,
+                  "name": "경기도 수원시"
+              },
             "dailyWeather": {
-                "region": {
-                    "code": 123456,
-                    "name": "경기도 수원시"
-                },
+               
                 "date": {
                     "year": 2020,
                     "month": 12,
