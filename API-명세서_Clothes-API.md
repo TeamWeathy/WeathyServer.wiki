@@ -47,7 +47,7 @@ Content-Type: application/json
             "bottom": { ... },
             "outer": { ... },
             "etc": { ... }
-        },,
+        },
     "message": "옷 정보 조회 성공"
 }
 ```
@@ -117,22 +117,25 @@ Content-Type: application/json
 
 ### 성공 시 Response Body
 
-- 추가한 옷과 같은 카테고리의 옷만 반환
+- 추가한 옷과 같은 카테고리의 옷만 반환 (다른 카테고리의 경우 clothes가 [] 로 감)
 
 ```json
 {
-    "clothesList": [
-         {
-             "id": 1,
-             "categoryId": 1,
-             "name": "까만 후드티"
-         },
-         {
-             "id": 2,
-             "categoryId": 1,
-             "name": "기모 바지"
-         }
-    ],
+    "closet": {
+            "top": {
+                "categoryId": 1,
+                "clothes": [
+                    {
+                        "id": 1,
+                        "name": "까만 후드티"
+                    },
+                    ...
+                ]
+            },
+            "bottom": { ... },
+            "outer": { ... },
+            "etc": { ... }
+        },
     "message": "옷 추가 성공"
 }
 ```
