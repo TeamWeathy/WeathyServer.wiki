@@ -106,15 +106,27 @@ Content-Type: application/json
 | --- int | iconId | 아이콘 id |
 | --- string | description | 기후 설명 |
 | -- int | pop | 강수 확률 |
-| ClothesListByCategory | closet | 옷장 정보 |
-| - List\<Clothes\> | top | 상의 정보 |
-| - List\<Clothes\> | bottom | 하의 정보 |
-| - List\<Clothes\> | outer | 외투 정보 |
-| - List\<Clothes\> | etc | 기타 정보 |
-| -- Clothes | | |
-| --- int | id | 옷 id |
+| - ClosetObj | closet | 옷장 정보 목록 |
+| -- object | top | 상의 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- string | name | 옷 이름 |
+| --- list<clothes> | clothes | 상의 카테고리 옷 정보 |
+| ---- int | id | 상의 카테고리 옷 id |
+| ---- string | name | 상의 카테고리 옷 이름 |
+| -- object | bottom | 하의 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- list<clothes> | clothes | 하의 카테고리 옷 정보 |
+| ---- int | id | 하의 카테고리 옷 id |
+| ---- string | name | 하의 카테고리 옷 이름 |
+| -- object | outer | 외투 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- list<clothes> | clothes | 외투 카테고리 옷 정보 |
+| ---- int | id | 외투 카테고리 옷 id |
+| ---- string | name | 외투 카테고리 옷 이름 |
+| -- object | etc | 기타 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- list<clothes> | clothes | 기타 카테고리 옷 정보 |
+| ---- int | id | 기타 카테고리 옷 id |
+| ---- string | name | 기타 카테고리 옷 이름 |
 | - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
 | - string | feedback | 입력한 상세 정보 |
@@ -220,15 +232,27 @@ Content-Type: application/json
 | --- int | iconId | 아이콘 id |
 | --- string | description | 기후 설명 |
 | -- int | pop | 강수 확률 |
-| ClothesListByCategory | closet | 옷장 정보 |
-| - List\<Clothes\> | top | 상의 정보 |
-| - List\<Clothes\> | bottom | 하의 정보 |
-| - List\<Clothes\> | outer | 외투 정보 |
-| - List\<Clothes\> | etc | 기타 정보 |
-| -- Clothes | | |
-| --- int | id | 옷 id |
+| - ClosetObj | closet | 옷장 정보 목록 |
+| -- object | top | 상의 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- string | name | 옷 이름 |
+| --- list<clothes> | clothes | 상의 카테고리 옷 정보 |
+| ---- int | id | 상의 카테고리 옷 id |
+| ---- string | name | 상의 카테고리 옷 이름 |
+| -- object | bottom | 하의 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- list<clothes> | clothes | 하의 카테고리 옷 정보 |
+| ---- int | id | 하의 카테고리 옷 id |
+| ---- string | name | 하의 카테고리 옷 이름 |
+| -- object | outer | 외투 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- list<clothes> | clothes | 외투 카테고리 옷 정보 |
+| ---- int | id | 외투 카테고리 옷 id |
+| ---- string | name | 외투 카테고리 옷 이름 |
+| -- object | etc | 기타 정보 |
+| --- int | categoryId | 카테고리 id |
+| --- list<clothes> | clothes | 기타 카테고리 옷 정보 |
+| ---- int | id | 기타 카테고리 옷 id |
+| ---- string | name | 기타 카테고리 옷 이름 |
 | - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
 | - string | feedback | 입력한 상세 정보 |
