@@ -204,8 +204,7 @@ Content-Type: application/json
                  "minTemp": -3
              },
              "climate": {
-      	         "iconId": 16,
-                 "description": "조금 흐리지만 따뜻함"
+      	         "iconId": 16
              }
         },
         ...
