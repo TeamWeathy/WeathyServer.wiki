@@ -261,8 +261,7 @@ Content-Type: application/json
 ### Body
 | Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| integer | `userId
-` | 유저 고유 식별자 | Y |
+| integer | `userId` | 유저 고유 식별자 | Y |
 | Date | `date` | YYYY-MM-DD (e.g., 2021-01-25) | Y |
 | int | `code` | 행정 코드 | Y |
 | List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
