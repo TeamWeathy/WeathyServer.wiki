@@ -46,6 +46,7 @@ Content-Type: application/json
                 "name": "경기도 수원시"
             },
             "date": {
+                "year": 2020,
                 "month": 12,
                 "day": 31,
                 "dayOfWeek": "목요일"
@@ -93,6 +94,7 @@ Content-Type: application/json
 | --- int | code | 행정 코드 |
 | --- string | name | 지역 이름 |
 | -- Date | date | 날짜 정보 |
+| --- int | year | 연도 |
 | --- int | month | 월 |
 | --- int | day | 일 |
 | --- string | dayOfWeek | 요일 |
@@ -113,6 +115,7 @@ Content-Type: application/json
 | --- int | id | 옷 id |
 | --- int | categoryId | 카테고리 id |
 | --- string | name | 옷 이름 |
+| - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
 | - string | feedback | 입력한 상세 정보 |
 | string | message | 상태 메시지 |
@@ -157,6 +160,7 @@ Content-Type: application/json
                 "name": "경기도 수원시"
             },
             "date": {
+                "year": 2020,
                 "month": 12,
                 "day": 31,
                 "dayOfWeek": "목요일"
@@ -204,6 +208,7 @@ Content-Type: application/json
 | --- int | code | 행정 코드 |
 | --- string | name | 지역 이름 |
 | -- Date | date | 날짜 정보 |
+| --- int | year | 연도 |
 | --- int | month | 월 |
 | --- int | day | 일 |
 | --- string | dayOfWeek | 요일 |
@@ -224,6 +229,7 @@ Content-Type: application/json
 | --- int | id | 옷 id |
 | --- int | categoryId | 카테고리 id |
 | --- string | name | 옷 이름 |
+| - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
 | - string | feedback | 입력한 상세 정보 |
 | string | message | 상태 메시지 |
