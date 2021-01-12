@@ -40,11 +40,11 @@ Content-Type: application/json
 ```json
 {
     "weathy": {
+       "region": {
+               "code": 123456,
+               "name": "경기도 수원시"
+           },
         "dailyWeather": {
-            "region": {
-                "code": 123456,
-                "name": "경기도 수원시"
-            },
             "date": {
                 "year": 2020,
                 "month": 12,
@@ -89,10 +89,10 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | Weathy | weathy | 웨디 정보 |
+| - Region | region | 위치 정보 |
+| -- int | code | 행정 코드 |
+| -- string | name | 지역 이름 |
 | - DailyWeather | dailyWeather | 일자 날씨 정보 |
-| -- Region | region | 위치 정보 |
-| --- int | code | 행정 코드 |
-| --- string | name | 지역 이름 |
 | -- Date | date | 날짜 정보 |
 | --- int | year | 연도 |
 | --- int | month | 월 |
@@ -154,11 +154,11 @@ Content-Type: application/json
 ```json
 {
     "weathy": {
+       "region": {
+               "code": 123456,
+               "name": "경기도 수원시"
+           },
         "dailyWeather": {
-            "region": {
-                "code": 123456,
-                "name": "경기도 수원시"
-            },
             "date": {
                 "year": 2020,
                 "month": 12,
@@ -203,10 +203,10 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | Weathy | weathy | 웨디 정보 |
+| - Region | region | 위치 정보 |
+| -- int | code | 행정 코드 |
+| -- string | name | 지역 이름 |
 | - DailyWeather | dailyWeather | 일자 날씨 정보 |
-| -- Region | region | 위치 정보 |
-| --- int | code | 행정 코드 |
-| --- string | name | 지역 이름 |
 | -- Date | date | 날짜 정보 |
 | --- int | year | 연도 |
 | --- int | month | 월 |
