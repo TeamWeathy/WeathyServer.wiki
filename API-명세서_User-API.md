@@ -1,3 +1,5 @@
+> 2021.01.14. nickname이 string이 아닌 integer type으로 적혀있던 오타 수정
+
 # User API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
@@ -73,7 +75,7 @@ Content-Type: application/json
 ### Request Body
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `nickname` | integer | 유저 고유 식별자 | Y |
+| `nickname` | string | 유저 고유 식별자 | Y |
 
 
 ### 성공 시 Response Body
