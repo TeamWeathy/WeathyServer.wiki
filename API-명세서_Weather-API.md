@@ -34,7 +34,7 @@ Content-Type: application/json
 | :------: | :------: | :--------------------: | :---------: |
 | `lat`  | double | 위도 정보            | N        |
 | `lon`  | double | 경도 정보            | N       |
-| `code` | integer | 행정 코드 | N |
+| `code` | long | 행정 코드 | N |
 | `date` | date | 날짜 정보 | Y |
 - `date`는 다음의 두 형식 중 하나를 따름
   - YYYY-MM-DD : 시간 정보가 필요 없음 (e.g., 2021-01-05)
@@ -79,7 +79,7 @@ Content-Type: application/json
 | --- | --- | --- |
 | OverviewWeather? | overviewWeather | 날씨 정보 개요 |
 | - Region | region | 지역 정보 |
-| -- int | code | 행정 코드 |
+| -- long | code | 행정 코드 |
 | -- string | name | 지역 이름 |
 | - DailyWeather | dailyWeather | 일자 날씨 정보 |
 | -- Date | date | 일자 정보 |
@@ -131,7 +131,7 @@ Content-Type: application/json
 ### Query string
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `code` | integer | 행정 코드 | Y |
+| `code` | long | 행정 코드 | Y |
 | `date` | date | YYYY-MM-DDTHH (e.g., 2021-01-25T23) | Y |
 
 ### 성공 시 Response Body
@@ -187,7 +187,7 @@ Content-Type: application/json
 ### Query string
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `code` | integer | 행정 코드 | Y |
+| `code` | long | 행정 코드 | Y |
 | `date` | date | YYYY-MM-DD (e.g., 2021-01-25) | Y |
 
 ### 성공 시 Response Body
@@ -254,7 +254,7 @@ Content-Type: application/json
 ### Query string
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `code` | integer | 행정 코드 | Y |
+| `code` | long | 행정 코드 | Y |
 | `date` | date | YYYY-MM-DD (e.g., 2021-01-25) | Y |
 
 ### 성공 시 Response Body
@@ -372,7 +372,7 @@ Content-Type: application/json
 | - OverviewWeather | | 날씨 개요 |
 | -- DailyWeather | dailyWeather | 일자별 날씨 정보 |
 | --- Region | region | 지역 정보 |
-| ---- int | code | 행정 코드 |
+| ---- long | code | 행정 코드 |
 | ---- string | name | 지역 이름 |
 | --- Date | date | 날짜 정보 |
 | ---- int | year | 연도 |
