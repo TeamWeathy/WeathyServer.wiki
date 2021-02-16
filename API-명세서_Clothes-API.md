@@ -35,6 +35,7 @@ Content-Type: application/json
 
 ```json
 {
+    "clothesNum": 10,
     "closet": {
             "top": {
                 "categoryId": 1,
@@ -56,6 +57,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
+| - int | clothesNum | 실제로 현재 있는 옷 개수 |
 | - ClosetObj | closet | 옷장 정보 목록 |
 | -- object | top | 상의 정보 |
 | --- int | categoryId | 카테고리 id |
@@ -123,6 +125,7 @@ Content-Type: application/json
 
 ```json
 {
+    "clothesNum": 5,
     "closet": {
             "top": {
                 "categoryId": 1,
@@ -144,6 +147,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
+| - int | clothesNum | 실제로 현재 있는 옷 개수 |
 | List<Clothes> | clothesList | 옷장 정보 |
 | - Clothes | | |
 | -- int | id | 옷 id |
@@ -190,6 +194,7 @@ Content-Type: application/json
 
 ```json
 {
+    "clothesNum": 6,
     "closet": {
             "top": {
                 "categoryId": 1,
@@ -211,6 +216,7 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
+| - int | clothesNum | 실제로 현재 있는 옷 개수 |
 | - ClosetObj | closet | 옷장 정보 목록 |
 | -- object | top | 상의 정보 |
 | --- int | categoryId | 카테고리 id |
