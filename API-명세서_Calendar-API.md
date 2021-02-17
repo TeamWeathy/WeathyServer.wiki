@@ -1,4 +1,4 @@
-> 2021.02.17 CalendarOver에 climateIconId 추가
+> 2021.02.17 CalendarOver에 climateIconId 추가  
 > 2021.01.10 WeathyOverviewList -> CalendarOverviewList로 이름 변경
 
 # Calendar API
