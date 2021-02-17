@@ -109,22 +109,22 @@ Content-Type: application/json
 | - ClosetObj | closet | 옷장 정보 목록 |
 | -- object | top | 상의 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- List<clothes> | clothes | 상의 카테고리 옷 정보 |
+| --- List\<clothes\> | clothes | 상의 카테고리 옷 정보 |
 | ---- int | id | 상의 카테고리 옷 id |
 | ---- string | name | 상의 카테고리 옷 이름 |
 | -- object | bottom | 하의 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- List<clothes> | clothes | 하의 카테고리 옷 정보 |
+| --- List\<clothes\> | clothes | 하의 카테고리 옷 정보 |
 | ---- int | id | 하의 카테고리 옷 id |
 | ---- string | name | 하의 카테고리 옷 이름 |
 | -- object | outer | 외투 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- List<clothes> | clothes | 외투 카테고리 옷 정보 |
+| --- List\<clothes\> | clothes | 외투 카테고리 옷 정보 |
 | ---- int | id | 외투 카테고리 옷 id |
 | ---- string | name | 외투 카테고리 옷 이름 |
 | -- object | etc | 기타 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- List<clothes> | clothes | 기타 카테고리 옷 정보 |
+| --- List\<clothes\> | clothes | 기타 카테고리 옷 정보 |
 | ---- int | id | 기타 카테고리 옷 id |
 | ---- string | name | 기타 카테고리 옷 이름 |
 | - int | weathyId | 웨디 id |
@@ -167,9 +167,9 @@ Content-Type: application/json
 {
     "weathy": {
        "region": {
-               "code": 123456,
-               "name": "경기도 수원시"
-           },
+            "code": 123456,
+            "name": "경기도 수원시"
+        },
         "dailyWeather": {
             "date": {
                 "year": 2020,
@@ -235,22 +235,22 @@ Content-Type: application/json
 | - ClosetObj | closet | 옷장 정보 목록 |
 | -- object | top | 상의 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- List<clothes> | clothes | 상의 카테고리 옷 정보 |
+| --- List\<clothes\> | clothes | 상의 카테고리 옷 정보 |
 | ---- int | id | 상의 카테고리 옷 id |
 | ---- string | name | 상의 카테고리 옷 이름 |
 | -- object | bottom | 하의 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- List<clothes> | clothes | 하의 카테고리 옷 정보 |
+| --- List\<clothes\> | clothes | 하의 카테고리 옷 정보 |
 | ---- int | id | 하의 카테고리 옷 id |
 | ---- string | name | 하의 카테고리 옷 이름 |
 | -- object | outer | 외투 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- List<clothes> | clothes | 외투 카테고리 옷 정보 |
+| --- List\<clothes\> | clothes | 외투 카테고리 옷 정보 |
 | ---- int | id | 외투 카테고리 옷 id |
 | ---- string | name | 외투 카테고리 옷 이름 |
 | -- object | etc | 기타 정보 |
 | --- int | categoryId | 카테고리 id |
-| --- List<clothes> | clothes | 기타 카테고리 옷 정보 |
+| --- List\<clothes\> | clothes | 기타 카테고리 옷 정보 |
 | ---- int | id | 기타 카테고리 옷 id |
 | ---- string | name | 기타 카테고리 옷 이름 |
 | - int | weathyId | 웨디 id |
