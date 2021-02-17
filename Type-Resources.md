@@ -182,6 +182,7 @@
 #### example
 ```json
 {
+  "year": 2020,
   "month": 12,
   "day": 31,
   "dayOfWeek": "목" 
@@ -190,6 +191,7 @@
 
 | Type | Name | Description |
 | --- | --- | --- |
+| int | year | 년도 |
 | int | month | 월 |
 | int | day | 일 |
 | string | dayOfWeek | 요일 |
@@ -230,8 +232,8 @@
 
 --- 
 
-### DailyWeatherWithClimateId
-DailyWeather의 정보들에 climateId가 추가된 형태
+### DailyWeatherWithClimateIconId
+DailyWeather의 정보들에 climateIconId가 추가된 형태
 
 #### example
 ```json
@@ -318,20 +320,21 @@ DailyWeather의 정보들에 climateId가 추가된 형태
 #### example
 ```json
 {
+    "region": {
+        "code": 123456,
+        "name": "경기도 수원시"
+    },
     "dailyWeather": {
-        "region": {
-              "code": 123456,
-              "name": "경기도 수원시"
-          },
-          "date": {
-              "month": 12, 
-              "day": 31,
-              "dayOfWeek": "목요일"
-          },
-          "temperature": {
-              "maxTemp": 4,
-              "minTemp": -3
-          }
+        "date": {
+            "year": 2020,
+            "month": 12, 
+            "day": 31,
+            "dayOfWeek": "목요일"
+        },
+        "temperature": {
+            "maxTemp": 4,
+            "minTemp": -3
+        }
     },
     "hourlyWeather": {
         "climate": {
@@ -343,13 +346,13 @@ DailyWeather의 정보들에 climateId가 추가된 형태
     "closet": {
        "top": {
            "categoryId": 1,
-               "clothes": [
-                   {
-                       "id": 1,
-                       "name": "까만 후드티"
-                   },
-                   ...
-               ]
+           "clothes": [
+               {
+                   "id": 1,
+                   "name": "까만 후드티"
+               },
+               ...
+           ]
        },
        "bottom": { ... },
        "outer": { ... },
@@ -373,7 +376,7 @@ DailyWeather의 정보들에 climateId가 추가된 형태
 
 ---
 
-### ClothesListByCategory
+### Closet
 옷 정보 clothes 들의 category로 분류된 list
 category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있음.
 
@@ -398,17 +401,17 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List\<[Clothes](#clothes)\>| top | 상의 정보 |
-| List\<[Clothes](#clothes)\>| bottom | 하의 정보 |
-| List\<[Clothes](#clothes)\>| outer | 외투 정보 |
-| List\<[Clothes](#clothes)\>| etc | 기타 정보 | 
+| Object | [top](#top) | 상의 정보 |
+| Object | bottom | 하의 정보 |
+| Object | outer | 외투 정보 |
+| Object | etc | 기타 정보 | 
 
 ---
 
 ### CalendarOverview
 캘린더에 표시되는 일자별 정보
 
-### example
+#### example
 ```json
 {
     "id": 1,
@@ -430,35 +433,13 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 
 ---
 
-### closet
-옷장 정보
-
-### example
-```json 
-{
-    "top": { ... },
-    "bottom": { ... },
-    "outer": { ... },
-    "etc": { ... }
-}
-```
-
-| Type | Name | Description |
-| --- | --- | --- |
-| object | [top](#top) | 상의 정보 |
-| object | bottom | 하의 정보 |
-| object | outer | 외투 정보 |
-| object | etc | 기타 정보 |
-
----
-
 ### top
 상의 정보 (bottom, outer, etc도 동일)
 
-### example
+#### example
 ```json
 {
-   "category": 1,
+   "categoryId": 1,
    "clothes": [
        {
            "id": 1,
@@ -471,15 +452,15 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 
 | Type | Name | Description |
 | --- | --- | --- |
-| int | category | 카테고리 id |
-| List\<[clothes](#clothes)\> | clothes | 옷 정보 list |
+| int | categoryId | 카테고리 id |
+| List\<[Clothes](#clothes)\> | clothes | 옷 정보 list |
 
 ---
 
-### clothes
+### Clothes
 옷 정보
 
-### example
+#### example
 ```json
 {
     "id": 1,
