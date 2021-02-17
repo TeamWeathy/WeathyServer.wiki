@@ -1,3 +1,4 @@
+> 2021.02.17 CalendarOver에 climateIconId 추가
 > 2021.01.10 WeathyOverviewList -> CalendarOverviewList로 이름 변경
 
 # Calendar API
@@ -43,7 +44,7 @@ Content-Type: application/json
         {
             "id": 1,
             "stampId": 3,
-            "iconId": 16,
+            "climateIconId": 16,
             "temperature": {
                 "maxTemp": 4,
                 "minTemp": -3
@@ -63,7 +64,7 @@ Content-Type: application/json
 | - CalendarOverview | | 캘린더에 표시되는 일자별 정보 |
 | -- int | id | 웨디 id |
 | -- int | stampId | 이모지 종류 |
-| -- int | iconId | 날씨 아이콘 id |
+| -- int | climateIconId | 날씨 아이콘 id |
 | -- HighLowTemp | temperature |  |
 | --- int | maxTemp | 최고 온도 |
 | --- int | minTemp | 최저 온도 |
