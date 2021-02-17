@@ -43,6 +43,12 @@
   - int (stampId)
   - [HighLowTemp](#highlowtemp)
 
+- [calendarOverview](#calendaroverview)
+  - int (id)
+  - int (stampId)
+  - int (iconId)
+  - [HighLowTemp](#highlowtemp)
+
 ---
 ### OverviewWeather 
 날씨 정보 개요  
@@ -404,3 +410,29 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 | int | id | 웨디 id |
 | int | stampId | 이모지 종류 |
 | [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
+
+---
+
+### CalendarOverview
+캘린더에 표시되는 일자별 정보
+
+### example
+```json
+{
+    "id": 1,
+    "stampId": 3,
+    "iconId": 16,
+    "temperature": {
+        "maxTemp": 4,
+        "minTemp": -3
+    }
+}
+```
+
+| Type | Name | Description |
+| --- | --- | --- |
+| int | id | 웨디 id |
+| int | stampId | 이모지 종류 |
+| int | iconId | 날씨 아이콘 id |
+| [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
+
