@@ -223,8 +223,7 @@ Content-Type: application/json
 | -- HighLowTemp | temperature | 온도 정보 |
 | --- int | maxTemp | 최고 온도 |
 | --- int | minTemp | 최저 온도 |
-| -- Climate | climate | 기후 정보 |
-| --- int | iconId | 기후 아이콘 id |
+| -- int | climateIconId | 날씨 아이콘 id |
 | string | message | 상태 메시지 |
 
 
