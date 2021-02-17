@@ -382,27 +382,6 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 
 ---
 
-### Clothes
-옷 정보
-
-### example
-```json
-{
-    "id": 1,
-    "categoryId": 2,
-    "name": "까만 후드티"
-}
-```
-
-| Type | Name | Description |
-| --- | --- | --- |
-| int | id | 옷 id |
-| int | categoryId | 카테고리 id |
-| string | name | 옷 이름 |
-
-
----
-
 ### WeathyOverview
 간략 웨디 정보 (Get Monthly Calendar에 사용됨)
 
