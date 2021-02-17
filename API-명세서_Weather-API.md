@@ -1,3 +1,4 @@
+> 2021.02.17 Region Obj를 DailyWeather에서 분리
 > 2021.02.17 DailyWeatherWithClimate에서 Climate Obj안의 iconId를 climateIconId로 변경  
 > 2021.02.17 Date 정보에 연도 추가  
 > 2021.01.13 Get Weather By Location, Get Extra Weather에서 204로 응답할 때 body 삭제  
@@ -360,10 +361,10 @@ Content-Type: application/json
 | --- | --- | --- |
 | List\<OverviewWeather\>? | overviewWeatherList | |
 | - OverviewWeather | | 날씨 개요 |
+| -- Region | region | 지역 정보 |
+| --- long | code | 행정 코드 |
+| --- string | name | 지역 이름  |
 | -- DailyWeather | dailyWeather | 일자별 날씨 정보 |
-| --- Region | region | 지역 정보 |
-| ---- long | code | 행정 코드 |
-| ---- string | name | 지역 이름 |
 | --- Date | date | 날짜 정보 |
 | ---- int | year | 연도 |
 | ---- int | month | 월 |
