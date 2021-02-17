@@ -1,3 +1,4 @@
+> 2021.02.17 세 API에 clothesNum 변수 추가  
 > 2021.01.13 세 API의 response 형태 수정
 
 # Clothes API
@@ -37,19 +38,19 @@ Content-Type: application/json
 {
     "clothesNum": 10,
     "closet": {
-            "top": {
-                "categoryId": 1,
-                "clothes": [
-                    {
-                        "id": 1,
-                        "name": "까만 후드티"
-                    },
-                    ...
-                ]
-            },
-            "bottom": { ... },
-            "outer": { ... },
-            "etc": { ... }
+        "top": {
+            "categoryId": 1,
+            "clothes": [
+                {
+                    "id": 1,
+                    "name": "까만 후드티"
+                },
+                ...
+            ]
+        },
+        "bottom": { ... },
+        "outer": { ... },
+        "etc": { ... }
         },
     "message": "옷 정보 조회 성공"
 }
@@ -127,20 +128,20 @@ Content-Type: application/json
 {
     "clothesNum": 5,
     "closet": {
-            "top": {
-                "categoryId": 1,
-                "clothes": [
-                    {
-                        "id": 1,
-                        "name": "까만 후드티"
-                    },
-                    ...
-                ]
-            },
-            "bottom": { ... },
-            "outer": { ... },
-            "etc": { ... }
+        "top": {
+            "categoryId": 1,
+            "clothes": [
+                {
+                    "id": 1,
+                    "name": "까만 후드티"
+                },
+                ...
+            ]
         },
+        "bottom": { ... },
+        "outer": { ... },
+        "etc": { ... }
+    },
     "message": "옷 추가 성공"
 }
 ```
@@ -196,20 +197,20 @@ Content-Type: application/json
 {
     "clothesNum": 6,
     "closet": {
-            "top": {
-                "categoryId": 1,
-                "clothes": [
-                    {
-                        "id": 1,
-                        "name": "까만 후드티"
-                    },
-                    ...
-                ]
-            },
-            "bottom": { ... },
-            "outer": { ... },
-            "etc": { ... }
+        "top": {
+            "categoryId": 1,
+            "clothes": [
+                {
+                    "id": 1,
+                    "name": "까만 후드티"
+                },
+                ...
+            ]
         },
+        "bottom": { ... },
+        "outer": { ... },
+        "etc": { ... }
+     },
     "message": "옷 삭제 성공"
 }
 ```
