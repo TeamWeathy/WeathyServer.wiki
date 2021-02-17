@@ -9,7 +9,7 @@
       - int (month)
       - int (day)
       - string (dayOfWeek)
-    - [HighLowTemp](#highlowtemp)
+    - [HighLowTemp](#highlowtemp) (temperature)
       - int (maxTemp)
       - int (minTemp)
   - [HourlyWeather](#hourlyweather)
