@@ -49,6 +49,19 @@
   - int (iconId)
   - [HighLowTemp](#highlowtemp)
 
+- [closet](#closet)
+  - [top](#top)
+  - [bottom]
+  - [outer]
+  - [etc]
+
+- [top](#top)
+  - int (categoryId)
+  - List\<Clothes\> 
+    - [Clothes](#clothes)
+      - int (id)
+      - string (name)
+
 ---
 ### OverviewWeather 
 날씨 정보 개요  
@@ -436,3 +449,50 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 | int | iconId | 날씨 아이콘 id |
 | [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
 
+---
+
+### closet
+옷장 정보
+
+### example
+```json 
+{
+    "top": { ... },
+    "bottom": { ... },
+    "outer": { ... },
+    "etc": { ... }
+}
+```
+
+| Type | Name | Description |
+| --- | --- | --- |
+| object | [top](#top) | 상의 정보 |
+| object | bottom | 하의 정보 |
+| object | outer | 외투 정보 |
+| object | etc | 기타 정보 |
+
+---
+
+### top
+상의 정보
+
+### example
+```json
+{
+   "category": 1,
+   "clothes": [
+       {
+           "id": 1,
+           "name": "까만 후드티"
+       },
+       ...
+  ]
+}
+```
+
+| Type | Name | Description |
+| --- | --- | --- |
+| int | category | 카테고리 id |
+| List\<Clothes\> | clothes | 옷 정보 list |
+
+---
