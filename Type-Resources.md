@@ -1,7 +1,7 @@
 ## Outline
 - [OverviewWeather](#overviewweather)
   - [Region](#region)
-    - int (code)
+    - long (code)
     - string (name)
   - [DailyWeather](#dailyweather)
     - [Date](#date)
@@ -172,7 +172,7 @@
 
 | Type | Name | Description |
 | --- | --- | --- |
-| int | code | 행정 코드 |
+| long | code | 행정 코드 |
 | string | name | 지역 이름 |
 
 ---
