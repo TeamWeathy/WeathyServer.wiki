@@ -50,11 +50,6 @@
   - int (stampId)
   - string (feedback)
 
-- [WeathyOverview](#weathyoverview)
-  - int (id)
-  - int (stampId)
-  - [HighLowTemp](#highlowtemp) (temperature)
-
 - [calendarOverview](#calendaroverview)
   - int (id)
   - int (stampId)
@@ -411,29 +406,6 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 | List\<[Clothes](#clothes)\>| bottom | 하의 정보 |
 | List\<[Clothes](#clothes)\>| outer | 외투 정보 |
 | List\<[Clothes](#clothes)\>| etc | 기타 정보 | 
-
----
-
-### WeathyOverview
-간략 웨디 정보 (Get Monthly Calendar에 사용됨)
-
-### example
-```json
-{
-    "id": 3,
-    "stampId": 1,
-    "temperature": {
-        "maxTemp": 4,
-        "minTemp": -3
-    }
-}
-```
-
-| Type | Name | Description |
-| --- | --- | --- |
-| int | id | 웨디 id |
-| int | stampId | 이모지 종류 |
-| [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
 
 ---
 
