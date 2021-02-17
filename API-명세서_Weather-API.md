@@ -1,4 +1,4 @@
-> 2021.02.17 Region Obj를 DailyWeather에서 분리
+> 2021.02.17 Region Obj를 DailyWeather에서 분리  
 > 2021.02.17 DailyWeatherWithClimate에서 Climate Obj안의 iconId를 climateIconId로 변경  
 > 2021.02.17 Date 정보에 연도 추가  
 > 2021.01.13 Get Weather By Location, Get Extra Weather에서 204로 응답할 때 body 삭제  
