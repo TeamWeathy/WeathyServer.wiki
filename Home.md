@@ -1,5 +1,7 @@
 ## API 목록
 
+### 2021.02.17: 본 명세서들은 *사진 기능*을 제외한 최종본입니다.
+
 #### 참고: Type 뒤에 ? 가 붙어 있으면 NULLable
 
 - [Authorization API](https://github.com/TeamWeathy/WeathyServer/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C_Authorization-API)
