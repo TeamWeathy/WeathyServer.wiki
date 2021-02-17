@@ -36,7 +36,7 @@ Content-Type: application/json
 | `end` | date | YYYY-MM-DD 날짜 (e.g., 2021-01-02) | Y |
 
 ### 성공 시 Response Body
-- 웨디 기록이 있는 날에는 weathyOverview가, 없는 날에는 null 이 weathyOverviewList에 담긴다.
+- 웨디 기록이 있는 날에는 calendarOverview가, 없는 날에는 null 이 calendarOverviewList에 담긴다.
 ```json
 {
     "calendarOverviewList": [
