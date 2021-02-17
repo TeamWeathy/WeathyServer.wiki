@@ -1,10 +1,11 @@
 ## Outline
 - [OverviewWeather](#overviewweather)
+  - [Region](#region)
+    - int (code)
+    - string (name)
   - [DailyWeather](#dailyweather)
-    - [Region](#region)
-      - int (code)
-      - string (name)
     - [Date](#date)
+      - int (year)
       - int (month)
       - int (day)
       - string (dayOfWeek)
@@ -18,6 +19,18 @@
       - int (iconId)
       - string (description)
     - int (pop)
+
+- [DailyWeatherWithClimate](#dailyweatherwithclimate)
+  - [Date](#date)
+    - int (year)
+    - int (month)
+    - int (day)
+    - string (dayOfWeek)
+  - [HighLowTemp](#highlowtemp)
+    - int (maxTemp)
+    - int (minTemp)
+  - [Climate](#climate)
+    - int (iconId)
 
 - [ExtraWeather](#extraweather)
   - [Factor\<type\>](#factortype) (rain, humidity, wind)
@@ -51,9 +64,9 @@
 
 - [closet](#closet)
   - [top](#top)
-  - [bottom]
-  - [outer]
-  - [etc]
+  - bottom
+  - outer
+  - etc
 
 - [top](#top) / bottom / outer / etc
   - int (categoryId)
@@ -69,12 +82,13 @@
 #### example
 ```json
 {
+    "region": {
+        "code": 123456,
+        "name": "경기도 수원시"
+    },
     "dailyWeather": {
-        "region": {
-            "code": 123456,
-            "name": "경기도 수원시"
-        },
         "date": {
+            "year": 2020,
             "month": 12,
             "day": 31,
             "dayOfWeek": "목요일"
@@ -98,6 +112,7 @@
 ```
 | Type | Name | Description |
 | --- | --- | --- |
+| [Region](#region) | region | 지역 정보 |
 | [DailyWeather](#dailyweather) | dailyWeather | 일자 날씨 정보 |
 | [HourlyWeather](#hourlyweather) | hourlyWeather | 시간 날시 정보 |
 
@@ -108,11 +123,8 @@
 #### example
 ```json
 {
-    "region": {
-        "code": 123456,
-        "name": "경기도 수원시"
-    },
     "date": {
+        "year": 2020,
         "month": 12,
         "day": 31,
         "dayOfWeek": "목"
@@ -126,15 +138,12 @@
 
 | Type | Name | Description |
 | --- | --- | --- |
-| [Region](#region) | region | 지역 정보 |
 | [Date](#date) | date | 날짜 정보 |
 | [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
-
 
 ---
 ### HourlyWeather 
 현재 시간 날씨 정보 개요  
-
 
 #### example
 ```json
@@ -227,6 +236,27 @@
 | string | description | 기후 묘사 text |
 
 --- 
+
+### DailyWeatherWithClimate
+DailyWeather의 정보들에 climate이 추가된 형태
+
+#### example
+```json
+{
+    "date": { ... },
+    "temperature": { ... },
+    "climate": {
+        "iconId": 16
+    }
+}
+```
+
+| Type | Name | Description |
+| --- | --- | --- |
+| [Date](#date) | date | 날짜 정보 |
+| [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
+| climate | climate | 기후 정보 |
+| - iconId | 
 
 ### ExtraWeather
 상세 날씨 정보
