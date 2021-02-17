@@ -20,7 +20,7 @@
       - string (description)
     - int (pop)
 
-- [DailyWeatherWithClimate](#dailyweatherwithclimate)
+- [DailyWeatherWithClimateIconId](#dailyweatherwithclimateid)
   - [Date](#date)
     - int (year)
     - int (month)
@@ -29,8 +29,7 @@
   - [HighLowTemp](#highlowtemp) (temperature)
     - int (maxTemp)
     - int (minTemp)
-  - [Climate](#climate)
-    - int (iconId)
+  - int (climateIconId)
 
 - [ExtraWeather](#extraweather)
   - [Factor\<type\>](#factortype) (rain, humidity, wind)
@@ -231,17 +230,15 @@
 
 --- 
 
-### DailyWeatherWithClimate
-DailyWeather의 정보들에 climate이 추가된 형태
+### DailyWeatherWithClimateId
+DailyWeather의 정보들에 climateId가 추가된 형태
 
 #### example
 ```json
 {
     "date": { ... },
     "temperature": { ... },
-    "climate": {
-        "iconId": 16
-    }
+    "climateIconId": 16
 }
 ```
 
@@ -249,8 +246,7 @@ DailyWeather의 정보들에 climate이 추가된 형태
 | --- | --- | --- |
 | [Date](#date) | date | 날짜 정보 |
 | [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
-| climate | climate | 기후 정보 |
-| - iconId | 
+| int | climateIconId | 기후 정보 id |
 
 ### ExtraWeather
 상세 날씨 정보
