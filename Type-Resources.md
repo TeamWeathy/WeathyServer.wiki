@@ -42,14 +42,13 @@
   - string (nickname)
 
 - [Weathy](#weathy)
+  - [Region](#region)
   - [DailyWeather](#dailyweather)
-  - [HourlyWeather](#hourlyweather)   // climate 만 사용
-  - [ClothesListByCategory](#clotheslistbycategory)
-    - List\<Clothes\> (top, bottom, outer, etc)
-      - [Clothes](#clothes)
-        - int (id)
-        - int (categoryId)
-        - string (name)
+  - [HourlyWeather](#hourlyweather)
+  - [Closet](#closet)
+  - int (weathyId)
+  - int (stampId)
+  - string (feedback)
 
 - [WeathyOverview](#weathyoverview)
   - int (id)
@@ -347,7 +346,8 @@ DailyWeather의 정보들에 climate이 추가된 형태
         "climate": {
             "iconId": 16,
             "description": "조금 흐리지만 따뜻함"
-        }
+        },
+        "pop": 10
     },
     "closet": {
        "top": {
@@ -364,6 +364,7 @@ DailyWeather의 정보들에 climate이 추가된 형태
        "outer": { ... },
        "etc": { ... }
     },
+    "weathyId": 1,
     "stampId": 1,
     "feedback": "목도리를 하고 나갈 걸 그랬어요"
 }
@@ -371,12 +372,13 @@ DailyWeather의 정보들에 climate이 추가된 형태
 
 | Type | Name | Description |
 | --- | --- | --- |
+| [Region](#region) | region | 지역 정보 |
 | [DailyWeather](#dailyweather) | dailyWeather | 일자 날씨 정보 |
 | [HourlyWeather](#hourlyweather) | hourlyWeather | 시간 날씨 정보 |
-| [ClothesListByCategory](#clotheslistbycategory) | closet | 옷장 정보 |
+| [Closet](#closet) | closet | 옷장 정보 |
+| int | weathyId | 웨디 id |
 | int | stampId | 이모지 종류 |
 | string | feedback | 상세 피드백 |
-
 
 ---
 
