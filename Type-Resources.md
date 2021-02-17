@@ -53,7 +53,7 @@
 - [WeathyOverview](#weathyoverview)
   - int (id)
   - int (stampId)
-  - [HighLowTemp](#highlowtemp)
+  - [HighLowTemp](#highlowtemp) (temperature)
 
 - [calendarOverview](#calendaroverview)
   - int (id)
