@@ -1,3 +1,5 @@
+> 2021.02.17 DailyWeatherWithClimate에서 Climate Obj안의 iconId를 climateIconId로 변경
+> 2021.02.17 Date 정보에 연도 추가
 > 2021.01.13 Get Weather By Location, Get Extra Weather에서 204로 응답할 때 body 삭제  
 > 2021.01.13 Region 객체의 code 키 이름을 id로 변경  
 > 2021.01.12 DailyWeatherForcast api가 DailyWeatherWithClimate 객체 리스트를 반환  
@@ -61,7 +63,6 @@ Content-Type: application/json
                 "minTemp": -3
             }
         },
-
         "hourlyWeather": {
             "time": "오후 5시",
             "temperature": -4,
@@ -91,13 +92,13 @@ Content-Type: application/json
 | -- HighLowTemp | temperature | |
 | --- int | maxTemp | 최고 온도 |
 | --- int | minTemp | 최저 온도 |
-| HourlyWeather | hourlyWeather | 시간 날씨 정보 |
-| - string | time | 현재 시간 |
-| - int | temperature | 현재 기온 |
-| - Climate | climate | 기후 정보 |
-| -- int | iconId | 기후 정보 id |
-| -- string | description | 기후 설명 text |
-| - int | pop | 강수 확률 |
+| - HourlyWeather | hourlyWeather | 시간 날씨 정보 |
+| -- string | time | 현재 시간 |
+| -- int | temperature | 현재 기온 |
+| -- Climate | climate | 기후 정보 |
+| --- int | iconId | 기후 정보 id |
+| --- string | description | 기후 설명 text |
+| -- int | pop | 강수 확률 |
 | string | message | 상태 메시지 |
 
 
@@ -202,9 +203,7 @@ Content-Type: application/json
                  "maxTemp": 4,
                  "minTemp": -3
              },
-             "climate": {
-      	         "iconId": 16
-             }
+             "climateIconId": 16
         },
         ...
     ],
@@ -214,14 +213,14 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| List\<DailyWeatherWithClimate\> | dailyWeatherList | |
-| - DailyWeatherWithClimate | | 일 날씨 정보 |
-| -- string | date | 일자 |
+| List\<DailyWeatherWithClimateIconId\> | dailyWeatherList | |
+| - DailyWeatherWithClimateIconId | | 일 날씨 정보 |
+| -- Date | date | 일자 정보 |
 | --- int | year | 년도 |
 | --- int | month | 월 |
 | --- int | dayOfWeek | 요일 |
 | --- string | day | 일 |
-| -- HighLowTemp | temperature | |
+| -- HighLowTemp | temperature | 온도 정보 |
 | --- int | maxTemp | 최고 온도 |
 | --- int | minTemp | 최저 온도 |
 | -- Climate | climate | 기후 정보 |
@@ -330,7 +329,6 @@ Content-Type: application/json
                   "name": "경기도 수원시"
               },
             "dailyWeather": {
-               
                 "date": {
                     "year": 2020,
                     "month": 12,
