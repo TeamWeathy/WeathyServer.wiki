@@ -58,28 +58,28 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| - int | clothesNum | 실제로 현재 있는 옷 개수 |
-| - ClosetObj | closet | 옷장 정보 목록 |
-| -- object | top | 상의 정보 |
-| --- int | categoryId | 카테고리 id |
-| --- list<clothes> | clothes | 상의 카테고리 옷 정보 |
-| ---- int | id | 상의 카테고리 옷 id |
-| ---- string | name | 상의 카테고리 옷 이름 |
-| -- object | bottom | 하의 정보 |
-| --- int | categoryId | 카테고리 id |
-| --- list<clothes> | clothes | 하의 카테고리 옷 정보 |
-| ---- int | id | 하의 카테고리 옷 id |
-| ---- string | name | 하의 카테고리 옷 이름 |
-| -- object | outer | 외투 정보 |
-| --- int | categoryId | 카테고리 id |
-| --- list<clothes> | clothes | 외투 카테고리 옷 정보 |
-| ---- int | id | 외투 카테고리 옷 id |
-| ---- string | name | 외투 카테고리 옷 이름 |
-| -- object | etc | 기타 정보 |
-| --- int | categoryId | 카테고리 id |
-| --- list<clothes> | clothes | 기타 카테고리 옷 정보 |
-| ---- int | id | 기타 카테고리 옷 id |
-| ---- string | name | 기타 카테고리 옷 이름 |
+| int | clothesNum | 실제로 현재 있는 옷 개수 |
+| ClosetObj | closet | 옷장 정보 목록 |
+| - object | top | 상의 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- List<clothes> | clothes | 상의 카테고리 옷 정보 |
+| --- int | id | 상의 카테고리 옷 id |
+| --- string | name | 상의 카테고리 옷 이름 |
+| - object | bottom | 하의 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- List<clothes> | clothes | 하의 카테고리 옷 정보 |
+| --- int | id | 하의 카테고리 옷 id |
+| --- string | name | 하의 카테고리 옷 이름 |
+| - object | outer | 외투 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- List<clothes> | clothes | 외투 카테고리 옷 정보 |
+| --- int | id | 외투 카테고리 옷 id |
+| --- string | name | 외투 카테고리 옷 이름 |
+| - object | etc | 기타 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- List<clothes> | clothes | 기타 카테고리 옷 정보 |
+| --- int | id | 기타 카테고리 옷 id |
+| --- string | name | 기타 카테고리 옷 이름 |
 | message | string | 상태 메시지 |
 
 ## Add Clothes
@@ -148,12 +148,11 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| - int | clothesNum | 실제로 현재 있는 옷 개수 |
-| List<Clothes> | clothesList | 옷장 정보 |
-| - Clothes | | |
-| -- int | id | 옷 id |
+| int | clothesNum | 실제로 현재 있는 옷 개수 |
+| Closet | closet | 옷장 정보 |
+| - obj | top | 상의 정보 |
 | -- int | categoryId | 카테고리 id |
-| -- string | name | 옷 이름 |
+| -- List<Clothes> | clothes | 옷들의 배열 |
 | string | message | 상태 메시지 |
 
 ## Delete Multiple Clothes
@@ -217,25 +216,26 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| - int | clothesNum | 실제로 현재 있는 옷 개수 |
-| - ClosetObj | closet | 옷장 정보 목록 |
-| -- object | top | 상의 정보 |
-| --- int | categoryId | 카테고리 id |
-| --- list<clothes> | clothes | 상의 카테고리 옷 정보 |
-| ---- int | id | 상의 카테고리 옷 id |
-| ---- string | name | 상의 카테고리 옷 이름 |
-| -- object | bottom | 하의 정보 |
-| --- int | categoryId | 카테고리 id |
-| --- list<clothes> | clothes | 하의 카테고리 옷 정보 |
-| ---- int | id | 하의 카테고리 옷 id |
+| int | clothesNum | 실제로 현재 있는 옷 개수 |
+| ClosetObj | closet | 옷장 정보 목록 |
+| - object | top | 상의 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- List<clothes> | clothes | 상의 카테고리 옷 정보 |
+| --- int | id | 상의 카테고리 옷 id |
+| --- string | name | 상의 카테고리 옷 이름 |
+| - object | bottom | 하의 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- List<clothes> | clothes | 하의 카테고리 옷 정보 |
+| --- int | id | 하의 카테고리 옷 id |
 | ---- string | name | 하의 카테고리 옷 이름 |
-| -- object | outer | 외투 정보 |
-| --- int | categoryId | 카테고리 id |
-| --- list<clothes> | clothes | 외투 카테고리 옷 정보 |
-| ---- int | id | 외투 카테고리 옷 id |
-| ---- string | name | 외투 카테고리 옷 이름 |
-| -- object | etc | 기타 정보 |
-| --- int | categoryId | 카테고리 id |
-| --- list<clothes> | clothes | 기타 카테고리 옷 정보 |
-| ---- int | id | 기타 카테고리 옷 id |
-| ---- string | name | 기타 카테고리 옷 이름 || message | string | 상태 메시지 |
+| - object | outer | 외투 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- list<clothes> | clothes | 외투 카테고리 옷 정보 |
+| --- int | id | 외투 카테고리 옷 id |
+| --- string | name | 외투 카테고리 옷 이름 |
+| - object | etc | 기타 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- list<clothes> | clothes | 기타 카테고리 옷 정보 |
+| --- int | id | 기타 카테고리 옷 id |
+| --- string | name | 기타 카테고리 옷 이름 |
+| message | string | 상태 메시지 |
