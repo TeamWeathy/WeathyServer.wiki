@@ -52,7 +52,7 @@
 - [calendarOverview](#calendaroverview)
   - int (id)
   - int (stampId)
-  - int (iconId)
+  - int (climateIconId)
   - [HighLowTemp](#highlowtemp)
 
 - [closet](#closet)
@@ -416,7 +416,7 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 {
     "id": 1,
     "stampId": 3,
-    "iconId": 16,
+    "climateIconId": 16,
     "temperature": {
         "maxTemp": 4,
         "minTemp": -3
@@ -428,7 +428,7 @@ category에는 top(상의), bottom(하의), outer(외투), etc(기타) 가 있�
 | --- | --- | --- |
 | int | id | 웨디 id |
 | int | stampId | 이모지 종류 |
-| int | iconId | 날씨 아이콘 id |
+| int | climateIconId | 날씨 아이콘 id |
 | [HighLowTemp](#highlowtemp) | temperature | 온도 정보 |
 
 ---
