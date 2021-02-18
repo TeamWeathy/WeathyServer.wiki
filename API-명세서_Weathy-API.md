@@ -80,7 +80,8 @@ Content-Type: application/json
         },
         "weathyId": 1,
         "stampId": 1,
-        "feedback": "목도리를 하고 나갈 걸 그랬어요"
+        "feedback": "목도리를 하고 나갈 걸 그랬어요",
+        "img": "http://example/img" 
     },
     "message": "추천 웨디 조회 성공"
 }
@@ -130,6 +131,7 @@ Content-Type: application/json
 | - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
 | - string | feedback | 입력한 상세 정보 |
+| - string | img | weathy 기록 시 저장한 이미지 uri (없을 경우 null) |
 | string | message | 상태 메시지 |
 
 ### 추천된 웨디 조회에 실패한 경우
@@ -206,7 +208,8 @@ Content-Type: application/json
         },
         "weathyId": 1,
         "stampId": 1,
-        "feedback": "목도리를 하고 나갈 걸 그랬어요"
+        "feedback": "목도리를 하고 나갈 걸 그랬어요",
+        "img": "http://example/img"
     },
     "message": "웨디 기록 조회 성공"
 }
@@ -256,6 +259,7 @@ Content-Type: application/json
 | - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
 | - string | feedback | 입력한 상세 정보 |
+| - string | img | weathy 기록 시 저장한 이미지 uri (없을 경우 null) |
 | string | message | 상태 메시지 |
 
 ### 웨디 정보가 없음
