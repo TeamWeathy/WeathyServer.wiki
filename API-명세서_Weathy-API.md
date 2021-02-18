@@ -283,7 +283,7 @@ Content-Type: application/json
 
 ```json
 x-access-token: {"token"}
-Content-Type: application/json
+Content-Type: multipart/form-data
 ```
 
 ### Body
@@ -295,17 +295,19 @@ Content-Type: application/json
 | List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
 | int | `stampId` | 기록한 이모지 | Y |
 | string | `feedback` | 입력한 상세 정보 | Y |
+| file | `img` | 저장할 이미지 파일 | Y |
 
 - 예시
-```json
-{
+```form-data
+
     "userId": 5,
     "date": "2021-01-25",
     "code": 123456,
     "clothes": [ 1, 3, 5, 6],
     "stampId": 2,
-    "feedback": ""
-}
+    "feedback": "",
+    "img": file
+
 ```
 ### 성공 시 Response Body
 ```json
