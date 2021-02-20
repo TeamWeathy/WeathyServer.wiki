@@ -1,5 +1,6 @@
 > 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 imgUrl 필드 추가  
 > 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 hourlyWeather 변경  
+> 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 feedback 필드 존재하지 않을 시 null 전송으로 수정  
 > 2021.02.20 Weathy 생성, 수정 api, request multipart/form-data로 변경, img 필드 추가  
 > 2021.02.20 Weathy 수정 api, request에 isDelete 필드 추가
 
@@ -138,7 +139,7 @@ x-access-token: {"token"}
 | ---- string | name | 기타 카테고리 옷 이름 |
 | - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
-| - string | feedback | 입력한 상세 정보 |
+| - string? | feedback | 입력한 상세 정보 |
 | - string? | imgUrl | weathy 기록 시 저장한 이미지 uri (없을 경우 null) |
 | string | message | 상태 메시지 |
 
@@ -269,7 +270,7 @@ x-access-token: {"token"}
 | ---- string | name | 기타 카테고리 옷 이름 |
 | - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
-| - string | feedback | 입력한 상세 정보 |
+| - string? | feedback | 입력한 상세 정보 |
 | - string? | imgUrl | weathy 기록 시 저장한 이미지 uri (없을 경우 null) |
 | string | message | 상태 메시지 |
 
@@ -379,9 +380,9 @@ x-access-token: {"token"}
 Content-Type: multipart/form-data
 ```
 
-- 수정 : file 존재 && isDelete = false 
-- 유지 : file = null && isDelete = false
-- 삭제 : file = null && isDelete = true
+- 수정 : img(file) 존재 && isDelete = false 
+- 유지 : img(file) = null && isDelete = false
+- 삭제 : img(file) = null && isDelete = true
 - 나머지 : 400 에러  
  
 ### Path Parameter
