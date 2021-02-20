@@ -1,5 +1,6 @@
-> 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 imgUrl 필드 추가
-> 2021.02.20 Weathy 
+> 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 imgUrl 필드 추가  
+> 2021.02.20 Weathy 생성, 수정 api, request multipart/form-data로 변경, img 필드 추가
+> 2021.02.20 Weathy 수정 api, request에 isDelete 필드 추가
 
 # Weathy API
 | 메소드 | 경로 | 설명 | 구현 여부 |
@@ -21,11 +22,10 @@
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `x-access-token` | string | 토큰 | Y |
-| `Content-Type` | string | 반환받을 타입 | Y |
+
 
 ```json
 x-access-token: {"token"}
-Content-Type: application/json
 ```
 
 ### Path Parameter
@@ -154,11 +154,10 @@ Content-Type: application/json
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `x-access-token` | string | 토큰 | Y |
-| `Content-Type` | string | 반환받을 타입 | Y |
+
 
 ```json
 x-access-token: {"token"}
-Content-Type: application/json
 ```
 
 ### Query Parameter
@@ -282,39 +281,46 @@ Content-Type: application/json
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `x-access-token` | string | 토큰 | Y |
-| `Content-Type` | string | 반환받을 타입 | Y |
+| `Content-Type` | string | 컨텐츠 타입 | Y |
 
 ```json
 x-access-token: {"token"}
 Content-Type: multipart/form-data
 ```
-
+- file 존재 시 추가
 ### Body
+
+Key: weathy  
+Type: application/json  
+Value:
 | Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| -integer | `userId` | 유저 고유 식별자 | Y |
-| -Date | `date` | YYYY-MM-DD (e.g., 2021-01-25) | Y |
-| -int | `code` | 행정 코드 | Y |
-| -List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
-| -int | `stampId` | 기록한 이모지 | Y |
-| -string | `feedback` | 입력한 상세 정보 | Y |
-| -boolean | `isDelete` | 삭제 여부 | Y |
+| - object| `userId` | 유저 고유 식별자 | Y |
+| integer | `userId` | 유저 고유 식별자 | Y |
+| Date | `date` | YYYY-MM-DD (e.g., 2021-01-25) | Y |
+| int | `code` | 행정 코드 | Y |
+| List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
+| int | `stampId` | 기록한 이모지 | Y |
+| string | `feedback` | 입력한 상세 정보 | Y |
 
-| file | `img` | 저장할 이미지 파일 | Y |
+Key : img  
+Type: file  
+Value: 
+| Type | Description | Mandatory |
+| :---:| :---: | :---: |
+| file | 저장할 이미지 파일 | Y |
 
-- 예시
-```form-data
-
-    "weathy": {
+- 예시 (<b>multipart/form-data</b>)
+```multipart/form-data
+    "weathy": {     //application/json
         "userId": 5,
         "date": "2021-01-25",
         "code": 123456,
         "clothes": [ 1, 3, 5, 6],
         "stampId": 2,
-        "feedback": "",
-        "isDelete": true
+        "feedback": ""
     },
-    "img": file
+    "img": file     //file 형태
 
 ```
 ### 성공 시 Response Body
@@ -327,6 +333,7 @@ Content-Type: multipart/form-data
 | Type | Name | Description |
 | --- | --- | --- |
 | string | message | 상태 메시지 |
+
 
 
 ### 중복된 날짜 혹은 날씨를 가져올 수 없는 날짜에 Weathy를 작성한 경우
@@ -357,34 +364,54 @@ Content-Type: multipart/form-data
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `x-access-token` | string | 토큰 | Y |
-| `Content-Type` | string | 반환받을 타입 | Y |
+| `Content-Type` | string | 컨텐츠 타입 | Y |
 
 ```json
 x-access-token: {"token"}
-Content-Type: application/json
+Content-Type: multipart/form-data
 ```
 
+- 수정 : file 존재 && isDelete = false 
+- 유지 : file = null && isDelete = false
+- 삭제 : file = null && isDelete = true
+- 나머지 : 400 에러  
+ 
 ### Path Parameter
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | `weahty-id` | integer | 1 | Y |
 
-### Body
+### Body  
+
+Key: weathy  
+Type: application/json  
+Value:
 | Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
 | int | `code` | 행정 코드 | Y |
 | List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
 | int | `stampId` | 기록한 이모지 | Y |
 | string | `feedback` | 입력한 상세 정보 | Y |
+| boolean | `isDelete` | 삭제여부 | Y |
+  
+Key: img  
+Type: file  
+Value: 
+| Type | Description | Mandatory |
+| :---:| :---: | :---: |
+| file | 저장할 이미지 파일 | Y |
 
 - 예시
-```json
-{
-    "code": 123456,
-    "clothes": [ 1, 3, 5, 6],
-    "stampId": 2,
-    "feedback": ""
-}
+```multipart/form-data
+    "weathy": {              //application/json
+        "code": 123456,
+        "clothes": [ 1, 3, 5, 6],
+        "stampId": 2,
+        "feedback": "",
+        "isDelete": true
+    },
+    "img: file                 //file
+
 ```
 
 ### 성공 시 Response Body
