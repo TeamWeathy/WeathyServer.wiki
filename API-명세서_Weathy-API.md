@@ -1,5 +1,5 @@
 > 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 imgUrl 필드 추가  
-> 2021.02.20 Weathy 생성, 수정 api, request multipart/form-data로 변경, img 필드 추가
+> 2021.02.20 Weathy 생성, 수정 api, request multipart/form-data로 변경, img 필드 추가  
 > 2021.02.20 Weathy 수정 api, request에 isDelete 필드 추가
 
 # Weathy API
