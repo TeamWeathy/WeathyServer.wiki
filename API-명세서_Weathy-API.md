@@ -61,8 +61,10 @@ x-access-token: {"token"}
             }
         },
         "hourlyWeather": {
+            "time": "오후 12시",
+            "temperature": -4,
             "climate": {
-                "iconId": 16,
+                "iconId": 500,
                 "description": "조금 흐리지만 따뜻함"
             },
             "pop": 30
@@ -106,10 +108,12 @@ x-access-token: {"token"}
 | -- HighLowTemp | temperature | |
 | --- int | maxTemp | 최고 온도 |
 | --- int | minTemp | 최저 온도 |
-| - HourlyWeather | hourlyWeather | 시간별 날씨 |
+| - HourlyWeather | hourlyWeather | 시간 날씨 정보 |
+| -- string | time | 현재 시간 |
+| -- int | temperature | 현재 기온 |
 | -- Climate | climate | 기후 정보 |
-| --- int | iconId | 아이콘 id |
-| --- string | description | 기후 설명 |
+| --- int | iconId | 기후 정보 id |
+| --- string | description | 기후 설명 text |
 | -- int | pop | 강수 확률 |
 | - ClosetObj | closet | 옷장 정보 목록 |
 | -- object | top | 상의 정보 |
@@ -188,12 +192,14 @@ x-access-token: {"token"}
             }
         },
         "hourlyWeather": {
-            "climate": {
-                "iconId": 16,
-                "description": "조금 흐리지만 따뜻함"
-            },
-            "pop": 30
-        },
+             "time": "오후 12시",
+             "temperature": -4,
+             "climate": {
+                 "iconId": 500,
+                 "description": "조금 흐리지만 따뜻함"
+             },
+             "pop": 30
+         },
         "closet": {
             "top": {
                 "categoryId": 1,
@@ -233,10 +239,12 @@ x-access-token: {"token"}
 | -- HighLowTemp | temperature | |
 | --- int | maxTemp | 최고 온도 |
 | --- int | minTemp | 최저 온도 |
-| - HourlyWeather | hourlyWeather | 시간별 날씨 |
+| - HourlyWeather | hourlyWeather | 시간 날씨 정보 |
+| -- string | time | 현재 시간 |
+| -- int | temperature | 현재 기온 |
 | -- Climate | climate | 기후 정보 |
-| --- int | iconId | 아이콘 id |
-| --- string | description | 기후 설명 |
+| --- int | iconId | 기후 정보 id |
+| --- string | description | 기후 설명 text |
 | -- int | pop | 강수 확률 |
 | - ClosetObj | closet | 옷장 정보 목록 |
 | -- object | top | 상의 정보 |
