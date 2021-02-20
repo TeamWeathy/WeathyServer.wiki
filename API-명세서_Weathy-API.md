@@ -1,3 +1,6 @@
+> 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 imgUrl 필드 추가
+> 2021.02.20 Weathy 
+
 # Weathy API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
@@ -81,7 +84,7 @@ Content-Type: application/json
         "weathyId": 1,
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요",
-        "img": "http://example/img" 
+        "imgUrl": "http://example/img" 
     },
     "message": "추천 웨디 조회 성공"
 }
@@ -131,7 +134,7 @@ Content-Type: application/json
 | - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
 | - string | feedback | 입력한 상세 정보 |
-| - string | img | weathy 기록 시 저장한 이미지 uri (없을 경우 null) |
+| - string? | imgUrl | weathy 기록 시 저장한 이미지 uri (없을 경우 null) |
 | string | message | 상태 메시지 |
 
 ### 추천된 웨디 조회에 실패한 경우
@@ -209,7 +212,7 @@ Content-Type: application/json
         "weathyId": 1,
         "stampId": 1,
         "feedback": "목도리를 하고 나갈 걸 그랬어요",
-        "img": "http://example/img"
+        "imgUrl": "http://example/img"
     },
     "message": "웨디 기록 조회 성공"
 }
@@ -259,7 +262,7 @@ Content-Type: application/json
 | - int | weathyId | 웨디 id |
 | - int | stampId | 기록한 이모지 |
 | - string | feedback | 입력한 상세 정보 |
-| - string | img | weathy 기록 시 저장한 이미지 uri (없을 경우 null) |
+| - string? | imgUrl | weathy 기록 시 저장한 이미지 uri (없을 경우 null) |
 | string | message | 상태 메시지 |
 
 ### 웨디 정보가 없음
@@ -289,23 +292,28 @@ Content-Type: multipart/form-data
 ### Body
 | Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| integer | `userId` | 유저 고유 식별자 | Y |
-| Date | `date` | YYYY-MM-DD (e.g., 2021-01-25) | Y |
-| int | `code` | 행정 코드 | Y |
-| List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
-| int | `stampId` | 기록한 이모지 | Y |
-| string | `feedback` | 입력한 상세 정보 | Y |
+| -integer | `userId` | 유저 고유 식별자 | Y |
+| -Date | `date` | YYYY-MM-DD (e.g., 2021-01-25) | Y |
+| -int | `code` | 행정 코드 | Y |
+| -List\<int\> | `clothes` | 옷 id들의 리스트 | Y |
+| -int | `stampId` | 기록한 이모지 | Y |
+| -string | `feedback` | 입력한 상세 정보 | Y |
+| -boolean | `isDelete` | 삭제 여부 | Y |
+
 | file | `img` | 저장할 이미지 파일 | Y |
 
 - 예시
 ```form-data
 
-    "userId": 5,
-    "date": "2021-01-25",
-    "code": 123456,
-    "clothes": [ 1, 3, 5, 6],
-    "stampId": 2,
-    "feedback": "",
+    "weathy": {
+        "userId": 5,
+        "date": "2021-01-25",
+        "code": 123456,
+        "clothes": [ 1, 3, 5, 6],
+        "stampId": 2,
+        "feedback": "",
+        "isDelete": true
+    },
     "img": file
 
 ```
