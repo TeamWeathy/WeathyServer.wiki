@@ -304,7 +304,6 @@ Type: application/json
 Value:
 | Type | Name | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| - object| `userId` | 유저 고유 식별자 | Y |
 | integer | `userId` | 유저 고유 식별자 | Y |
 | Date | `date` | YYYY-MM-DD (e.g., 2021-01-25) | Y |
 | int | `code` | 행정 코드 | Y |
