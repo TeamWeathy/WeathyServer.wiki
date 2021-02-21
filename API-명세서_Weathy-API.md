@@ -496,4 +496,3 @@ Content-Type: application/json
     "message": "잘못된 Weathy에 접근함"
 }
 ```
-```
