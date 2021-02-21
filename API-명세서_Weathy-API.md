@@ -429,7 +429,7 @@ Value:
 - status code를 403으로 보낼 것임.
 ```json
 {
-    "message": "잘못된 Weathy에 접근함"
+    "message": "권한이 없는 옷에 접근"
 }
 ```
 
@@ -471,11 +471,4 @@ Content-Type: application/json
 ### 이미 존재하지않는 Weathy
 - status code를 204으로 보낼 것임.
 ```json  
-```
-### 다른 사람의 Weathy에 접근함
-- status code를 403으로 보낼 것임.
-```json
-{
-    "message": "잘못된 Weathy에 접근함"
-}
 ```
