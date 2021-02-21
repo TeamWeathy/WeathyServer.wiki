@@ -3,6 +3,7 @@
 > 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 feedback 필드 존재하지 않을 시 null 값 전송으로 수정  
 > 2021.02.20 Weathy 생성, 수정 api, request multipart/form-data로 변경, img 필드 추가  
 > 2021.02.20 Weathy 수정 api, request에 isDelete 필드 추가
+> 2021.02.21 Weathy 전체 api, 403 권한 에러 추가  
 
 # Weathy API
 | 메소드 | 경로 | 설명 | 구현 여부 |
@@ -277,7 +278,14 @@ x-access-token: {"token"}
 ### 웨디 정보가 없음
 - status code를 204로 보낼 것임
 ```json
+```
 
+### 다른 사람의 Weathy에 접근함
+- status code를 403으로 보낼 것임.
+```json
+{
+    "message": "잘못된 Weathy에 접근함"
+}
 ```
 
 ## Record Weathy
@@ -479,6 +487,13 @@ Content-Type: application/json
 
 ### 이미 존재하지않는 Weathy
 - status code를 204으로 보낼 것임.
-```json
+```json  
 
+### 다른 사람의 Weathy에 접근함
+- status code를 403으로 보낼 것임.
+```json
+{
+    "message": "잘못된 Weathy에 접근함"
+}
+```
 ```
