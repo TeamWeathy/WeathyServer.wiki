@@ -488,7 +488,7 @@ Content-Type: application/json
 ### 이미 존재하지않는 Weathy
 - status code를 204으로 보낼 것임.
 ```json  
-
+```
 ### 다른 사람의 Weathy에 접근함
 - status code를 403으로 보낼 것임.
 ```json
