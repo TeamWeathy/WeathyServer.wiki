@@ -4,6 +4,8 @@
 > 2021.02.20 Weathy 생성, 수정 api, request multipart/form-data로 변경, img 필드 추가  
 > 2021.02.20 Weathy 수정 api, request에 isDelete 필드 추가  
 > 2021.02.20 Weathy 생성 api, response에 weathyId 필드 추가
+> 2021.02.20 Weathy 수정 api, img 필드 변경 경우의 수 변경  
+
 # Weathy API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
@@ -375,7 +377,7 @@ Content-Type: multipart/form-data
 - 수정 : img(file) 존재 && isDelete = false 
 - 유지 : img(file) = null && isDelete = false
 - 삭제 : img(file) = null && isDelete = true
-- 나머지 : 400 에러  
+- 나머지 : 유지
  
 ### Path Parameter
 | Name | Type | Description | Mandatory |
