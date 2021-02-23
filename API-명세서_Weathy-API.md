@@ -3,7 +3,7 @@
 > 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 feedback 필드 존재하지 않을 시 null 값 전송으로 수정  
 > 2021.02.20 Weathy 생성, 수정 api, request multipart/form-data로 변경, img 필드 추가  
 > 2021.02.20 Weathy 수정 api, request에 isDelete 필드 추가  
-> 2021.02.20 Weathy 생성 api, response에 weathyId 필드 추가
+> 2021.02.20 Weathy 생성 api, response에 weathyId 필드 추가  
 > 2021.02.20 Weathy 수정 api, img 필드 변경 경우의 수 변경  
 
 # Weathy API
