@@ -1,4 +1,4 @@
-> 2021.02.24 GET Clothes API의 query 이름 변경 'weathyid' -> 'weathy_id'
+> 2021.02.24 GET Clothes API의 query 이름 변경 'weathyid' -> 'weathy_id'  
 > 2021.02.18 GET Clothes API에 optional query 'weathyid' 추가  
 > 2021.02.17 세 API에 clothesNum 변수 추가  
 > 2021.01.13 세 API의 response 형태 수정
