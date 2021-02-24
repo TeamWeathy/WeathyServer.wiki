@@ -1,3 +1,4 @@
+> 2021.02.24 GET Clothes API의 query 이름 변경 'weathyid' -> 'weathy_id'
 > 2021.02.18 GET Clothes API에 optional query 'weathyid' 추가  
 > 2021.02.17 세 API에 clothesNum 변수 추가  
 > 2021.01.13 세 API의 response 형태 수정
@@ -5,7 +6,7 @@
 # Clothes API
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothes?weathyid={weathyid}` | 옷 정보 조회 |<ul><li>[x] </li></ul>|
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothes?weathy_id={weathy_id}` | 옷 정보 조회 |<ul><li>[x] </li></ul>|
 |![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothes` | 옷 추가 |<ul><li>[x] </li></ul>|
 |![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/clothes` | 옷 삭제 |<ul><li>[x] </li></ul>|
 
@@ -14,7 +15,7 @@
 
 | 메소드 | 경로 | 설명 |
 |:---:|---|:---:|
-|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothes?weathyid={weathyid}` | 옷 정보 조회 |
+|![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothes?weathy_id={weathy_id}` | 옷 정보 조회 |
 
 ### Header
 | Name | Type | Description | Mandatory |
@@ -35,9 +36,9 @@ Content-Type: application/json
 ### Query String
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
-| `weathyid` | int | 웨디 id | N |
+| `weathy_id` | int | 웨디 id | N |
 
-- 특정 웨디의 옷 정보를 가져올 때는 `weathyid`에 값을 넣어 준다.
+- 특정 웨디의 옷 정보를 가져올 때는 `weathy_id`에 값을 넣어 준다.
   (예: 과거에 작성한 웨디 수정)
 
 ### 성공 시 Response Body
