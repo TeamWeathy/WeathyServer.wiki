@@ -1,3 +1,4 @@
+> 2021.02.27 Weathy 조회, 추천 weathy 조회시 closet에 clothesNum 필드 추가
 > 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 imgUrl 필드 추가  
 > 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 hourlyWeather 변경  
 > 2021.02.20 Weathy 조회, 추천 weathy 조회 response json에 feedback 필드 존재하지 않을 시 null 값 전송으로 수정  
@@ -75,6 +76,7 @@ x-access-token: {"token"}
         "closet": {
             "top": {
                 "categoryId": 1,
+                "clothesNum": 2,
                 "clothes": [
                     {
                         "id": 1,
@@ -121,21 +123,25 @@ x-access-token: {"token"}
 | - ClosetObj | closet | 옷장 정보 목록 |
 | -- object | top | 상의 정보 |
 | --- int | categoryId | 카테고리 id |
+| --- int | clothesNum | 상의 카테고리 옷 개수 |
 | --- List\<clothes\> | clothes | 상의 카테고리 옷 정보 |
 | ---- int | id | 상의 카테고리 옷 id |
 | ---- string | name | 상의 카테고리 옷 이름 |
 | -- object | bottom | 하의 정보 |
 | --- int | categoryId | 카테고리 id |
+| --- int | clothesNum | 하의 카테고리 옷 개수 |
 | --- List\<clothes\> | clothes | 하의 카테고리 옷 정보 |
 | ---- int | id | 하의 카테고리 옷 id |
 | ---- string | name | 하의 카테고리 옷 이름 |
 | -- object | outer | 외투 정보 |
 | --- int | categoryId | 카테고리 id |
+| --- int | clothesNum | 외투 카테고리 옷 개수 |
 | --- List\<clothes\> | clothes | 외투 카테고리 옷 정보 |
 | ---- int | id | 외투 카테고리 옷 id |
 | ---- string | name | 외투 카테고리 옷 이름 |
 | -- object | etc | 기타 정보 |
 | --- int | categoryId | 카테고리 id |
+| --- int | clothesNum | 기타 카테고리 옷 개수 |
 | --- List\<clothes\> | clothes | 기타 카테고리 옷 정보 |
 | ---- int | id | 기타 카테고리 옷 id |
 | ---- string | name | 기타 카테고리 옷 이름 |
@@ -206,6 +212,7 @@ x-access-token: {"token"}
         "closet": {
             "top": {
                 "categoryId": 1,
+                "clothesNum": 2,
                 "clothes": [
                     {
                         "id": 1,
@@ -252,21 +259,25 @@ x-access-token: {"token"}
 | - ClosetObj | closet | 옷장 정보 목록 |
 | -- object | top | 상의 정보 |
 | --- int | categoryId | 카테고리 id |
+| --- int | clothesNum | 상의 카테고리 옷 개수 |
 | --- List\<clothes\> | clothes | 상의 카테고리 옷 정보 |
 | ---- int | id | 상의 카테고리 옷 id |
 | ---- string | name | 상의 카테고리 옷 이름 |
 | -- object | bottom | 하의 정보 |
 | --- int | categoryId | 카테고리 id |
+| --- int | clothesNum | 하의 카테고리 옷 개수 |
 | --- List\<clothes\> | clothes | 하의 카테고리 옷 정보 |
 | ---- int | id | 하의 카테고리 옷 id |
 | ---- string | name | 하의 카테고리 옷 이름 |
 | -- object | outer | 외투 정보 |
 | --- int | categoryId | 카테고리 id |
+| --- int | clothesNum | 외투 카테고리 옷 개수 |
 | --- List\<clothes\> | clothes | 외투 카테고리 옷 정보 |
 | ---- int | id | 외투 카테고리 옷 id |
 | ---- string | name | 외투 카테고리 옷 이름 |
 | -- object | etc | 기타 정보 |
 | --- int | categoryId | 카테고리 id |
+| --- int | clothesNum | 기타 카테고리 옷 개수 |
 | --- List\<clothes\> | clothes | 기타 카테고리 옷 정보 |
 | ---- int | id | 기타 카테고리 옷 id |
 | ---- string | name | 기타 카테고리 옷 이름 |
