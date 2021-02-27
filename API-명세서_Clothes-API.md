@@ -1,3 +1,4 @@
+> 2021.02.27 세 API에서 각 옷 카테고리마다 clothesNum을 반환하는 것으로 수정
 > 2021.02.24 GET Clothes API의 query 이름 변경 'weathyid' -> 'weathy_id'  
 > 2021.02.18 GET Clothes API에 optional query 'weathyid' 추가  
 > 2021.02.17 세 API에 clothesNum 변수 추가  
@@ -45,10 +46,10 @@ Content-Type: application/json
 
 ```json
 {
-    "clothesNum": 10,
     "closet": {
         "top": {
             "categoryId": 1,
+            "clothesNum": 10,
             "clothes": [
                 {
                     "id": 1,
@@ -67,24 +68,27 @@ Content-Type: application/json
 
 | Type | Name | Description |
 | --- | --- | --- |
-| int | clothesNum | 실제로 현재 있는 옷 개수 |
 | ClosetObj | closet | 옷장 정보 목록 |
 | - object | top | 상의 정보 |
+| -- int | clothesNum | 실제로 현재 상의 옷 개수 |
 | -- int | categoryId | 카테고리 id |
 | -- List<clothes> | clothes | 상의 카테고리 옷 정보 |
 | --- int | id | 상의 카테고리 옷 id |
 | --- string | name | 상의 카테고리 옷 이름 |
 | - object | bottom | 하의 정보 |
+| -- int | clothesNum | 실제로 현재 하의 옷 개수 |
 | -- int | categoryId | 카테고리 id |
 | -- List<clothes> | clothes | 하의 카테고리 옷 정보 |
 | --- int | id | 하의 카테고리 옷 id |
 | --- string | name | 하의 카테고리 옷 이름 |
 | - object | outer | 외투 정보 |
+| -- int | clothesNum | 실제로 현재 외투 옷 개수 |
 | -- int | categoryId | 카테고리 id |
 | -- List<clothes> | clothes | 외투 카테고리 옷 정보 |
 | --- int | id | 외투 카테고리 옷 id |
 | --- string | name | 외투 카테고리 옷 이름 |
 | - object | etc | 기타 정보 |
+| -- int | clothesNum | 실제로 현재 기타 옷 개수 |
 | -- int | categoryId | 카테고리 id |
 | -- List<clothes> | clothes | 기타 카테고리 옷 정보 |
 | --- int | id | 기타 카테고리 옷 id |
@@ -131,13 +135,13 @@ Content-Type: application/json
 
 ### 성공 시 Response Body
 
-- 추가한 옷과 같은 카테고리의 옷만 반환 (다른 카테고리의 경우 clothes가 [] 로 감)
+- 추가한 옷과 같은 카테고리의 옷만 반환 (다른 카테고리의 경우 clothes가 [] 로, clothesNum이 0 으로 감)
 
 ```json
 {
-    "clothesNum": 5,
     "closet": {
         "top": {
+            "clothesNum": 5,
             "categoryId": 1,
             "clothes": [
                 {
@@ -161,6 +165,7 @@ Content-Type: application/json
 | Closet | closet | 옷장 정보 |
 | - obj | top | 상의 정보 |
 | -- int | categoryId | 카테고리 id |
+| -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
 | -- List<Clothes> | clothes | 옷들의 배열 |
 | string | message | 상태 메시지 |
 
@@ -203,9 +208,9 @@ Content-Type: application/json
 
 ```json
 {
-    "clothesNum": 6,
     "closet": {
         "top": {
+            "clothesNum": 6,
             "categoryId": 1,
             "clothes": [
                 {
@@ -229,21 +234,25 @@ Content-Type: application/json
 | ClosetObj | closet | 옷장 정보 목록 |
 | - object | top | 상의 정보 |
 | -- int | categoryId | 카테고리 id |
+| -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
 | -- List<clothes> | clothes | 상의 카테고리 옷 정보 |
 | --- int | id | 상의 카테고리 옷 id |
 | --- string | name | 상의 카테고리 옷 이름 |
 | - object | bottom | 하의 정보 |
 | -- int | categoryId | 카테고리 id |
+| -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
 | -- List<clothes> | clothes | 하의 카테고리 옷 정보 |
 | --- int | id | 하의 카테고리 옷 id |
 | ---- string | name | 하의 카테고리 옷 이름 |
 | - object | outer | 외투 정보 |
 | -- int | categoryId | 카테고리 id |
+| -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
 | -- list<clothes> | clothes | 외투 카테고리 옷 정보 |
 | --- int | id | 외투 카테고리 옷 id |
 | --- string | name | 외투 카테고리 옷 이름 |
 | - object | etc | 기타 정보 |
 | -- int | categoryId | 카테고리 id |
+| -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
 | -- list<clothes> | clothes | 기타 카테고리 옷 정보 |
 | --- int | id | 기타 카테고리 옷 id |
 | --- string | name | 기타 카테고리 옷 이름 |
