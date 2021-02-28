@@ -170,12 +170,32 @@ Content-Type: application/json
 | Type | Name | Description |
 | --- | --- | --- |
 | int | clothesNum | 실제로 현재 있는 옷 개수 |
-| Closet | closet | 옷장 정보 |
-| - obj | top | 상의 정보 |
+| ClosetObj | closet | 옷장 정보 목록 |
+| - object | top | 상의 정보 |
 | -- int | categoryId | 카테고리 id |
 | -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
-| -- List<Clothes> | clothes | 옷들의 배열 |
-| string | message | 상태 메시지 |
+| -- List<clothes> | clothes | 상의 카테고리 옷 정보 |
+| --- int | id | 상의 카테고리 옷 id |
+| --- string | name | 상의 카테고리 옷 이름 |
+| - object | bottom | 하의 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
+| -- List<clothes> | clothes | 하의 카테고리 옷 정보 |
+| --- int | id | 하의 카테고리 옷 id |
+| ---- string | name | 하의 카테고리 옷 이름 |
+| - object | outer | 외투 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
+| -- list<clothes> | clothes | 외투 카테고리 옷 정보 |
+| --- int | id | 외투 카테고리 옷 id |
+| --- string | name | 외투 카테고리 옷 이름 |
+| - object | etc | 기타 정보 |
+| -- int | categoryId | 카테고리 id |
+| -- int | clothesNum | 실제로 현재 카테고리 옷 개수 |
+| -- list<clothes> | clothes | 기타 카테고리 옷 정보 |
+| --- int | id | 기타 카테고리 옷 id |
+| --- string | name | 기타 카테고리 옷 이름 |
+| message | string | 상태 메시지 |
 
 ## Delete Multiple Clothes
 - 선택된 모든 옷을 옷 정보 리스트에서 삭제한다.
