@@ -1,3 +1,5 @@
+> 2021.02.28 Add Clothes API에 optional query 'weathy_id' 추가
+> 2021.02.28 Add Clothes API에서 모든 카테고리의 옷 리스트 반환
 > 2021.02.27 세 API에서 각 옷 카테고리마다 clothesNum을 반환하는 것으로 수정
 > 2021.02.24 GET Clothes API의 query 이름 변경 'weathyid' -> 'weathy_id'  
 > 2021.02.18 GET Clothes API에 optional query 'weathyid' 추가  
@@ -8,7 +10,7 @@
 | 메소드 | 경로 | 설명 | 구현 여부 |
 |:---:|---|:---:| :---: |
 |![#008000](https://via.placeholder.com/15/008000/000000?text=+) GET | `~/users/:user-id/clothes?weathy_id={weathy_id}` | 옷 정보 조회 |<ul><li>[x] </li></ul>|
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothes` | 옷 추가 |<ul><li>[x] </li></ul>|
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothes?weathy_id={weathy_id}` | 옷 추가 |<ul><li>[x] </li></ul>|
 |![#ff0000](https://via.placeholder.com/15/ff0000/000000?text=+) DELETE | `~/users/:user-id/clothes` | 옷 삭제 |<ul><li>[x] </li></ul>|
 
 ## Get Clothes Array
@@ -100,7 +102,7 @@ Content-Type: application/json
 
 | 메소드 | 경로 | 설명 |
 |:---:|:---:|:---:|
-|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothes` | 옷 추가 |
+|![#ffa500](https://via.placeholder.com/15/ffa500/000000?text=+) POST | `~/users/:user-id/clothes?weathy_id={weathy_id}` | 옷 추가 |
 
 ### Header
 | Name | Type | Description | Mandatory |
@@ -118,6 +120,14 @@ Content-Type: application/json
 | :---: | :---: | :---: | :---: |
 | `user-id` | integer | 유저 고유 식별자 | Y |
 
+### Query String
+| Name | Type | Description | Mandatory |
+| :---: | :---: | :---: | :---: |
+| `weathy_id` | int | 웨디 id | N |
+
+- 특정 웨디의 옷 정보를 가져올 때는 `weathy_id`에 값을 넣어 준다.
+  (예: 과거에 작성한 웨디 수정)
+
 ### Body
 | Name | Type | Description | Mandatory |
 | :---: | :---: | :---: | :---: |
@@ -134,8 +144,6 @@ Content-Type: application/json
 ```
 
 ### 성공 시 Response Body
-
-- 추가한 옷과 같은 카테고리의 옷만 반환 (다른 카테고리의 경우 clothes가 [] 로, clothesNum이 0 으로 감)
 
 ```json
 {
