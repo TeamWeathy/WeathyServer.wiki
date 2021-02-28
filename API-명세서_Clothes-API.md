@@ -1,5 +1,5 @@
-> 2021.02.28 Add Clothes API에 optional query 'weathy_id' 추가
-> 2021.02.28 Add Clothes API에서 모든 카테고리의 옷 리스트 반환
+> 2021.02.28 Add Clothes API에 optional query 'weathy_id' 추가 
+> 2021.02.28 Add Clothes API에서 모든 카테고리의 옷 리스트 반환 
 > 2021.02.27 세 API에서 각 옷 카테고리마다 clothesNum을 반환하는 것으로 수정
 > 2021.02.24 GET Clothes API의 query 이름 변경 'weathyid' -> 'weathy_id'  
 > 2021.02.18 GET Clothes API에 optional query 'weathyid' 추가  
